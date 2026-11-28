@@ -2020,6 +2020,13 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
 .cr-list>div{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line,#e3e7ee)}
 .cr-list>div span:first-child{white-space:nowrap;opacity:.7}.cr-list>div span:nth-child(2){flex:1}
 .cr-pos{color:#2f7a55}
+.sc-sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.sc-facts{display:flex;flex-wrap:wrap;gap:6px}.sc-fact{background:var(--panel-2);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.sc-list{margin:0;padding-left:20px;display:grid;gap:4px}.sc-p{margin:0;white-space:pre-wrap}
+.sc-lines{list-style:none;margin:0;padding:0;display:grid;gap:6px}.sc-lines li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);font-size:14.5px;line-height:1.45}
+.sc-lines li b{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:11px;color:var(--muted)}.sc-lines li.on{border-color:var(--accent,#5b8def)}.sc-lines li.on b{background:var(--accent,#5b8def);border-color:var(--accent,#5b8def);color:#fff}
+.sc-ver{border-top:1px solid var(--border);padding:10px 0}.sc-ver:first-of-type{border-top:0;padding-top:0}.sc-ver summary{cursor:pointer;font-size:13px}.sc-ver .sc-lines{margin-top:8px}
+.sc-pill{font-size:11.5px;border-radius:999px;padding:2px 8px;background:var(--panel-2);border:1px solid var(--border);white-space:nowrap}.sc-pill.ok{border-color:#3d9a6a;color:#3d9a6a}
 </style>
 </head>
 <body>
@@ -2068,6 +2075,7 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
       <a href="#/tasks" data-view="tasks" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="lbl">Tasks</span><span class="badge hidden" id="taskBadge"></span></a>
       <a href="#/bookings" data-view="bookings" title="Orders · shoots, listings, deliveries and payments" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v2h6v-2M9 11l2 2 4-4M9 16.5h6"/></svg><span class="lbl">Orders</span></a>
       <a href="#/projects/all" data-view="projects" data-pv="all" id="projectsTop" title="Projects · all projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="lbl">Projects</span></a>
+      <a href="#/scripts" data-view="scripts" title="Scripts · every Script Builder submission from knoxview.com/script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lbl">Scripts</span><span class="badge hidden" id="scriptBadge"></span></a>
       <button type="button" class="nav-group" id="clientsTab" data-grp="clients" title="Clients" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5c.7-1.6 2-2.5 3.5-2.5s2.8.9 3.5 2.5M15 10h3M15 13.5h3"/></svg><span class="lbl">Clients</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="nav-sub" id="clientsSub">
         <a href="#/companies" data-view="companies" title="Companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><span class="lbl">Companies</span></a>
@@ -2200,6 +2208,7 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
     <div id="metricsView" class="hidden"></div>
     <div id="settingsView" class="hidden"></div>
     <div id="orderPagesView" class="hidden"></div>
+    <div id="scriptsView" class="hidden"></div>
     <div id="hiringView" class="hidden"></div>
 
     <!-- Finance (owner only) -->
@@ -2742,7 +2751,7 @@ async function reloadProjects(){
 function route(){
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   if (parts[0] === 'orders') parts[0] = 'bookings'; // #/orders is an alias of the Orders (bookings) view
-  let view = ['home','notifications','tasks','mail','calendar','care','staging','bookings','branding','tours','metrics','orderpages','hiring','finance','projects','agents','companies','chat','team','settings'].includes(parts[0]) ? parts[0] : 'home';
+  let view = ['home','notifications','tasks','mail','calendar','care','staging','bookings','branding','tours','metrics','orderpages','hiring','scripts','finance','projects','agents','companies','chat','team','settings'].includes(parts[0]) ? parts[0] : 'home';
   if (!viewAllowed(view)) { view = 'home'; history.replaceState(null, '', '#/home'); }
   if (view === 'projects') {
     if ((parts[1] === 'photo' || parts[1] === 'video') && can(parts[1])) { S.media = S.pview = parts[1]; savePrefs(); }
@@ -2755,6 +2764,7 @@ function route(){
   if (view === 'agents') S.agentSub = /^[0-9a-f-]{36}$/i.test(parts[1] || '') ? parts[1] : '';
   if (view === 'orderpages') OP.sub = parts[1] || '';
   if (view === 'hiring') HR.sub = /^[0-9a-f-]{36}$/i.test(parts[1] || '') ? parts[1] : '';
+  if (view === 'scripts') SC.sub = /^[0-9a-f-]{36}$/i.test(parts[1] || '') ? parts[1] : '';
   if (view === 'mail') MAIL.openId = /^[0-9a-f]+$/i.test(parts[1] || '') ? parts[1] : null;
   S.view = view;
   document.body.dataset.sec = ({ projects: ['photo','video'].includes(S.pview) ? S.pview : '', bookings: 'orders', branding: 'orders', orderpages: 'orders', agents: 'clients', companies: 'clients', hiring: 'hiring', calendar: 'calendar', finance: 'finance' })[view] || '';
@@ -2976,6 +2986,8 @@ function render(){
   if (S.view === 'orderpages') renderOrderPages();
   $('#hiringView').classList.toggle('hidden', S.view !== 'hiring');
   if (S.view === 'hiring') renderHiring();
+  $('#scriptsView').classList.toggle('hidden', S.view !== 'scripts');
+  if (S.view === 'scripts') renderScripts();
   if (S.view === 'calendar') renderCalendar();
   if (S.view === 'finance') renderFinance();
   if (S.view === 'tasks') renderTasks();
@@ -5989,6 +6001,7 @@ async function gsEnsureData(){
   if (viewAllowed('bookings') && !BK.loaded) jobs.push(loadBookingData().catch(() => {}));
   if (viewAllowed('tasks') && !S.tasks.length && !GS.triedTasks) { GS.triedTasks = true; jobs.push(loadTasks().catch(() => {})); }
   if (viewAllowed('hiring') && !HR.loaded) jobs.push(loadHiring().catch(() => {}));
+  if (!SC.loaded) jobs.push(loadScripts().catch(() => {}));
   if (viewAllowed('companies') && !S.companies) jobs.push(loadCompanies().catch(() => {}));
   if (jobs.length) { await Promise.allSettled(jobs); GS.built = 0; gsRun(); }
   GS.loading = false;
@@ -6652,6 +6665,153 @@ async function loadBookingData(force){
   BK.services = s.data || []; BK.settings = st.data; BK.list = b.data || []; BK.upsells = u.data || []; BK.loaded = true;
 }
 async function reloadBookings(){ const { data, error } = await sb.from('bookings').select('*').order('shoot_start', { ascending: true, nullsFirst: false }); if (error) return fail(error); BK.list = data || []; }
+
+/* ===================== SCRIPTS (#/scripts) =====================
+   Every Script Builder submission from knoxview.com/script (Supabase: script_requests + script_versions),
+   whether or not it's attached to an order. Open one to see the agent's answers, the latest script,
+   every version and share taps, and attach it to an order. */
+const SC = { list: [], vers: [], loaded: false, sub: '', q: '', tab: 'all' };
+const SC_TONES = ['Warm and Easygoing', 'High Energy', 'Polished', 'Fun'];
+async function loadScripts(force){
+  if (SC.loaded && !force) return;
+  const [r, v] = await Promise.all([
+    sb.from('script_requests').select('*').order('created_at', { ascending: false }).limit(1000),
+    sb.from('script_versions').select('id, request_id, kind, hooks, body, cta, locked_hook, created_at').order('created_at', { ascending: true }).limit(5000),
+  ]);
+  if (r.error || v.error) return fail(r.error || v.error);
+  SC.list = r.data || []; SC.vers = v.data || []; SC.loaded = true;
+  scBadge();
+}
+function scBadge(){
+  const n = SC.list.filter(x => !x.booking_id && Date.now() - new Date(x.created_at).getTime() < 7 * 864e5).length;
+  const b = $('#scriptBadge'); if (b) { b.textContent = n; b.classList.toggle('hidden', !n); }
+}
+const scVers = id => SC.vers.filter(v => v.request_id === id);
+function scLatest(r){
+  const vs = scVers(r.id), full = [...vs].reverse().find(v => v.kind === 'full'), last = vs[vs.length - 1];
+  if (!full) return null;
+  const hook = r.locked_hook || '';
+  const useBody = last && last.kind === 'body' ? last : full;
+  return { hooks: full.hooks || [], hook, body: useBody.body || [], cta: useBody.cta || '' };
+}
+const scFacts = r => [r.beds && r.beds + ' Beds', r.baths && r.baths + ' Baths', r.sqft && r.sqft + ' Sq Ft', r.acres && r.acres + ' Acres', r.price].filter(Boolean);
+const scOrder = r => r.booking_id && typeof BK !== 'undefined' ? BK.list.find(b => b.id === r.booking_id) : null;
+const scShares = r => Array.isArray(r.shared) ? r.shared : [];
+function scText(r){
+  const s = scLatest(r); if (!s) return '';
+  const out = ['LISTING VIDEO SCRIPT', r.address];
+  const f = scFacts(r).join(' · '); if (f) out.push(f);
+  if (s.hook) out.push('', 'HOOK', s.hook); else { out.push('', 'HOOKS'); s.hooks.forEach((h, i) => out.push(`${String.fromCharCode(65 + i)}. ${h}`)); }
+  out.push('', 'SCRIPT'); s.body.forEach((b, i) => out.push(`${i + 1}. ${b}`)); out.push(`${s.body.length + 1}. ${s.cta}`);
+  return out.join('\n');
+}
+
+async function renderScripts(){
+  const root = $('#scriptsView');
+  if (!SC.loaded) { root.innerHTML = '<p class="muted">Loading scripts…</p>'; await loadScripts(); if (S.view !== 'scripts') return; }
+  if (viewAllowed('bookings') && !BK.loaded) loadBookingData().then(() => { if (S.view === 'scripts') renderScripts(); }).catch(console.warn);
+  if (SC.sub) return renderScript(SC.sub);
+  renderScriptList();
+}
+function renderScriptList(){
+  const q = SC.q.toLowerCase(), weekAgo = Date.now() - 7 * 864e5;
+  const tabs = [
+    ['all', 'All', () => true],
+    ['open', 'Not on an order', r => !r.booking_id],
+    ['linked', 'On an order', r => !!r.booking_id],
+    ['shared', 'Copied or sent', r => scShares(r).length > 0],
+  ];
+  const f = (tabs.find(t => t[0] === SC.tab) || tabs[0])[2];
+  const rows = SC.list.filter(f).filter(r => !q || [r.address, r.agent_name, r.brokerage, r.property_type].join(' ').toLowerCase().includes(q));
+  $('#scriptsView').innerHTML = `
+    <div class="page-head"><div><h1>Scripts</h1><p>Every submission from <a href="https://knoxview.com/script" target="_blank" rel="noopener">knoxview.com/script</a>, with the agent's answers and the scripts they got.</p></div>
+      <div class="home-actions"><button class="btn" id="scCopyLink">${hqi('link')} Copy Script Builder link</button><button class="btn" id="scReload">Refresh</button></div></div>
+    <div class="bk-kpis">
+      <div class="kpi-mini"><b>${SC.list.filter(r => new Date(r.created_at).getTime() >= weekAgo).length}</b><span>this week</span></div>
+      <div class="kpi-mini"><b>${SC.list.filter(r => !r.booking_id).length}</b><span>not on an order</span></div>
+      <div class="kpi-mini"><b>${SC.list.filter(r => scShares(r).length).length}</b><span>copied or sent</span></div>
+      <div class="kpi-mini"><b>${SC.list.length}</b><span>all time</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="seg" id="scTabs">${tabs.map(([k, l, fn]) => `<button data-t="${k}" class="${SC.tab === k ? 'active' : ''}">${l} <span class="muted">${SC.list.filter(fn).length}</span></button>`).join('')}</div>
+      <input type="search" id="scSearch" placeholder="Search address, agent, brokerage…" value="${esc(SC.q)}" />
+    </div>
+    ${rows.length ? rows.map(r => { const o = scOrder(r), sh = scShares(r).length, vs = scVers(r.id).length; return `
+      <a class="hr-row" href="#/scripts/${r.id}">
+        <span class="hr-av">${hqi('file')}</span>
+        <span class="hr-main"><b>${esc(r.address || 'No address')}</b><small>${[r.agent_name, r.brokerage, r.property_type, 'submitted ' + hrAgo(r.created_at)].filter(Boolean).map(esc).join(' · ')}</small></span>
+        <span class="hr-right">${r.tone ? `<span class="sc-pill">${esc(r.tone)}</span>` : ''}${vs > 1 ? `<span class="sc-pill">${vs} versions</span>` : ''}${sh ? `<span class="sc-pill ok">${sh === 1 ? 'Shared' : `Shared ${sh}×`}</span>` : ''}${r.booking_id ? `<span class="sc-pill ok">${o ? 'Order #' + esc(o.order_no || o.number || '') : 'On an order'}</span>` : '<span class="sc-pill">No order</span>'}</span>
+      </a>`; }).join('')
+      : `<div class="panel bk-empty"><p>${SC.list.length ? 'No scripts here.' : 'No scripts yet. Share <b>knoxview.com/script</b> with an agent to get the first one.'}</p></div>`}`;
+  $('#scTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; SC.tab = b.dataset.t; renderScriptList(); };
+  $('#scSearch').oninput = e => { SC.q = e.target.value; const pos = e.target.selectionStart; renderScriptList(); const i = $('#scSearch'); i.focus(); i.setSelectionRange(pos, pos); };
+  $('#scCopyLink').onclick = () => navigator.clipboard.writeText('https://knoxview.com/script').then(() => toast('Script Builder link copied'), () => toast('knoxview.com/script'));
+  $('#scReload').onclick = async () => { SC.loaded = false; await loadScripts(true); renderScriptList(); };
+}
+function scLines(items, on){
+  return `<ol class="sc-lines">${items.map(([m, t, isOn]) => `<li class="${isOn ? 'on' : ''}"><b>${esc(m)}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
+}
+function renderScript(id){
+  const root = $('#scriptsView'), r = SC.list.find(x => x.id === id);
+  if (!r) { root.innerHTML = '<p class="muted">That script isn\'t available. <a href="#/scripts">Back to Scripts</a></p>'; return; }
+  const s = scLatest(r), vs = scVers(r.id), o = scOrder(r), feats = Array.isArray(r.features) ? r.features : [];
+  const guided = feats.length || r.area || r.day_to_day || r.extra;
+  const ans = (label, val) => val ? `<p class="sc-sec">${esc(label)}</p><p class="sc-p">${esc(val)}</p>` : '';
+  const canOrders = viewAllowed('bookings') && BK.loaded;
+  const street = (r.address || '').split(',')[0].trim().toLowerCase();
+  const orders = canOrders ? [...BK.list].sort((a, b) => {
+    const m = x => street && (x.address || '').toLowerCase().startsWith(street) ? 0 : 1;
+    return m(a) - m(b) || new Date(b.created_at) - new Date(a.created_at);
+  }).slice(0, 300) : [];
+  root.innerHTML = `
+    <a href="#/scripts" class="hr-back">← All scripts</a>
+    <div class="hr-head">
+      <span class="hr-av lg">${hqi('file')}</span>
+      <div class="hr-id"><h1>${esc(r.address || 'No address')}</h1>
+        <p class="muted">${esc([r.agent_name, r.brokerage].filter(Boolean).join(' · ') || 'Agent not given')} · submitted ${esc(fmtDateTime(r.created_at))}</p>
+        <div class="sc-facts" style="margin-top:8px">${[r.property_type, ...scFacts(r)].filter(Boolean).map(x => `<span class="sc-fact">${esc(x)}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="hr-grid">
+      <div class="hr-col">
+        <section class="panel"><h2>Latest script ${s ? '<button class="btn small" id="scCopy" style="margin-left:auto">Copy</button>' : ''}</h2>
+          ${s ? `<p class="sc-sec">${s.hook ? 'Hook (locked by the agent)' : 'Hook options'}</p>
+            ${s.hook ? scLines([['★', s.hook, true]]) : scLines(s.hooks.map((h, i) => [String.fromCharCode(65 + i), h]))}
+            <p class="sc-sec">Script</p>${scLines([...s.body.map((b, i) => [String(i + 1), b]), [String(s.body.length + 1), s.cta]])}`
+            : '<p class="muted" style="margin:0">No script was saved for this submission.</p>'}
+        </section>
+        <section class="panel"><h2>Agent's answers</h2>
+          ${guided ? `${feats.length ? `<p class="sc-sec">Top things they'd show first</p><ol class="sc-list">${feats.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+            ${ans("What's great about where it sits", r.area)}${ans('What you can do there day to day', r.day_to_day)}${ans('Anything else', r.extra)}`
+            : ans('What they told us', r.ramble) || '<p class="muted" style="margin:0">No details given.</p>'}
+          ${ans('Tone', r.tone)}${ans('Their go-to line', r.signature_line)}
+        </section>
+      </div>
+      <div class="hr-col">
+        <section class="panel"><h2>Order</h2>
+          ${o ? `<p style="margin:0 0 10px"><a href="#/bookings/${o.id}"><b>Order #${esc(o.order_no || o.number || '')}</b></a> · ${esc(o.address || '')}${o.shoot_start ? ' · shoot ' + esc(fmtDate(o.shoot_start)) : ''}</p>` : r.booking_id ? '<p style="margin:0 0 10px">Attached to an order.</p>' : '<p class="muted" style="margin:0 0 10px">Not attached to an order yet.</p>'}
+          ${canOrders ? `<div class="ap-inline" style="display:flex;gap:8px"><select id="scOrderPick" style="flex:1;min-width:0"><option value="">${r.booking_id ? 'Detach from order' : 'Pick an order…'}</option>${orders.map(b => `<option value="${b.id}" ${b.id === r.booking_id ? 'selected' : ''}>#${esc(String(b.order_no || b.number || ''))} · ${esc(b.address || 'No address')}${b.shoot_start ? ' · ' + esc(fmtDate(b.shoot_start)) : ''}</option>`).join('')}</select><button class="btn small primary" id="scOrderSave">Save</button></div>` : viewAllowed('bookings') ? '<p class="muted" style="margin:0">Loading orders…</p>' : ''}
+        </section>
+        <section class="panel"><h2>Activity</h2>
+          <p class="sc-sec">Shared</p>
+          ${scShares(r).length ? `<ul class="sc-list">${scShares(r).map(x => `<li>${esc({ copy: 'Copied', pdf: 'Downloaded PDF', text: 'Texted', email: 'Emailed' }[x.how] || x.how)} · ${esc(fmtDateTime(x.at))}</li>`).join('')}</ul>` : '<p class="muted" style="margin:0">Not copied or sent yet.</p>'}
+          <p class="sc-sec">Usage</p><p class="sc-p">${r.full_count || 0} full ${r.full_count === 1 ? 'script' : 'scripts'} · ${r.body_count || 0} body ${r.body_count === 1 ? 'rewrite' : 'rewrites'}</p>
+        </section>
+        <section class="panel"><h2>All versions <span class="muted">${vs.length}</span></h2>
+          ${vs.length ? [...vs].reverse().map(v => `<details class="sc-ver"><summary><b>${v.kind === 'full' ? 'New hooks and script' : 'Body rewrite'}</b> <span class="muted">· ${esc(fmtDateTime(v.created_at))}</span></summary>
+            ${v.kind === 'full' ? scLines((v.hooks || []).map((h, i) => [String.fromCharCode(65 + i), h])) : `<p class="sc-sec">Under hook</p><p class="sc-p">${esc(v.locked_hook || '')}</p>`}
+            <div style="margin-top:8px">${scLines([...(v.body || []).map((b, i) => [String(i + 1), b]), [String((v.body || []).length + 1), v.cta || '']])}</div></details>`).join('') : '<p class="muted" style="margin:0">None.</p>'}
+        </section>
+      </div>
+    </div>`;
+  if ($('#scCopy')) $('#scCopy').onclick = () => navigator.clipboard.writeText(scText(r)).then(() => toast('Script copied'), () => toast("Couldn't copy"));
+  if ($('#scOrderSave')) $('#scOrderSave').onclick = async () => {
+    const booking_id = $('#scOrderPick').value || null;
+    const { error } = await sb.from('script_requests').update({ booking_id, updated_at: new Date().toISOString() }).eq('id', r.id);
+    if (error) return fail(error);
+    r.booking_id = booking_id; scBadge(); toast(booking_id ? 'Attached to order' : 'Detached from order'); renderScript(r.id);
+  };
+}
 
 /* ===================== VIRTUAL STAGING (#/staging) =====================
    Drop 1–10 photos → label each room (Claude pre-fills its guess) → Confirm & Stage.
