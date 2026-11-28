@@ -6786,7 +6786,7 @@ function renderScript(id){
             : '<p class="muted" style="margin:0">No script was saved for this submission.</p>'}
         </section>
         <section class="panel"><h2>Agent's answers</h2>
-          ${guided ? `${feats.length ? `<p class="sc-sec">Top things they'd show first</p><ol class="sc-list">${feats.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+          ${guided ? `${feats.length ? `<p class="sc-sec">Top things they'd show first</p>${feats.length > 1 ? `<ol class="sc-list">${feats.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p class="sc-p">${esc(feats[0])}</p>`}` : ''}
             ${ans("What's great about where it sits", r.area)}${ans('What you can do there day to day', r.day_to_day)}${ans('Anything else', r.extra)}`
             : ans('What they told us', r.ramble) || '<p class="muted" style="margin:0">No details given.</p>'}
           ${ans('Tone', r.tone)}${ans('Their go-to line', r.signature_line)}
