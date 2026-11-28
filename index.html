@@ -6722,7 +6722,7 @@ function renderScriptList(){
     ['shared', 'Copied or sent', r => scShares(r).length > 0],
   ];
   const f = (tabs.find(t => t[0] === SC.tab) || tabs[0])[2];
-  const rows = SC.list.filter(f).filter(r => !q || [r.address, r.agent_name, r.brokerage, r.property_type].join(' ').toLowerCase().includes(q));
+  const rows = SC.list.filter(f).filter(r => !q || [r.address, r.agent_name, r.brokerage, r.property_type, r.agent_email, r.agent_phone].join(' ').toLowerCase().includes(q));
   $('#scriptsView').innerHTML = `
     <div class="page-head"><div><h1>Scripts</h1><p>Every submission from <a href="https://knoxview.com/script" target="_blank" rel="noopener">knoxview.com/script</a>, with the agent's answers and the scripts they got.</p></div>
       <div class="home-actions"><button class="btn" id="scCopyLink">${hqi('link')} Copy Script Builder link</button><button class="btn" id="scReload">Refresh</button></div></div>
@@ -6734,12 +6734,12 @@ function renderScriptList(){
     </div>
     <div class="toolbar">
       <div class="seg" id="scTabs">${tabs.map(([k, l, fn]) => `<button data-t="${k}" class="${SC.tab === k ? 'active' : ''}">${l} <span class="muted">${SC.list.filter(fn).length}</span></button>`).join('')}</div>
-      <input type="search" id="scSearch" placeholder="Search address, agent, brokerage…" value="${esc(SC.q)}" />
+      <input type="search" id="scSearch" placeholder="Search address, agent, email, phone…" value="${esc(SC.q)}" />
     </div>
     ${rows.length ? rows.map(r => { const o = scOrder(r), sh = scShares(r).length, vs = scVers(r.id).length; return `
       <a class="hr-row" href="#/scripts/${r.id}">
         <span class="hr-av">${hqi('file')}</span>
-        <span class="hr-main"><b>${esc(r.address || 'No address')}</b><small>${[r.agent_name, r.brokerage, r.property_type, 'submitted ' + hrAgo(r.created_at)].filter(Boolean).map(esc).join(' · ')}</small></span>
+        <span class="hr-main"><b>${esc(r.address || 'No address')}</b><small>${[r.agent_name, r.agent_email || r.agent_phone, r.property_type, 'submitted ' + hrAgo(r.created_at)].filter(Boolean).map(esc).join(' · ')}</small></span>
         <span class="hr-right">${r.tone ? `<span class="sc-pill">${esc(r.tone)}</span>` : ''}${vs > 1 ? `<span class="sc-pill">${vs} versions</span>` : ''}${sh ? `<span class="sc-pill ok">${sh === 1 ? 'Shared' : `Shared ${sh}×`}</span>` : ''}${r.booking_id ? `<span class="sc-pill ok">${o ? 'Order #' + esc(o.order_no || o.number || '') : 'On an order'}</span>` : '<span class="sc-pill">No order</span>'}</span>
       </a>`; }).join('')
       : `<div class="panel bk-empty"><p>${SC.list.length ? 'No scripts here.' : 'No scripts yet. Share <b>knoxview.com/script</b> with an agent to get the first one.'}</p></div>`}`;
@@ -6769,6 +6769,11 @@ function renderScript(id){
       <span class="hr-av lg">${hqi('file')}</span>
       <div class="hr-id"><h1>${esc(r.address || 'No address')}</h1>
         <p class="muted">${esc([r.agent_name, r.brokerage].filter(Boolean).join(' · ') || 'Agent not given')} · submitted ${esc(fmtDateTime(r.created_at))}</p>
+        <div class="hr-contact">
+          ${r.agent_email ? `<a href="mailto:${esc(r.agent_email)}">${hqi('mail')} ${esc(r.agent_email)}</a>` : ''}
+          ${r.agent_phone ? `<a href="sms:${esc(r.agent_phone.replace(/[^\d+]/g, ''))}">${hqi('phone')} ${esc(r.agent_phone)}</a>` : ''}
+          ${r.send_by ? `<span>Wants it by <b>${r.send_by === 'text' ? 'text' : 'email'}</b></span>` : ''}
+        </div>
         <div class="sc-facts" style="margin-top:8px">${[r.property_type, ...scFacts(r)].filter(Boolean).map(x => `<span class="sc-fact">${esc(x)}</span>`).join('')}</div>
       </div>
     </div>
