@@ -2027,6 +2027,72 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
 .sc-lines li b{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:11px;color:var(--muted)}.sc-lines li.on{border-color:var(--accent,#5b8def)}.sc-lines li.on b{background:var(--accent,#5b8def);border-color:var(--accent,#5b8def);color:#fff}
 .sc-ver{border-top:1px solid var(--border);padding:10px 0}.sc-ver:first-of-type{border-top:0;padding-top:0}.sc-ver summary{cursor:pointer;font-size:13px}.sc-ver .sc-lines{margin-top:8px}
 .sc-pill{font-size:11.5px;border-radius:999px;padding:2px 8px;background:var(--panel-2);border:1px solid var(--border);white-space:nowrap}.sc-pill.ok{border-color:#3d9a6a;color:#3d9a6a}
+
+/* ===== Owner Home feed (Dec 2026) ===== */
+.hf{max-width:760px;margin:0 auto}
+.hf-hello{margin:2px 2px 14px}.hf-hello h1{margin:0;font-family:var(--font-display);font-size:30px;font-weight:600;line-height:1.1}.hf-hello p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.hf-qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.hf-qa>*{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:15px 6px 13px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:transform .1s,border-color .1s}
+.hf-qa>*:hover{border-color:#bccadc;transform:translateY(-1px)}
+.hf-qa .hqi{width:25px;height:25px;stroke-width:1.8}
+.hf-qa .t .hqi{color:var(--accent-2)}.hf-qa .o .hqi{color:var(--photo)}.hf-qa .c .hqi{color:var(--ok)}
+.hf-tabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.hf-tabs>button,.hf-more{border:none;background:none;padding:9px 12px;font-weight:600;color:var(--muted);font-size:14.5px;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:6px;position:relative}
+.hf-tabs>button.on{color:var(--text);background:var(--panel)}
+.hf-tabs>button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+.hf-tabs .n{font-size:11px;background:var(--accent-2);color:#fff;border-radius:9px;padding:1px 7px;font-weight:700}
+.hf-tabs .n.ok{background:#e5f4ec;color:var(--ok)}
+.hf-more-wrap{margin-left:auto;position:relative}.hf-more .hqi{width:14px;height:14px}
+.hf-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(29,50,80,.16);padding:6px;min-width:230px}
+.hf-pop a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-weight:500}
+.hf-pop a:hover{background:var(--panel-2)}.hf-pop .hqi{width:17px;height:17px;color:var(--muted)}
+.hf-chips{display:flex;gap:7px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px;scrollbar-width:none}.hf-chips::-webkit-scrollbar{display:none}
+.hf-chip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:7px 13px;font-weight:600;font-size:13px;color:var(--text)}
+.hf-chip .hqi{width:15px;height:15px}.hf-chip i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.hf-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}.hf-chip.on i{color:#bccadc}
+.hf-search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:0 12px;margin-bottom:8px;color:var(--muted)}
+.hf-search .hqi{width:18px;height:18px;flex:none}
+.hf-search input{border:none;background:none;padding:11px 0;outline:none;flex:1;min-width:0;font-size:14.5px}
+.hf-selrow{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:10px;min-height:46px}
+.hf-sel-l{font-weight:600;font-size:13.5px}.hf-selrow small{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
+.hf-sel-acts{margin-left:auto;display:flex;gap:6px}
+.hf-cb{width:20px;height:20px;border:1.6px solid #b9c0cb;border-radius:6px;flex:none;background:#fff;padding:0;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;line-height:1}
+.hf-cb.on{background:var(--accent);border-color:var(--accent)}.hf-cb.ph{visibility:hidden}
+.hf-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow);cursor:pointer}
+.hf-card:hover{border-color:#bccadc}
+.hf-row{display:flex;gap:11px;align-items:flex-start}.hf-row>.hf-cb{margin-top:11px}
+.hf-tile{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none;overflow:hidden}
+.hf-tile .hqi{width:21px;height:21px;stroke-width:1.8;margin:0;vertical-align:0;flex:none}.hf-tile img{width:100%;height:100%;object-fit:cover}
+.hf-tile.hf-task{background:var(--accent);color:#fff}.hf-tile.hf-msg{background:var(--accent-soft);color:var(--accent-2)}.hf-tile.hf-ord{background:var(--photo-soft);color:var(--photo)}.hf-tile.hf-cal{background:#e5f4ec;color:var(--ok)}
+.hf-main{flex:1;min-width:0}
+.hf-h{display:flex;gap:8px;align-items:baseline}
+.hf-h b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.hf-h b .flag{color:var(--danger);margin-right:4px}
+.hf-h time{font-size:11.5px;color:var(--muted);flex:none}
+.hf-s{color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hf-pill{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--panel-2);color:var(--muted)}
+.hf-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.hf-pill.warn{background:#fbf1e1;color:var(--warn)}.hf-pill.ok{background:#e5f4ec;color:var(--ok)}.hf-pill.blue{background:var(--photo-soft);color:var(--photo)}.hf-pill.red{background:#fbe9e7;color:var(--danger)}
+.hf-acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin-top:10px}
+.hf-acts .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:10px;font-weight:600}
+.hf-acts .hqi{width:15px;height:15px}
+.hf-who{width:auto;max-width:180px;flex:0 1 180px;padding:5px 8px;font-size:13px;border-radius:10px;font-weight:600}
+.hf-empty{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);text-align:center;padding:34px 12px;font-size:13.5px}
+.hf-empty .hqi{width:28px;height:28px;color:var(--ok)}
+.hf-note{text-align:center;padding:12px}
+/* phone bottom bar */
+.bnav{display:none}
+@media (max-width:900px){
+  .bnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:35;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:24px;padding:6px 4px;box-shadow:0 8px 24px rgba(29,50,80,.16)}
+  .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 0;border-radius:16px;position:relative}
+  .bnav a svg{width:22px;height:22px}
+  .bnav a.on{background:var(--accent-soft);color:var(--accent)}
+  .bnav .bn-bd{position:absolute;top:1px;left:calc(50% + 6px);background:#d9534f;color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:0 5px;line-height:15px}
+  body:not(.bnav-off) main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body.bnav-off .bnav,body.menu-open .bnav{display:none}
+  .hf-hello h1{font-size:25px}
+}
+@media (max-width:520px){ .hf-h{flex-direction:column;gap:1px} .hf-h b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14.5px;line-height:1.3} .hf-h time{order:3} .hf-qa{gap:8px} .hf-tabs>button,.hf-more{padding:9px 9px;font-size:14px} .hf-selrow small{display:none} .hf-acts .btn{flex:1;justify-content:center} .hf-who{flex:1 1 140px;max-width:none} }
 </style>
 </head>
 <body>
@@ -2135,6 +2201,13 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
     </span>
     <button class="icon-btn" id="gsBtn" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
   </header>
+  <nav class="bnav" id="bnav" aria-label="Quick menu">
+    <a href="#/home" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/></svg><span>Home</span></a>
+    <a href="#/chat" data-bn="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chat</span></a>
+    <a href="#/bookings" data-bn="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Orders</span></a>
+    <a href="#/tasks" data-bn="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Tasks</span><b class="bn-bd hidden"></b></a>
+    <a href="#" data-bn="menu" id="bnMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Menu</span></a>
+  </nav>
   <div class="app-body">
 
   <main>
@@ -2428,6 +2501,7 @@ $('#signOut').onclick = doSignOut;
 try { if (localStorage.getItem('kvhq.sideMini') === '1') document.body.classList.add('side-mini'); } catch (e) {}
 $('#sideCollapse').onclick = () => { const on = document.body.classList.toggle('side-mini'); try { localStorage.setItem('kvhq.sideMini', on ? '1' : '0'); } catch (e) {} };
 $('#menuBtn').onclick = () => { document.body.classList.add('menu-open'); const act = document.querySelector('#tabs a.active:not(.hidden)'); const side = document.querySelector('.side'); side.scrollTop = 0; if (act) requestAnimationFrame(() => act.scrollIntoView({ block: 'nearest' })); };
+$('#bnMenu').onclick = e => { e.preventDefault(); $('#menuBtn').onclick(); };
 $('#sideClose').onclick = $('#sideScrim').onclick = () => document.body.classList.remove('menu-open');
 $('#tabs').addEventListener('click', e => { if (e.target.closest('a[href]')) document.body.classList.remove('menu-open'); }); // dropdown headers keep the menu open
 /* Phones: swipe in from the left edge to open the menu, swipe it back to close (follows the finger) */
@@ -2997,6 +3071,7 @@ function render(){
   if (S.view === 'projects') renderProjects();
   if (S.view === 'agents') renderAgents();
   if (S.view === 'team') renderTeam();
+  paintBnav();
 }
 
 /* ----- 3D Tours board (Projects → 3D Tours). One card per order with a Zillow 3D tour.
@@ -3348,7 +3423,7 @@ function widgetHTML(w, span){
   return '';
 }
 async function renderHome(){
-  if (isOwner()) return renderOwnerHome();
+  if (isOwner()) return renderFeedHome();
   const now = new Date();
   const layout = homeLayout(S.me.role);
   const ok = Object.fromEntries(HOME_WIDGETS.map(([k, , , allow]) => [k, allow()]));
@@ -3428,8 +3503,193 @@ async function renderOwnerHome(){
     if (S.view === 'home') paintHomeOrders();
   }
 }
+/* ----- Owner home (Dec 2026): one feed in an inbox-style layout ------------------------------------
+   Quick actions (New Task / New Order / Appointment), tabs (Today / Mine / All / More), filter chips
+   (Everything / Tasks / Messages / Orders / Calendar), a search box and one list of cards: scanned
+   Gmail + Quo messages, tasks, today's appointments and orders. Tick cards to finish or dismiss them in bulk.
+   Tab and chip choices are remembered on this device. Team members keep the widget home set in Team → Roles. */
+const HF = { tab: 'all', f: 'all', q: '', sel: new Set(), cal: [], calOk: false };
+try { const s = JSON.parse(localStorage.getItem('hq.home.feed') || '{}'); if (['today','mine','all'].includes(s.tab)) HF.tab = s.tab; if (['all','task','msg','ord','cal'].includes(s.f)) HF.f = s.f; } catch (e) {}
+const hfSave = () => { try { localStorage.setItem('hq.home.feed', JSON.stringify({ tab: HF.tab, f: HF.f })); } catch (e) {} };
+const HF_PLUS = '<svg class="hqi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const HF_CHEV = '<svg class="hqi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+async function renderFeedHome(){
+  const now = new Date();
+  const calOk = can('calendar'), taskOk = can('tasks'), ordOk = viewAllowed('bookings');
+  HF.sel.clear();
+  $('#homeView').innerHTML = `<div class="hf" id="homeFeed">
+    <div class="hf-hello"><h1>${greeting()}, ${esc(firstName(S.me.full_name))}</h1><p>${now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p></div>
+    <div class="hf-qa">
+      ${taskOk ? `<button type="button" class="t" id="hfNewTask">${hqi('checkbox')}<span>New Task</span></button>` : ''}
+      ${ordOk ? `<a class="o" href="#/bookings/new">${hqi('package')}<span>New Order</span></a>` : ''}
+      ${calOk ? `<button type="button" class="c" id="hfNewAppt">${hqi('calendar')}<span>Appointment</span></button>` : ''}
+    </div>
+    <div class="hf-tabs" id="hfTabs">
+      <button type="button" data-tab="today">Today <span class="n" id="hfNToday"></span></button>
+      <button type="button" data-tab="mine">Mine <span class="n" id="hfNMine"></span></button>
+      <button type="button" data-tab="all">All</button>
+      <span class="hf-more-wrap"><button type="button" class="hf-more" id="hfMore" aria-haspopup="true" aria-expanded="false">More ${HF_CHEV}</button>
+        <div class="hf-pop hidden" id="hfPop">
+          <a href="#" data-hfm="review">${hqi('inbox')} Review scanned messages</a>
+          ${taskOk ? `<a href="#/tasks">${hqi('checkbox')} All tasks</a>` : ''}
+          ${ordOk ? `<a href="#/bookings">${hqi('package')} All orders</a>` : ''}
+          ${calOk ? `<a href="#/calendar">${hqi('calendar')} Week calendar</a>` : ''}
+          ${can('photo') || can('video') ? `<a href="#/projects/all">${hqi('folder')} Projects</a>` : ''}
+        </div></span>
+    </div>
+    <div class="hf-chips" id="hfChips"></div>
+    <div class="hf-search"><svg class="hqi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="hfQ" placeholder="Search tasks, orders, agents, addresses…" autocomplete="off" value="${esc(HF.q)}"></div>
+    <div class="hf-selrow" id="hfSelRow"></div>
+    <div id="hfList"><div class="none">Loading…</div></div>
+  </div>`;
+  const root = $('#homeFeed');
+  root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { HF.tab = b.dataset.tab; hfSave(); paintFeed(); });
+  const pop = $('#hfPop'), more = $('#hfMore');
+  more.onclick = e => { e.stopPropagation(); const open = pop.classList.toggle('hidden') === false; more.setAttribute('aria-expanded', open); if (open) setTimeout(() => document.addEventListener('click', () => { pop.classList.add('hidden'); more.setAttribute('aria-expanded', 'false'); }, { once: true }), 0); };
+  const rv = pop.querySelector('[data-hfm="review"]'); if (rv) rv.onclick = e => { e.preventDefault(); openSuggestionReview(); };
+  $('#hfQ').oninput = e => { HF.q = e.target.value.trim().toLowerCase(); paintFeed(); };
+  if ($('#hfNewTask')) $('#hfNewTask').onclick = openQuickTask;
+  if ($('#hfNewAppt')) $('#hfNewAppt').onclick = () => S.cal.status?.connected ? openCalForm({ kind:'event' }) : (location.hash = '#/calendar');
+  paintFeed();
+  feedLoadCal();
+  if (ordOk && !BK.loaded) { try { await loadBookingData(); } catch (e) { HF.ordErr = true; } if (S.view === 'home') paintFeed(); }
+}
+async function feedLoadCal(force){
+  HF.calOk = !!(can('calendar') && S.cal.status?.connected);
+  if (!HF.calOk) { HF.cal = []; return; }
+  const t0 = startOfDay(new Date());
+  try { const items = await fetchRange(t0, addDays(t0, 1), force); HF.cal = items.filter(e => sameDay(e.s, t0) && e.kind !== 'booked' && (e.allDay || e.e > new Date())); }
+  catch (e) { HF.cal = []; }
+  if (S.view === 'home') paintFeed();
+}
+function feedItems(){
+  const t0 = today(), now = new Date().toISOString(), out = [];
+  // today's appointments
+  HF.cal.forEach(e => out.push({ k: 'cal', id: 'c' + e.id, ev: e, today: true, mine: true, sort: 0,
+    text: [e.title, e.location].join(' ') }));
+  // scanned Gmail + Quo messages
+  (S.suggestions || []).forEach(g => out.push({ k: 'msg', id: 'm' + g.id, g, today: String(g.received_at || g.created_at || '').slice(0, 10) === t0, mine: true, sort: 1,
+    text: [g.title, g.from_name, g.from_contact, g.snippet].join(' ') }));
+  // tasks: mine, plus ones I handed to someone else
+  const tasks = can('tasks') ? openTasks().filter(t => !isParked(t) && (t.assigned_to === S.me.id || t.created_by === S.me.id)).sort(sortTasks) : [];
+  tasks.forEach(t => out.push({ k: 'task', id: 't' + t.id, t, mine: t.assigned_to === S.me.id, today: t.assigned_to === S.me.id && ((t.due_date && t.due_date <= t0) || t.priority === 'high'), sort: 2,
+    text: [t.title, agentName(t.agent_id), CAT[t.category]?.label, memberName(t.assigned_to)].join(' ') }));
+  // orders: shot and waiting on delivery, upcoming, then delivered in the last 14 days
+  if (viewAllowed('bookings') && BK.loaded) {
+    const all = BK.list.filter(b => !isBrand(b) && b.status !== 'cancelled');
+    const waiting = all.filter(b => !b.delivered_at && (b.status === 'completed' || (b.shoot_end && b.shoot_end < now))).sort((a, b) => String(b.shoot_start || '').localeCompare(String(a.shoot_start || '')));
+    const upcoming = all.filter(b => !b.delivered_at && !waiting.includes(b)).sort((a, b) => String(a.shoot_start || '9').localeCompare(String(b.shoot_start || '9')));
+    const recent = new Date(Date.now() - 14 * 864e5).toISOString();
+    const delivered = all.filter(b => b.delivered_at && b.delivered_at >= recent).sort((a, b) => String(b.delivered_at).localeCompare(String(a.delivered_at))).slice(0, 5);
+    [...waiting.map(b => [b, 'wait']), ...upcoming.map(b => [b, 'up']), ...delivered.map(b => [b, 'done'])].forEach(([b, st]) => out.push({ k: 'ord', id: 'o' + b.id, b, st, mine: false, sort: 3,
+      today: st === 'wait' || (b.shoot_start && String(b.shoot_start).slice(0, 10) === t0) || isoDay(new Date(b.shoot_start || 0)) === t0,
+      text: [ordTitle(b), b.city, bkClient(b), ordNo(b)].join(' ') }));
+  }
+  return out;
+}
+function feedCardHTML(x){
+  const cb = sel => `<button type="button" class="hf-cb ${HF.sel.has(x.id) ? 'on' : ''}" data-sel="${x.id}" aria-label="Select">${HF.sel.has(x.id) ? '✓' : ''}</button>`;
+  if (x.k === 'cal') { const e = x.ev, sp = e.spiro;
+    return `<div class="hf-card" data-hfc="${x.id}"><div class="hf-row"><span class="hf-cb ph"></span><span class="hf-tile hf-cal">${hqi(e.kind === 'shoot' ? 'camera' : 'calendar')}</span>
+      <div class="hf-main"><div class="hf-h"><b>${esc(e.title)}</b><time>${e.allDay ? 'All day' : esc(fmtT(e.s) + '–' + fmtT(e.e))}</time></div>
+        <div class="hf-s">${e.location ? esc(shortAddr(e.location)) : e.kind === 'block' ? 'Time block' : 'Appointment'}${sp?.bundle ? ' · ' + esc(sp.bundle) : ''}</div>
+        <span class="hf-pill ${e.s <= new Date() ? 'ok' : 'blue'}"><i></i>${e.allDay ? 'Today' : e.s <= new Date() ? 'Happening now' : 'Today at ' + esc(fmtT(e.s))}</span></div></div>
+      ${e.location ? `<div class="hf-acts"><a class="btn small" href="${esc(mapsUrl(e.location))}" target="_blank" rel="noopener">${hqi('map')} Directions</a></div>` : ''}</div>`; }
+  if (x.k === 'msg') { const g = x.g, quo = g.source === 'quo';
+    return `<div class="hf-card" data-hfc="${x.id}"><div class="hf-row">${cb()}<span class="hf-tile hf-msg">${hqi(quo ? 'phone' : 'mail')}</span>
+      <div class="hf-main"><div class="hf-h"><b>${esc(g.title)}</b><time>${esc(ago(g.received_at || g.created_at))}</time></div>
+        <div class="hf-s">${esc(g.from_name || g.from_contact || (quo ? 'Quo' : 'Gmail'))}${g.snippet ? ' · ' + esc(g.snippet) : ''}</div>
+        <span class="hf-pill blue"><i></i>From ${quo ? 'Quo' : 'Gmail'} · needs a decision</span></div></div>
+      <div class="hf-acts"><button type="button" class="btn small" data-hf-dismiss="${g.id}">Dismiss</button><button type="button" class="btn small primary" data-hf-add="${g.id}">${HF_PLUS} Add as task</button></div></div>`; }
+  if (x.k === 'task') { const t = x.t, t0 = today(), late = t.due_date && t.due_date < t0, people = S.team.filter(m => m.active || m.id === t.assigned_to);
+    const days = t.due_date ? Math.round((new Date(t.due_date + 'T12:00:00') - new Date(t0 + 'T12:00:00')) / 864e5) : null;
+    const pill = late ? `<span class="hf-pill red"><i></i>${days === -1 ? 'Due yesterday' : -days + ' days late'}</span>` : days === 0 ? `<span class="hf-pill warn"><i></i>Due today</span>` : days !== null && days <= 3 ? `<span class="hf-pill warn"><i></i>Due ${days === 1 ? 'tomorrow' : 'in ' + days + ' days'}</span>` : t.priority === 'high' ? `<span class="hf-pill red"><i></i>High priority</span>` : t.status === 'doing' ? `<span class="hf-pill blue"><i></i>In progress</span>` : '';
+    return `<div class="hf-card" data-hfc="${x.id}" data-hf-task="${t.id}"><div class="hf-row">${cb()}<span class="hf-tile hf-task">${hqi('checkbox')}</span>
+      <div class="hf-main"><div class="hf-h"><b>${t.priority === 'high' ? '<span class="flag">!</span>' : ''}${esc(t.title)}</b><time>${t.due_date ? 'Due ' + esc(new Date(t.due_date + 'T12:00:00').toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' })) : 'No due date'}</time></div>
+        <div class="hf-s">${esc([CAT[t.category]?.label || 'General', agentName(t.agent_id)].filter(Boolean).join(' · '))}</div>${pill}</div></div>
+      <div class="hf-acts"><select class="hf-who" data-hf-who="${t.id}" title="Assigned to">${people.map(m => `<option value="${m.id}" ${m.id === t.assigned_to ? 'selected' : ''}>${esc(m.full_name || 'Team member')}</option>`).join('')}</select>
+        <button type="button" class="btn small" data-hf-done="${t.id}">${hqi('check')} Done</button></div></div>`; }
+  const b = x.b, th = ordThumb(b);
+  const pill = x.st === 'done' ? `<span class="hf-pill ok"><i></i>Delivered ${esc(ordDate(b.delivered_at))}</span>` : x.st === 'wait' ? `<span class="hf-pill warn"><i></i>Shot ${esc(ordDate(b.shoot_start))} · not delivered</span>` : `<span class="hf-pill blue"><i></i>${b.shoot_start ? 'Shoot ' + esc(ordDate(b.shoot_start)) + ' · ' + esc(fmtT(b.shoot_start)) : 'Not scheduled'}</span>`;
+  const pkg = (b.items || []).find(i => i.kind === 'package')?.name;
+  return `<div class="hf-card" data-hfc="${x.id}" data-hf-ord="${b.id}"><div class="hf-row"><span class="hf-cb ph"></span><span class="hf-tile hf-ord">${th ? `<img src="${esc(th)}" alt="" loading="lazy">` : hqi('home')}</span>
+    <div class="hf-main"><div class="hf-h"><b>${esc([ordTitle(b), b.city].filter(Boolean).join(', ') || 'Order')}</b><time>${esc(ordNo(b))}</time></div>
+      <div class="hf-s">${esc([bkClient(b), pkg].filter(Boolean).join(' · '))}</div>${pill}</div></div>
+    <div class="hf-acts"><a class="btn small" href="#/bookings/${b.id}/media">${hqi('image')} Media Library</a>${b.public_token ? `<a class="btn small" href="${PORTAL_URL}/d/${esc(b.public_token)}" target="_blank" rel="noopener">${hqi('download')} Download page</a>` : ''}</div></div>`;
+}
+function paintFeed(){
+  const root = $('#homeFeed'); if (!root) return;
+  const all = feedItems();
+  const inTab = all.filter(x => HF.tab === 'all' || (HF.tab === 'mine' ? x.mine && x.k !== 'cal' : x.today));
+  const cnt = k => inTab.filter(x => x.k === k).length;
+  const nToday = all.filter(x => x.today).length, nMine = all.filter(x => x.mine && x.k === 'task').length;
+  const nt = $('#hfNToday'); nt.textContent = nToday || '0 ✓'; nt.classList.toggle('ok', !nToday);
+  $('#hfNMine').textContent = nMine; $('#hfNMine').classList.toggle('hidden', !nMine);
+  root.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === HF.tab));
+  const chips = [['all', 'Everything', 'inbox', inTab.length], ['task', 'Tasks', 'checkbox', cnt('task')], ['msg', 'Messages', 'mail', cnt('msg')],
+    ...(viewAllowed('bookings') ? [['ord', 'Orders', 'package', cnt('ord')]] : []), ...(can('calendar') ? [['cal', 'Calendar', 'calendar', cnt('cal')]] : [])];
+  $('#hfChips').innerHTML = chips.map(([k, l, ic, n]) => `<button type="button" class="hf-chip ${HF.f === k ? 'on' : ''}" data-f="${k}">${hqi(ic)}${l} <i>${n}</i></button>`).join('');
+  $('#hfChips').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { HF.f = b.dataset.f; hfSave(); paintFeed(); });
+  const list = inTab.filter(x => (HF.f === 'all' || x.k === HF.f) && (!HF.q || x.text.toLowerCase().includes(HF.q))).sort((a, b) => a.sort - b.sort);
+  // drop selections that are no longer visible
+  const vis = new Set(list.map(x => x.id)); [...HF.sel].forEach(id => { if (!vis.has(id)) HF.sel.delete(id); });
+  const selectable = list.filter(x => x.k === 'task' || x.k === 'msg');
+  const nSel = HF.sel.size, selT = [...HF.sel].filter(id => id[0] === 't').length, selM = nSel - selT;
+  $('#hfSelRow').innerHTML = selectable.length ? `<button type="button" class="hf-cb ${nSel && nSel === selectable.length ? 'on' : ''}" id="hfSelAll" aria-label="Select all">${nSel && nSel === selectable.length ? '✓' : ''}</button>
+    <span class="hf-sel-l">${nSel ? `${nSel} selected` : 'Select all'}</span>
+    ${nSel ? `<span class="hf-sel-acts">${selM ? `<button type="button" class="btn small" id="hfBulkDismiss">Dismiss ${selM}</button>` : ''}${selT ? `<button type="button" class="btn small primary" id="hfBulkDone">${hqi('check')} Mark ${selT} done</button>` : ''}</span>` : `<small>Tick cards to complete or dismiss</small>`}` : '';
+  $('#hfSelRow').classList.toggle('hidden', !selectable.length);
+  const loadingOrders = viewAllowed('bookings') && !BK.loaded && !HF.ordErr;
+  const empty = HF.q ? 'Nothing matches that search.' : HF.tab === 'today' ? 'Nothing needs you today. You’re all caught up.' : 'Nothing here. You’re all caught up.';
+  $('#hfList').innerHTML = list.map(feedCardHTML).join('') + (loadingOrders && (HF.f === 'all' || HF.f === 'ord') ? `<div class="none hf-note">Loading orders…</div>` : '') + (HF.ordErr && HF.f === 'ord' ? `<div class="none hf-note">Couldn’t load orders.</div>` : '') + (!list.length && !loadingOrders ? `<div class="hf-empty">${hqi('check')}<span>${empty}</span></div>` : '')
+    + (HF.f === 'cal' && !HF.calOk && can('calendar') ? `<div class="hf-empty"><span>Connect Google Calendar on the <a href="#/calendar">Calendar</a> page to see today’s appointments here.</span></div>` : '');
+  feedWire(list, selectable);
+}
+function feedWire(list, selectable){
+  const box = $('#hfList'), byId = Object.fromEntries(list.map(x => [x.id, x]));
+  box.querySelectorAll('[data-hfc]').forEach(el => el.onclick = e => {
+    if (e.target.closest('a,button,select')) return;
+    const x = byId[el.dataset.hfc]; if (!x) return;
+    if (x.k === 'task') openTask(x.t.id); else if (x.k === 'msg') openSuggestionReview(x.g.id); else if (x.k === 'ord') location.hash = `#/bookings/${x.b.id}`; else if (x.k === 'cal') openCalEvent(x.ev);
+  });
+  box.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { const id = b.dataset.sel; HF.sel.has(id) ? HF.sel.delete(id) : HF.sel.add(id); paintFeed(); });
+  const sa = $('#hfSelAll'); if (sa) sa.onclick = () => { if (HF.sel.size === selectable.length) HF.sel.clear(); else selectable.forEach(x => HF.sel.add(x.id)); paintFeed(); };
+  box.querySelectorAll('[data-hf-add]').forEach(b => b.onclick = async () => { const g = S.suggestions.find(x => x.id === b.dataset.hfAdd); if (!g) return; b.disabled = true; if (!(await acceptSuggestion(g))) b.disabled = false; else paintFeed(); });
+  box.querySelectorAll('[data-hf-dismiss]').forEach(b => b.onclick = async () => { b.disabled = true; if (await dismissSuggestion(b.dataset.hfDismiss)) { toast('Dismissed'); paintFeed(); } else b.disabled = false; });
+  box.querySelectorAll('[data-hf-done]').forEach(b => b.onclick = async () => { b.disabled = true; if (await feedTaskDone([b.dataset.hfDone])) toast('Done ✓'); else b.disabled = false; });
+  box.querySelectorAll('[data-hf-who]').forEach(s => s.onchange = async () => {
+    const t = S.tasks.find(x => x.id === s.dataset.hfWho); if (!t) return;
+    const prev = t.assigned_to; t.assigned_to = s.value;
+    const { error } = await sb.from('tasks').update({ assigned_to: s.value }).eq('id', t.id);
+    if (error) { t.assigned_to = prev; s.value = prev; return fail(error); }
+    toast(s.value === S.me.id ? 'Assigned to you' : `Assigned to ${firstName(memberName(s.value))}`); paintTaskBadge(); paintFeed();
+  });
+  const bd = $('#hfBulkDone'); if (bd) bd.onclick = async () => { const ids = [...HF.sel].filter(id => id[0] === 't').map(id => id.slice(1)); bd.disabled = true; if (await feedTaskDone(ids)) { ids.forEach(id => HF.sel.delete('t' + id)); toast(`${ids.length} task${ids.length === 1 ? '' : 's'} done ✓`); paintFeed(); } else bd.disabled = false; };
+  const bx = $('#hfBulkDismiss'); if (bx) bx.onclick = async () => { const ids = [...HF.sel].filter(id => id[0] === 'm').map(id => id.slice(1)); bx.disabled = true; let n = 0; for (const id of ids) if (await dismissSuggestion(id)) { n++; HF.sel.delete('m' + id); } toast(`Dismissed ${n}`); paintFeed(); };
+}
+async function feedTaskDone(ids){
+  const list = ids.map(id => S.tasks.find(x => x.id === id)).filter(Boolean); if (!list.length) return false;
+  const { error } = await sb.from('tasks').update({ status: 'done' }).in('id', list.map(t => t.id));
+  if (error) { fail(error); return false; }
+  const at = new Date().toISOString(); list.forEach(t => { t.status = 'done'; t.done_at = at; });
+  if (list.some(t => t.repeat)) await loadTasks();
+  paintTaskBadge(); paintFeed(); return true;
+}
+/* Phone bottom bar: Home, Chat, Orders, Tasks, Menu (hidden on computers and inside a chat thread) */
+function paintBnav(){
+  const nav = $('#bnav'); if (!nav) return;
+  nav.querySelector('[data-bn="chat"]').classList.toggle('hidden', !viewAllowed('chat'));
+  nav.querySelector('[data-bn="bookings"]').classList.toggle('hidden', !viewAllowed('bookings'));
+  nav.querySelector('[data-bn="tasks"]').classList.toggle('hidden', !viewAllowed('tasks'));
+  nav.querySelectorAll('[data-bn]').forEach(a => a.classList.toggle('on', a.dataset.bn === (inOrders() ? 'bookings' : S.view)));
+  const n = myOpen().filter(t => t.due_date && t.due_date <= today()).length, bd = nav.querySelector('.bn-bd');
+  bd.textContent = n; bd.classList.toggle('hidden', !n);
+  document.body.classList.toggle('bnav-off', S.view === 'chat');
+}
 // Scanned messages (Gmail + Quo task suggestions): short list on Home, full review in a dialog
 function paintHomeInbox(){
+  if ($('#homeFeed')) return paintFeed();
   const box = $('#homeInbox'); if (!box) return;
   const list = S.suggestions || [], n = list.length;
   const badge = $('#hxInCount'); badge.textContent = n; badge.classList.toggle('zero', !n);
@@ -3469,6 +3729,7 @@ function openSuggestionReview(firstId){
 }
 // Recent orders: Pending (shot and waiting on delivery, then upcoming) or recently Delivered
 function paintHomeOrders(){
+  if ($('#homeFeed')) return paintFeed();
   const box = $('#homeOrders'); if (!box) return;
   const now = new Date().toISOString();
   const all = BK.list.filter(b => !isBrand(b) && b.status !== 'cancelled');
@@ -4990,6 +5251,7 @@ const myOpen = () => openTasks().filter(t => t.assigned_to === S.me.id);
 function paintTaskBadge(){
   const n = myOpen().filter(t => t.due_date && t.due_date <= today()).length;
   const b = $('#taskBadge'); if (!b) return; b.textContent = n; b.classList.toggle('hidden', !n);
+  const bb = document.querySelector('#bnav .bn-bd'); if (bb) { bb.textContent = n; bb.classList.toggle('hidden', !n); }
 }
 async function loadTasks(){
   const { data, error } = await sb.from('tasks').select('*').order('created_at', { ascending:false }).limit(1000);
@@ -5247,6 +5509,7 @@ function renderTasks(){
 
 /* ----- Home panel ----- */
 function paintHomeTasks(){
+  if ($('#homeFeed')) return paintFeed();
   const box = $('#homeTasks'); if (!box) return;
   const t0 = today();
   const mine = myOpen().filter(t => !isParked(t)).sort(sortTasks);
@@ -6386,6 +6649,7 @@ function calConnectHTML(compact){
 
 /* ----- Home: My Day at a Glance ----- */
 async function paintMyDay(){
+  if ($('#homeFeed')) return feedLoadCal(true);
   const box = $('#myDay'); if (!box) return;
   const body = box.querySelector('.md-body'), meta = box.querySelector('.md-meta');
   const st = S.cal.status;
