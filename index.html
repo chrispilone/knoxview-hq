@@ -1475,6 +1475,11 @@ tr.ord-x .ord-addr b,.ord-card.ord-x b{text-decoration:line-through}
 .set-pick{display:none}
 .set-body{display:flex;flex-direction:column;gap:14px;max-width:820px}
 .set-card h2{margin:0 0 6px;font-size:16px}
+.mt-days{display:grid;gap:8px}.mt-day{display:grid;grid-template-columns:90px 1fr auto 1fr;gap:10px;align-items:center;max-width:460px}.mt-day input[type=time]:disabled{opacity:.4}
+.mt-chips{display:flex;flex-wrap:wrap;gap:6px}.mt-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--border);border-radius:999px;font-size:13px;background:var(--panel-2)}.mt-chip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:16px;line-height:1;padding:0 4px}
+.mt-preview{display:grid;gap:6px}.mt-prow{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:14px}.mt-prow span{color:var(--muted)}
+.mt-call{align-items:flex-start}.mt-call .mt-topic{display:block;margin-top:4px;white-space:pre-wrap}.mt-acts{display:flex;gap:6px;flex:0 0 auto}
+@media (max-width:560px){.mt-day{grid-template-columns:70px 1fr auto 1fr;gap:6px}.mt-call{flex-wrap:wrap}}
 .set-hint{margin:0 0 12px}
 .set-actions{margin-top:14px}
 .set-itg{display:flex;flex-direction:column}
@@ -4913,6 +4918,7 @@ function editAgent(id){
 const SET_SECTIONS = [
   ['company', 'My Company', 'Business details'],
   ['scheduling', 'Scheduling', 'Shoot hours & openings'],
+  ['meetings', 'Meeting Link', 'Bookable calls at knoxview.com/meeting'],
   ['orderform', 'Order Form', 'Packages, add-ons & fees'],
   ['invoicing', 'Invoicing', 'Payment options & invoices'],
   ['delivery', 'Delivery & Dropbox', 'Order folders & photos'],
@@ -4981,6 +4987,92 @@ async function renderSettings(){
       save(patch, 'Shoot hours saved'); };
     (S.cal.status ? Promise.resolve() : loadCalStatus()).then(() => { const el = $('#setCal'); if (!el) return; const st = S.cal.status || {};
       el.innerHTML = st.connected ? `<span class="muted">Connected</span><b>✓ ${esc(st.email || 'Google Calendar')}</b>` : `<span class="muted">Not connected</span><b>Connect it on the Calendar tab so openings respect your schedule.</b>`; });
+  }
+
+  if (sec === 'meetings') {
+    body.innerHTML = '<p class="muted">Loading…</p>';
+    const MT_URL = 'https://knoxview.com/meeting';
+    const fnErr = async (error) => new Error((await error.context?.json?.().catch(() => ({})))?.error || error.message);
+    const [{ data: ms, error: e1 }, { data: upcoming, error: e2 }] = await Promise.all([
+      sb.from('meeting_settings').select('*').eq('id', 1).maybeSingle(),
+      sb.from('meetings').select('*').eq('status', 'booked').gt('ends_at', new Date().toISOString()).order('starts_at').limit(50),
+    ]);
+    if (S.view !== 'settings' || S.setSub !== 'meetings') return;
+    if (e1 || e2 || !ms) { body.innerHTML = card('Meeting Link', `<p class="muted">Couldn't load meeting settings. ${esc((e1 || e2)?.message || '')}</p>`); return; }
+    const hrs = ms.hours || {};
+    const fmtT = t => { const [h, m] = String(t).split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
+    const when = iso => new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const dayRow = i => { const w = (hrs[String(i)] || [])[0]; return `<div class="mt-day">
+        <label class="check"><input type="checkbox" name="on${i}" ${w ? 'checked' : ''} /> <b>${BK_DAYS[i]}</b></label>
+        <input type="time" name="s${i}" value="${esc(w ? w[0] : '17:00')}" ${w ? '' : 'disabled'} aria-label="${BK_DAYS[i]} start" />
+        <span class="muted">to</span>
+        <input type="time" name="e${i}" value="${esc(w ? w[1] : '19:00')}" ${w ? '' : 'disabled'} aria-label="${BK_DAYS[i]} end" />
+      </div>`; };
+    const blocked = (ms.blocked_dates || []).filter(d => d >= new Date().toISOString().slice(0, 10)).sort();
+    body.innerHTML = card('Meeting Link', `<div class="dbx-bar"><div class="dbx-path"><span class="muted">${ms.active ? 'Taking bookings' : 'Paused · the page says to call or text'}</span><b>${MT_URL}</b></div>
+          <div class="dbx-acts"><button type="button" class="btn small" id="mtCopy">Copy Link</button><a class="btn small" href="${MT_URL}" target="_blank" rel="noopener">Open</a></div></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="mtActive" ${ms.active ? 'checked' : ''} /> Taking bookings</label>`,
+        'Not linked anywhere on the website and hidden from Google, so only people you send it to will see it. Each booking puts a Google Meet call on your Google Calendar and Google emails the invite.')
+      + card('When people can book', `<form id="mtForm">
+          <div class="mt-days">${[1, 2, 3, 4, 5, 6, 0].map(dayRow).join('')}</div>
+          <div class="grid3" style="margin-top:14px">
+            <div><label>Meeting length (min)</label><input type="number" min="10" max="180" step="5" name="duration_min" value="${ms.duration_min}" /></div>
+            <div><label>Start times every (min)</label><input type="number" min="5" max="120" step="5" name="slot_step" value="${ms.slot_step}" /></div>
+            <div><label>Gap around other events (min)</label><input type="number" min="0" max="120" step="5" name="buffer_min" value="${ms.buffer_min}" /></div>
+            <div><label>Minimum notice (hours)</label><input type="number" min="0" max="336" name="min_notice_hours" value="${ms.min_notice_hours}" /></div>
+            <div><label>Show openings for (days)</label><input type="number" min="1" max="90" name="horizon_days" value="${ms.horizon_days}" /></div>
+            <div><label>Calendar event title</label><input name="mt_title" maxlength="80" value="${esc(ms.title)}" /></div>
+          </div>
+          <div class="set-actions"><button class="btn primary">Save meeting hours</button></div></form>`,
+        'Openings are these hours minus anything on your Google Calendar (marked Busy), your shoots, and calls already booked. All-day events marked Busy block the whole day.')
+      + card('Days off', `<div class="mt-chips" id="mtBlocked">${blocked.map(d => `<span class="mt-chip">${esc(new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }))}<button type="button" data-unblock="${d}" aria-label="Remove">×</button></span>`).join('') || '<span class="muted">None</span>'}</div>
+          <div class="dbx-bar" style="margin-top:10px"><input type="date" id="mtBlockDate" min="${new Date().toISOString().slice(0, 10)}" /><button type="button" class="btn small" id="mtBlockAdd">Add day off</button></div>`,
+        'No openings on these days, even inside your hours.')
+      + card('Openings right now', `<div id="mtPreview" class="mt-preview"><span class="muted">Checking your calendar…</span></div><button type="button" class="btn small" id="mtRefresh" style="margin-top:10px">Refresh</button>`,
+        'Exactly what people see on the page.')
+      + card(`Upcoming calls${upcoming.length ? ` (${upcoming.length})` : ''}`, upcoming.length ? `<div class="bk-svc-list">${upcoming.map(m => `<div class="bk-svc mt-call">
+          <span><b>${esc(when(m.starts_at))} · ${esc(m.name)}</b><small>${esc(m.email)}${m.phone ? ` · ${esc(m.phone)}` : ''}</small>${m.topic ? `<small class="mt-topic">${esc(m.topic)}</small>` : ''}</span>
+          <span class="mt-acts">${m.meet_link ? `<a class="btn small" href="${esc(m.meet_link)}" target="_blank" rel="noopener">Join Meet</a>` : ''}<button type="button" class="btn small danger" data-mtcancel="${m.id}">Cancel</button></span></div>`).join('')}</div>` : '<p class="muted">No calls booked yet.</p>');
+
+    $('#mtCopy').onclick = () => navigator.clipboard.writeText(MT_URL).then(() => toast('Link copied'), () => toast(MT_URL));
+    const saveMt = async (patch, msg) => { patch.updated_at = new Date().toISOString(); const { error } = await sb.from('meeting_settings').update(patch).eq('id', 1); if (error) return fail(error), false; toast(msg || 'Saved'); return true; };
+    $('#mtActive').onchange = async e => { if (await saveMt({ active: e.target.checked }, e.target.checked ? 'Meeting link is taking bookings' : 'Meeting link paused')) renderSettings(); else e.target.checked = !e.target.checked; };
+    const f = $('#mtForm');
+    f.querySelectorAll('[name^=on]').forEach(cb => cb.onchange = () => { const i = cb.name.slice(2); f[`s${i}`].disabled = f[`e${i}`].disabled = !cb.checked; });
+    f.onsubmit = async e => { e.preventDefault();
+      const hours = {};
+      for (let i = 0; i < 7; i++) {
+        if (!f[`on${i}`].checked) { hours[i] = []; continue; }
+        const a = f[`s${i}`].value, b = f[`e${i}`].value;
+        if (!a || !b || bkMin(b) <= bkMin(a)) return toast(`${BK_DAYS[i]}: the end time has to be after the start time`);
+        hours[i] = [[a, b]];
+      }
+      const n = k => Number(f[k].value);
+      const patch = { hours, duration_min: n('duration_min'), slot_step: n('slot_step'), buffer_min: n('buffer_min'), min_notice_hours: n('min_notice_hours'), horizon_days: n('horizon_days'), title: f.mt_title.value.trim() || 'Meeting with Chris' };
+      if (!(patch.duration_min >= 10 && patch.duration_min <= 180)) return toast('Meeting length should be 10 to 180 minutes');
+      if (!(patch.slot_step >= 5 && patch.slot_step <= 120)) return toast('Start times every 5 to 120 minutes');
+      if (!(patch.horizon_days >= 1 && patch.horizon_days <= 90)) return toast('Show openings for 1 to 90 days');
+      if (await saveMt(patch, 'Meeting hours saved')) renderSettings(); };
+    $('#mtBlockAdd').onclick = async () => { const d = $('#mtBlockDate').value; if (!d) return toast('Pick a date first');
+      const list = [...new Set([...(ms.blocked_dates || []).filter(x => x >= new Date().toISOString().slice(0, 10)), d])].sort();
+      if (await saveMt({ blocked_dates: list }, 'Day off added')) renderSettings(); };
+    body.querySelectorAll('[data-unblock]').forEach(b => b.onclick = async () => {
+      if (await saveMt({ blocked_dates: (ms.blocked_dates || []).filter(x => x !== b.dataset.unblock) }, 'Day off removed')) renderSettings(); });
+    body.querySelectorAll('[data-mtcancel]').forEach(b => b.onclick = async () => {
+      const m = upcoming.find(x => x.id === b.dataset.mtcancel);
+      if (!confirm(`Cancel the call with ${m.name} on ${when(m.starts_at)}?\n\nIt comes off your Google Calendar and Google emails ${m.email} that it's cancelled.`)) return;
+      b.disabled = true;
+      const { error } = await sb.functions.invoke('meeting', { body: { action: 'cancel', id: m.id } });
+      if (error) { b.disabled = false; return fail(await fnErr(error)); }
+      toast('Call cancelled'); renderSettings(); });
+    const loadPreview = async () => { const el = $('#mtPreview'); if (!el) return; el.innerHTML = '<span class="muted">Checking your calendar…</span>';
+      const { data, error } = await sb.functions.invoke('meeting', { body: { action: 'preview' } });
+      if (!$('#mtPreview')) return;
+      if (error) { el.innerHTML = `<span class="muted">${esc((await fnErr(error)).message)}</span>`; return; }
+      const days = (data.days || []).filter(d => d.times.length);
+      el.innerHTML = (!data.active ? '<p class="muted" style="margin:0 0 8px">Paused · nobody can book right now. These are the times that would show.</p>' : '')
+        + (days.length ? days.map(d => `<div class="mt-prow"><b>${esc(new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }))}</b><span>${d.times.map(t => esc(t.label)).join(' · ')}</span></div>`).join('') : '<span class="muted">No openings in this window.</span>'); };
+    $('#mtRefresh').onclick = loadPreview; loadPreview();
   }
 
   if (sec === 'orderform') {
