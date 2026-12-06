@@ -2452,9 +2452,9 @@ const can = k => permFor(S.me, k);
 // Bookings = the booking portal control center (orders, packages & prices, upsells, hours, fees). Super admins only.
 // Brought back Nov 14 2026 (was hidden Nov 13). Set to false to hide the tab again.
 const BOOKINGS_ENABLED = true;
-const viewAllowed = v => v === 'care' || v === 'staging' ? isSuperAdmin() : v === 'branding' || v === 'tours' || v === 'metrics' ? viewAllowed('bookings') : v === 'settings' ? isSuperAdmin() : v === 'companies' ? can('agents') : (v === 'bookings' || v === 'orderpages') && !BOOKINGS_ENABLED ? false : v === 'orderpages' ? isSuperAdmin() : ['tasks','mail','calendar','agents','chat','hiring'].includes(v) ? can(v) : v === 'projects' ? (can('photo') || can('video')) : v === 'bookings' ? isSuperAdmin() : v === 'finance' ? isOwner() : true;
+const viewAllowed = v => v === 'care' || v === 'staging' || v === 'scripts' ? isSuperAdmin() : v === 'branding' || v === 'tours' || v === 'metrics' ? viewAllowed('bookings') : v === 'settings' ? isSuperAdmin() : v === 'companies' ? can('agents') : (v === 'bookings' || v === 'orderpages') && !BOOKINGS_ENABLED ? false : v === 'orderpages' ? isSuperAdmin() : ['tasks','mail','calendar','agents','chat','hiring'].includes(v) ? can(v) : v === 'projects' ? (can('photo') || can('video')) : v === 'bookings' ? isSuperAdmin() : v === 'finance' ? isOwner() : true;
 function applyAccess(){
-  ['tasks','mail','calendar','care','staging','bookings','branding','tours','metrics','orderpages','hiring','projects','agents','companies','chat','finance','settings'].forEach(v => document.querySelectorAll(`#tabs a[data-view=${v}]`).forEach(a => a.classList.toggle('hidden', !viewAllowed(v))));
+  ['tasks','mail','calendar','care','staging','bookings','branding','tours','metrics','orderpages','hiring','scripts','projects','agents','companies','chat','finance','settings'].forEach(v => document.querySelectorAll(`#tabs a[data-view=${v}]`).forEach(a => a.classList.toggle('hidden', !viewAllowed(v))));
   $('#clientsTab')?.classList.toggle('hidden', !viewAllowed('agents') && !viewAllowed('care'));
   $('#quickLinks').classList.toggle('hidden', !isOwner());
   document.querySelectorAll('#mediaSwitch button').forEach(b => b.classList.toggle('hidden', ['photo','video'].includes(b.dataset.m) && !can(b.dataset.m)));
@@ -2947,13 +2947,17 @@ async function saveNavLayout(layout){
 function openNavEditor(){
   let draft = JSON.parse(JSON.stringify(NAV.layout || NAV.def));
   document.body.style.overflow = 'hidden';
-  const row = k => { const a = NAV.items[k]; const off = a.classList.contains('hidden');
-    return `<div class="ne-item${off ? ' ne-off' : ''}" data-k="${esc(k)}"><span class="ne-grip" title="Drag to move">${GRIP}</span>${a.querySelector('svg')?.outerHTML || ''}<span class="ne-l">${esc(navLabel(k))}</span>${off ? '<small>not in your menu</small>' : ''}</div>`; };
+  // Only pages this person can open are shown (their role / access settings). Pages they don't have
+  // stay in the saved layout untouched, so nothing moves if access is given later.
+  const vis = k => NAV.items[k] && !NAV.items[k].classList.contains('hidden');
+  const fVis = e => !e.items.length || e.items.some(vis); // brand-new empty folders still show
+  const row = k => { const a = NAV.items[k];
+    return `<div class="ne-item" data-k="${esc(k)}"><span class="ne-grip" title="Drag to move">${GRIP}</span>${a.querySelector('svg')?.outerHTML || ''}<span class="ne-l">${esc(navLabel(k))}</span></div>`; };
   const paint = () => {
-    $('#neList').innerHTML = draft.map(e => e.t === 'item' ? row(e.k)
+    $('#neList').innerHTML = draft.filter(e => e.t === 'item' ? vis(e.k) : fVis(e)).map(e => e.t === 'item' ? row(e.k)
       : `<div class="ne-folder" data-f="${esc(e.id)}"><div class="ne-fhead"><span class="ne-grip" title="Drag to move the folder">${GRIP}</span>${NAV.icons[e.id] || FOLDER_ICON}
           <input class="ne-fname" value="${esc(e.label)}" maxlength="40" aria-label="Folder name" /><button class="ne-fdel" title="Delete folder (its pages move out, nothing is removed)">✕</button></div>
-          <div class="ne-kids">${e.items.map(row).join('')}</div></div>`).join('') + '<div class="ne-end">Drop here to move to the bottom</div>';
+          <div class="ne-kids">${e.items.filter(vis).map(row).join('')}</div></div>`).join('') + '<div class="ne-end">Drop here to move to the bottom</div>';
     $('#neList').querySelectorAll('.ne-fname').forEach(inp => inp.oninput = () => { const f = draft.find(x => x.id === inp.closest('.ne-folder').dataset.f); f.label = inp.value.trim() || 'Folder'; });
     $('#neList').querySelectorAll('.ne-fdel').forEach(b => b.onclick = () => {
       const id = b.closest('.ne-folder').dataset.f, i = draft.findIndex(x => x.id === id);
@@ -2963,9 +2967,15 @@ function openNavEditor(){
   };
   // read the order back out of the editor after a drag
   const readBack = () => {
-    draft = [...$('#neList').children].filter(el => !el.classList.contains('ne-end')).map(el => el.classList.contains('ne-item')
-      ? { t: 'item', k: el.dataset.k }
-      : { ...draft.find(x => x.id === el.dataset.f), items: [...el.querySelectorAll('.ne-item')].map(x => x.dataset.k) });
+    const prev = draft, shown = new Set();
+    draft = [...$('#neList').children].filter(el => !el.classList.contains('ne-end')).map(el => {
+      if (el.classList.contains('ne-item')) { shown.add(el.dataset.k); return { t: 'item', k: el.dataset.k }; }
+      const f = prev.find(x => x.id === el.dataset.f); shown.add('f:' + f.id);
+      // keep the pages this person can't see inside the folder they were in
+      return { ...f, items: [...[...el.querySelectorAll('.ne-item')].map(x => x.dataset.k), ...f.items.filter(k => !vis(k))] };
+    });
+    // hidden pages and folders stay in the layout, out of sight at the end
+    prev.forEach(e => { if (e.t === 'item' ? !shown.has(e.k) && !vis(e.k) : !shown.has('f:' + e.id)) draft.push(e); });
   };
   function neDrag(ev, el){
     ev.preventDefault();
@@ -2996,7 +3006,7 @@ function openNavEditor(){
   }
   $('#layer').innerHTML = `<div class="overlay" id="ov"></div>
   <div class="modal ne-modal"><h2>Edit menu</h2>
-    <p class="muted" style="margin:-8px 0 12px;font-size:13px">Drag the handles to reorder. Drop a page onto a folder to put it inside, or above a folder to take it out. Your layout is saved to your account, so it's the same on your phone and computer.</p>
+    <p class="muted" style="margin:-8px 0 12px;font-size:13px">These are the pages you have access to. Drag the handles to reorder. Drop a page onto a folder to put it inside, or above a folder to take it out. Your layout is saved to your account, so it's the same on your phone and computer.</p>
     <div class="ne-list" id="neList"></div>
     <div class="ne-new"><input id="neNewName" placeholder="New folder name" maxlength="40" /><button class="btn" id="neNew">+ New folder</button></div>
     <div class="actions"><button class="btn" id="neReset" style="margin-right:auto">Reset to default</button><button class="btn" id="neCancel">Cancel</button><button class="btn primary" id="neSave">Save</button></div></div>`;
@@ -6356,7 +6366,7 @@ async function gsEnsureData(){
   if (viewAllowed('bookings') && !BK.loaded) jobs.push(loadBookingData().catch(() => {}));
   if (viewAllowed('tasks') && !S.tasks.length && !GS.triedTasks) { GS.triedTasks = true; jobs.push(loadTasks().catch(() => {})); }
   if (viewAllowed('hiring') && !HR.loaded) jobs.push(loadHiring().catch(() => {}));
-  if (!SC.loaded) jobs.push(loadScripts().catch(() => {}));
+  if (viewAllowed('scripts') && !SC.loaded) jobs.push(loadScripts().catch(() => {}));
   if (viewAllowed('companies') && !S.companies) jobs.push(loadCompanies().catch(() => {}));
   if (jobs.length) { await Promise.allSettled(jobs); GS.built = 0; gsRun(); }
   GS.loading = false;
