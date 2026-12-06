@@ -2216,6 +2216,7 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
       <a href="#/bookings" data-view="bookings" title="Orders · shoots, listings, deliveries and payments" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v2h6v-2M9 11l2 2 4-4M9 16.5h6"/></svg><span class="lbl">Orders</span></a>
       <a href="#/projects/all" data-view="projects" data-pv="all" id="projectsTop" title="Projects · all projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="lbl">Projects</span></a>
       <a href="#/scripts" data-view="scripts" title="Scripts · every Script Builder submission from knoxview.com/script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lbl">Scripts</span><span class="badge hidden" id="scriptBadge"></span></a>
+      <a href="#/studio" data-view="studio" title="Marketing Studio · leads from knoxview.com/studio" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span class="lbl">Marketing Studio</span></a>
       <button type="button" class="nav-group" id="clientsTab" data-grp="clients" title="Clients" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5c.7-1.6 2-2.5 3.5-2.5s2.8.9 3.5 2.5M15 10h3M15 13.5h3"/></svg><span class="lbl">Clients</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="nav-sub" id="clientsSub">
         <a href="#/companies" data-view="companies" title="Companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><span class="lbl">Companies</span></a>
@@ -2358,6 +2359,7 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
     <div id="settingsView" class="hidden"></div>
     <div id="orderPagesView" class="hidden"></div>
     <div id="scriptsView" class="hidden"></div>
+    <div id="studioView" class="hidden"></div>
     <div id="hiringView" class="hidden"></div>
 
     <!-- Finance (owner only) -->
@@ -2523,9 +2525,9 @@ const can = k => permFor(S.me, k);
 // Bookings = the booking portal control center (orders, packages & prices, upsells, hours, fees). Super admins only.
 // Brought back Nov 14 2026 (was hidden Nov 13). Set to false to hide the tab again.
 const BOOKINGS_ENABLED = true;
-const viewAllowed = v => v === 'lines' ? (isSuperAdmin() || can('photo')) : v === 'care' || v === 'staging' || v === 'scripts' ? isSuperAdmin() : v === 'branding' || v === 'tours' || v === 'metrics' ? viewAllowed('bookings') : v === 'settings' ? isSuperAdmin() : v === 'companies' ? can('agents') : (v === 'bookings' || v === 'orderpages') && !BOOKINGS_ENABLED ? false : v === 'orderpages' ? isSuperAdmin() : ['tasks','mail','calendar','agents','chat','hiring'].includes(v) ? can(v) : v === 'projects' ? (can('photo') || can('video')) : v === 'bookings' ? isSuperAdmin() : v === 'finance' ? isOwner() : true;
+const viewAllowed = v => v === 'lines' ? (isSuperAdmin() || can('photo')) : v === 'care' || v === 'staging' || v === 'scripts' || v === 'studio' ? isSuperAdmin() : v === 'branding' || v === 'tours' || v === 'metrics' ? viewAllowed('bookings') : v === 'settings' ? isSuperAdmin() : v === 'companies' ? can('agents') : (v === 'bookings' || v === 'orderpages') && !BOOKINGS_ENABLED ? false : v === 'orderpages' ? isSuperAdmin() : ['tasks','mail','calendar','agents','chat','hiring'].includes(v) ? can(v) : v === 'projects' ? (can('photo') || can('video')) : v === 'bookings' ? isSuperAdmin() : v === 'finance' ? isOwner() : true;
 function applyAccess(){
-  ['tasks','mail','calendar','care','staging','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','projects','agents','companies','chat','finance','settings'].forEach(v => document.querySelectorAll(`#tabs a[data-view=${v}]`).forEach(a => a.classList.toggle('hidden', !viewAllowed(v))));
+  ['tasks','mail','calendar','care','staging','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','studio','projects','agents','companies','chat','finance','settings'].forEach(v => document.querySelectorAll(`#tabs a[data-view=${v}]`).forEach(a => a.classList.toggle('hidden', !viewAllowed(v))));
   $('#clientsTab')?.classList.toggle('hidden', !viewAllowed('agents') && !viewAllowed('care'));
   $('#quickLinks').classList.toggle('hidden', !isOwner());
   document.querySelectorAll('#mediaSwitch button').forEach(b => b.classList.toggle('hidden', ['photo','video'].includes(b.dataset.m) && !can(b.dataset.m)));
@@ -2901,7 +2903,7 @@ async function reloadProjects(){
 function route(){
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   if (parts[0] === 'orders') parts[0] = 'bookings'; // #/orders is an alias of the Orders (bookings) view
-  let view = ['home','notifications','tasks','mail','calendar','care','staging','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','finance','projects','agents','companies','chat','team','settings'].includes(parts[0]) ? parts[0] : 'home';
+  let view = ['home','notifications','tasks','mail','calendar','care','staging','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','studio','finance','projects','agents','companies','chat','team','settings'].includes(parts[0]) ? parts[0] : 'home';
   if (!viewAllowed(view)) { view = 'home'; history.replaceState(null, '', '#/home'); }
   if (view === 'projects') {
     if ((parts[1] === 'photo' || parts[1] === 'video') && can(parts[1])) { S.media = S.pview = parts[1]; savePrefs(); }
@@ -3151,6 +3153,8 @@ function render(){
   if (S.view === 'hiring') renderHiring();
   $('#scriptsView').classList.toggle('hidden', S.view !== 'scripts');
   if (S.view === 'scripts') renderScripts();
+  $('#studioView').classList.toggle('hidden', S.view !== 'studio');
+  if (S.view === 'studio') renderStudio();
   if (S.view === 'calendar') renderCalendar();
   if (S.view === 'finance') renderFinance();
   if (S.view === 'tasks') renderTasks();
@@ -7145,6 +7149,55 @@ function scText(r){
   if (s.hook) out.push('', 'HOOK', s.hook); else { out.push('', 'HOOKS'); s.hooks.forEach((h, i) => out.push(`${String.fromCharCode(65 + i)}. ${h}`)); }
   out.push('', 'SCRIPT'); s.body.forEach((b, i) => out.push(`${i + 1}. ${b}`)); out.push(`${s.body.length + 1}. ${s.cta}`);
   return out.join('\n');
+}
+
+/* ===================== MARKETING STUDIO (leads from knoxview.com/studio) =====================
+   The Studio itself is a public page on knoxview.com (repo chrispilone/knoxview, studio.html). Agents' photos never leave
+   their phone; the only thing saved is the one-time sign-up before their first download, in public.studio_leads
+   (anyone can add, only super admins can read). ?ref= on the link is saved as the source. */
+const STU = { list: [], loaded: false, q: '' };
+async function loadStudio(){
+  const { data, error } = await sb.from('studio_leads').select('*').order('created_at', { ascending: false }).limit(2000);
+  if (error) return fail(error);
+  STU.list = data || []; STU.loaded = true;
+}
+async function renderStudio(force){
+  const root = $('#studioView');
+  if (!STU.loaded || force) { if (!STU.loaded) root.innerHTML = '<p class="muted">Loading Marketing Studio…</p>'; await loadStudio(); if (S.view !== 'studio') return; }
+  renderStudioList();
+}
+function renderStudioList(){
+  const q = STU.q.toLowerCase(), weekAgo = Date.now() - 7 * 864e5, monthAgo = Date.now() - 30 * 864e5;
+  const rows = STU.list.filter(r => !q || [r.name, r.email, r.phone, r.brokerage, r.city, r.source].join(' ').toLowerCase().includes(q));
+  const TPLN = { listed: 'Just Listed', soon: 'Coming Soon', open: 'Open House', contract: 'Under Contract', price: 'Price Improved', sold: 'Just Sold' };
+  const links = [['Studio link', 'https://knoxview.com/studio'], ['For your links page', 'https://knoxview.com/studio?ref=links'], ['For your website', 'https://knoxview.com/studio?ref=website'], ['For clients', 'https://knoxview.com/studio?ref=clients']];
+  $('#studioView').innerHTML = `
+    <div class="page-head"><div><h1>Marketing Studio</h1><p>Agents make listing graphics at <a href="https://knoxview.com/studio" target="_blank" rel="noopener">knoxview.com/studio</a>. Everyone who signs up to download shows up here.</p></div>
+      <div class="home-actions"><a class="btn" href="https://knoxview.com/studio" target="_blank" rel="noopener">Open Studio</a><button class="btn" id="stuReload">Refresh</button></div></div>
+    <div class="bk-kpis">
+      <div class="kpi-mini"><b>${STU.list.filter(r => new Date(r.created_at).getTime() >= weekAgo).length}</b><span>this week</span></div>
+      <div class="kpi-mini"><b>${STU.list.filter(r => new Date(r.created_at).getTime() >= monthAgo).length}</b><span>last 30 days</span></div>
+      <div class="kpi-mini"><b>${STU.list.filter(r => r.phone).length}</b><span>with a phone number</span></div>
+      <div class="kpi-mini"><b>${STU.list.length}</b><span>all time</span></div>
+    </div>
+    <div class="panel" style="margin-bottom:14px"><b style="display:block;margin-bottom:8px">Share links</b>
+      <p class="muted" style="margin:0 0 10px;font-size:13px">Each link tags where the lead came from, so you can see what's working.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${links.map(([l, u]) => `<button class="btn small" data-stucopy="${esc(u)}">${hqi('link')} ${esc(l)}</button>`).join('')}</div></div>
+    <div class="toolbar"><input type="search" id="stuSearch" placeholder="Search name, email, phone, brokerage, city…" value="${esc(STU.q)}" /></div>
+    ${rows.length ? rows.map(r => `
+      <div class="hr-row">
+        <span class="hr-av">${esc((r.name || '?').trim().charAt(0).toUpperCase())}</span>
+        <span class="hr-main"><b>${esc(r.name)}</b><small>${[r.brokerage, r.city, TPLN[r.template] ? 'first made: ' + TPLN[r.template] : '', r.source && r.source !== 'studio' ? 'from ' + r.source : '', 'signed up ' + hrAgo(r.created_at)].filter(Boolean).map(esc).join(' · ')}</small></span>
+        <span class="hr-right" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <a class="btn small" href="mailto:${esc(r.email)}" title="${esc(r.email)}">Email</a>
+          ${r.phone ? `<a class="btn small" href="tel:${esc(r.phone.replace(/[^\d+]/g, ''))}" title="${esc(r.phone)}">Call</a>` : ''}
+          <button class="btn small" data-stucopy="${esc(r.email)}" title="Copy email">Copy email</button>
+        </span>
+      </div>`).join('')
+      : `<div class="panel bk-empty"><p>${STU.list.length ? 'No one matches that search.' : 'No sign-ups yet. Share <b>knoxview.com/studio</b> to get the first one.'}</p></div>`}`;
+  $('#stuReload').onclick = () => renderStudio(true);
+  $('#stuSearch').oninput = e => { STU.q = e.target.value; const pos = e.target.selectionStart; renderStudioList(); const i = $('#stuSearch'); i.focus(); i.setSelectionRange(pos, pos); };
+  $('#studioView').querySelectorAll('[data-stucopy]').forEach(b => b.onclick = () => navigator.clipboard.writeText(b.dataset.stucopy).then(() => toast('Copied'), () => toast(b.dataset.stucopy)));
 }
 
 async function renderScripts(){
