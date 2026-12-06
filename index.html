@@ -115,34 +115,61 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0
 .om-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
 .om-lb-nav.prev{left:8px}.om-lb-nav.next{right:8px}
 .om-lb-tip{font-size:12px;opacity:.6;text-align:center;padding:0 0 10px}
-/* Property Lines editor (Media Library viewer + #/lines) */
-.ple{position:fixed;inset:0;z-index:10001;background:#0d1016;color:#eef0f2;display:flex;flex-direction:column}
-.ple-top{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14px;border-bottom:1px solid #262b33}
-.ple-top .ple-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7}
+/* Property Lines (#/lines): a normal HQ page. Left: map, photos, Claude. Right: the editor (dark so the white line reads) */
+.plw{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;align-items:start}
+.plw-side{display:grid;gap:12px}
+.plw-side .panel{padding:12px 14px;margin:0}
+.plw-side h3{font-size:13px;margin:0 0 8px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pls-map{position:relative;border:2px dashed var(--border);border-radius:10px;min-height:120px;display:grid;place-items:center;text-align:center;cursor:pointer;overflow:hidden;padding:10px;font-size:13px}
+.pls-map.has{border-style:solid;padding:0;background:#0d1016}
+.pls-map img{display:block;width:100%;max-height:260px;object-fit:contain}
+.pls-map.over,.pls-map:hover{border-color:var(--accent)}
+.pls-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pls-t{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:2px solid transparent;background:var(--panel-2);cursor:pointer;padding:0}
+.pls-t img{width:100%;height:100%;object-fit:cover;display:block}
+.pls-t.on{border-color:#ff6b1f}
+.pls-t i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;background:rgba(13,16,22,.8);color:#fff}
+.pls-t i.ok{background:#1f8a4c}.pls-t i.err{background:#b3261e}.pls-t i.run{background:#ff6b1f;color:#1a0d05}
+.pls-t .x{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(13,16,22,.75);color:#fff;font-size:12px;line-height:20px;cursor:pointer;display:none}
+.pls-t:hover .x{display:block}
+.pls-add{aspect-ratio:4/3;border:2px dashed var(--border);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted);cursor:pointer;background:none}
+.pls-add.over,.pls-add:hover{border-color:var(--accent)}
+.pls-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:320px;overflow:auto;margin-top:8px}
+.pls-pick button{position:relative;aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--panel-2)}
+.pls-pick button.on{border-color:#ff6b1f}
+.pls-pick img{width:100%;height:100%;object-fit:cover;display:block}
+.pls-pick span{position:absolute;left:3px;top:3px;font-size:10px;background:rgba(13,16,22,.75);color:#fff;border-radius:4px;padding:0 4px}
+.pls-go{width:100%;min-height:44px;margin-top:4px}
+.pls-msg{font-size:13px;margin:8px 0 0;color:var(--muted)}
+.pls-msg:empty{display:none}
+.pls-note{font-size:12px;color:var(--muted);margin:6px 0 0}
+.pls-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pls-row .btn{flex:1}
+.ple{position:relative;height:calc(100dvh - 200px);min-height:540px;border-radius:14px;overflow:hidden;background:#0d1016;color:#eef0f2;display:grid;grid-template-columns:minmax(0,1fr) 270px}
 .ple .btn{background:rgba(255,255,255,.1);color:#fff;border-color:transparent}
 .ple .btn:hover{background:rgba(255,255,255,.2)}
 .ple .btn.primary{background:#ff6b1f;color:#1a0d05;font-weight:600}
 .ple .btn:disabled{opacity:.45;cursor:not-allowed}
-.ple-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px}
-.ple-body.split{grid-template-columns:minmax(0,2fr) minmax(0,3fr) 300px}
-.ple-ref{display:none;position:relative;border-right:1px solid #262b33;background:#07090c}
-.ple-body.split .ple-ref{display:block}
-.ple-ref img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ple-refnav{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
-.ple-refnav button{min-width:34px;height:34px;border-radius:8px;border:1px solid #3a404a;background:rgba(13,16,22,.85);color:#fff;cursor:pointer}
-.ple-refnav button.on{border-color:#ff6b1f}
-.ple-stage{position:relative;overflow:hidden;touch-action:none;background:#07090c}
+.ple-stage{position:relative;overflow:hidden;touch-action:none;background:#07090c;min-height:0}
 .ple-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ple-load{position:absolute;inset:0;display:grid;place-items:center;opacity:.75}
+.ple-load{position:absolute;inset:0;display:grid;place-items:center;opacity:.75;padding:20px;text-align:center}
+.ple-load:empty{display:none}
 .ple-tip{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);background:rgba(13,16,22,.82);border:1px solid #333a44;border-radius:8px;padding:6px 10px;font-size:13px;pointer-events:none}
 .ple-tip:empty{display:none}
 .ple-hud{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
-.ple-hud button{min-width:38px;height:36px;border-radius:8px;border:1px solid #333a44;background:rgba(13,16,22,.82);color:#fff;cursor:pointer}
+.ple-hud button{min-width:38px;height:36px;border-radius:8px;border:1px solid #333a44;background:rgba(13,16,22,.82);color:#fff;cursor:pointer;padding:0 10px}
+.ple-hud button.on{border-color:#ff6b1f}
+.ple-pip{position:absolute;right:12px;top:12px;width:min(32%,320px);border:1px solid #333a44;border-radius:10px;overflow:hidden;background:#07090c;cursor:zoom-in;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.ple-pip.big{width:min(70%,720px);cursor:zoom-out}
+.ple-pip img{display:block;width:100%;max-height:calc(100dvh - 240px);object-fit:contain}
 .ple-rail{background:#151920;border-left:1px solid #262b33;overflow-y:auto;padding:12px 14px 24px}
 .ple-rail label{display:block;font-size:12px;color:#9aa3ae;margin:12px 0 4px}
 .ple-rail label.check{display:flex;gap:8px;align-items:center;color:#eef0f2;font-size:14px}
 .ple-rail input:not([type]),.ple-rail select{width:100%;background:#0d1016;color:#eef0f2;border:1px solid #333a44;border-radius:8px;padding:8px 10px;font-size:16px}
 .ple-rail input[type=range]{width:100%;accent-color:#ff6b1f}
+.ple-name{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.ple-note{font-size:12px;color:#9aa3ae;margin:4px 0 0}
+.ple-note:empty{display:none}
 .ple-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #333a44;border-radius:8px;overflow:hidden}
 .ple-seg.two{grid-template-columns:1fr 1fr}
 .ple-seg button{background:#0d1016;color:#eef0f2;border:0;border-right:1px solid #333a44;min-height:38px;font-size:13px;cursor:pointer}
@@ -155,11 +182,8 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0
 .ple-keys{font-size:12px;color:#9aa3ae;margin:8px 0 0;line-height:1.5}
 .ple-go{width:100%;margin-top:16px;min-height:44px}
 .ple-st{font-size:13px;color:#ffd0b5;margin:8px 0 0;min-height:1.2em}
-.ple-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ple-drop{border:2px dashed var(--border);border-radius:12px;padding:28px 16px;display:grid;gap:4px;place-items:center;text-align:center;cursor:pointer}
-.ple-drop.over,.ple-drop:hover{border-color:var(--accent)}.ple-drop.done{border-style:solid;border-color:var(--ok)}
-.ple-pickrow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
-@media(max-width:760px){.ple-body,.ple-body.split{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.ple-body.split .ple-ref{display:none}.ple-rail{max-height:42vh;border-left:0;border-top:1px solid #262b33}.ple-pick,.ple-pickrow{grid-template-columns:1fr}}
+@media(max-width:1000px){.plw{grid-template-columns:1fr}.pls-ph{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.ple{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;min-height:0}.ple-rail{border-left:0;border-top:1px solid #262b33}.pls-ph,.pls-pick{grid-template-columns:repeat(3,1fr)}}
 /* Virtual Staging in the Media Library */
 .om-stg{position:relative;cursor:pointer;outline:2px dashed var(--accent);outline-offset:-2px;border-radius:8px}
 .om-stg img{opacity:.92}.om-stg.busy img{opacity:.45}
@@ -2887,6 +2911,7 @@ function route(){
   if (view === 'chat' && parts[1]) S.chat.active = parts[1];
   if (view === 'bookings' || view === 'branding') { S.bkSub = parts[1] || ''; S.bkPage = parts[2] || ''; }
   if (view === 'settings') S.setSub = parts[1] || '';
+  if (view === 'lines') PLS.want = /^[0-9a-f-]{36}$/i.test(parts[1] || '') ? parts[1] : '';
   if (view === 'agents') S.agentSub = /^[0-9a-f-]{36}$/i.test(parts[1] || '') ? parts[1] : '';
   if (view === 'orderpages') OP.sub = parts[1] || '';
   if (view === 'hiring') HR.sub = /^[0-9a-f-]{36}$/i.test(parts[1] || '') ? parts[1] : '';
@@ -10415,13 +10440,14 @@ function omSelBar(b){
   const sv = $('#omSave'); if (sv) { const roll = n > 0 && omIsPhone(); sv.dataset.roll = roll ? '1' : ''; sv.textContent = roll ? `Save to Camera Roll (${n})` : 'Save media'; }
   bar.hidden = !n; if (!n) return;
   bar.innerHTML = `<b>${n} selected</b><button type="button" class="btn small" data-mv="front">Move to front</button><button type="button" class="btn small" data-mv="end">Move to end</button>
-    <button type="button" class="btn small" data-rmsel>Remove</button><button type="button" class="btn small" data-clr>Clear</button>`;
+    ${viewAllowed('lines') ? `<button type="button" class="btn small" data-pl>Property lines</button>` : ''}<button type="button" class="btn small" data-rmsel>Remove</button><button type="button" class="btn small" data-clr>Clear</button>`;
   bar.querySelector('[data-clr]').onclick = () => { OMG.sel.clear(); omGallery(b); };
   bar.querySelectorAll('[data-mv]').forEach(x => x.onclick = () => {
     const names = omList(b).map(f => f.name), picked = names.filter(n => OMG.sel.has(n)), rest = names.filter(n => !OMG.sel.has(n));
     omSaveOrder(b, x.dataset.mv === 'front' ? [...picked, ...rest] : [...rest, ...picked]);
   });
   bar.querySelector('[data-rmsel]').onclick = () => omRemove(b, [...OMG.sel]);
+  const pl = bar.querySelector('[data-pl]'); if (pl) pl.onclick = () => pleGoOrder(b, omList(b).map(f => f.name).filter(n => OMG.sel.has(n)));
 }
 async function omSaveOrder(b, names){
   const prevFirst = omFirstKey(b);
@@ -10751,83 +10777,232 @@ const pleName = n => `${String(n || 'Photo').replace(/\.[^.]+$/, '').replace(/[-
 function plePrefs(){ try { return JSON.parse(localStorage.getItem('hq-ple') || '{}'); } catch (_) { return {}; } }
 function pleSavePrefs(p){ try { localStorage.setItem('hq-ple', JSON.stringify(p)); } catch (_) {} }
 
-// opts: { src (Blob or URL), fallback (URL used if src won't load), name, a1, a2, refs: [{ url, name }], onSave(blob, fileName) }
-async function pleOpen(opts){
-  document.querySelector('.ple')?.remove();
-  const pr = plePrefs();
-  const S = { img: null, W: 0, H: 0, pts: [], closed: true, sel: -1, mode: 'draw', font: pr.font || 'p', corner: pr.corner || 'L', ts: pr.ts || 1, lw: pr.lw || 0.55,
-    brush: 60, view: { z: 1, ox: 0, oy: 0 }, mask: null, mscale: 1, ref: 0 };
-  const refs = opts.refs || [];
-  const el = document.createElement('div'); el.className = 'ple'; el.tabIndex = -1;
-  el.innerHTML = `<div class="ple-top"><b>Property Lines</b><span class="ple-name">${esc(opts.name || '')}</span>
-      ${refs.length ? `<button type="button" class="btn small" data-a="ref">Hide map</button>` : ''}
-      <button type="button" class="btn small" data-a="x" title="Close (Esc)">✕</button></div>
-    <div class="ple-body ${refs.length ? 'split' : ''}">
-      <div class="ple-ref">${refs.length ? `<img alt="Reference map" src="${esc(refs[0].url)}" />${refs.length > 1 ? `<div class="ple-refnav">${refs.map((r, i) => `<button type="button" data-ref="${i}" class="${i ? '' : 'on'}">${i + 1}</button>`).join('')}</div>` : ''}` : ''}</div>
-      <div class="ple-stage"><canvas></canvas><div class="ple-load">Loading the full-size photo…</div>
-        <div class="ple-tip"></div>
-        <div class="ple-hud"><button type="button" data-a="zin" title="Zoom in">+</button><button type="button" data-a="zout" title="Zoom out">−</button><button type="button" data-a="fit">Fit</button></div></div>
+// One working session, kept while you move around HQ: the order (or none), the parcel map, the photos and each photo's lines.
+// #/lines/<orderId> loads that order's photos, address and LandGlide file; #/lines alone keeps whatever is open.
+const PLS = { b: null, want: '', pending: null, key: '', map: null, parcel: null, items: [], cur: -1, a1: '', a2: '', busy: false, msg: '', picking: false, ed: null, sty: null };
+const pleSty = () => PLS.sty || (PLS.sty = (p => ({ font: p.font || 'p', corner: p.corner || 'L', ts: p.ts || 1, lw: p.lw || 0.55 }))(plePrefs()));
+const pleCurIt = () => PLS.items[PLS.cur] || null;
+const pleCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+// ----- drawing (shared by the screen and the full-size render) -----
+function pleSegs(it){ const n = it.pts.length, o = []; for (let i = 0; i < n - 1 + (it.closed && n > 2 ? 1 : 0); i++) o.push([i, (i + 1) % n]); return o; }
+function pleTan(it, i){ const n = it.pts.length, p = it.pts, a = it.closed ? p[(i - 1 + n) % n] : p[Math.max(i - 1, 0)], b = it.closed ? p[(i + 1) % n] : p[Math.min(i + 1, n - 1)]; return { x: (b.x - a.x) / 6, y: (b.y - a.y) / 6 }; }
+function pleTrace(c, it, k){ const p = it.pts; c.beginPath(); c.moveTo(p[0].x * k, p[0].y * k);
+  for (const [i, j] of pleSegs(it)) { const a = p[i], b = p[j];
+    if (a.smooth || b.smooth) { const ta = a.smooth ? pleTan(it, i) : { x: 0, y: 0 }, tb = b.smooth ? pleTan(it, j) : { x: 0, y: 0 };
+      c.bezierCurveTo((a.x + ta.x) * k, (a.y + ta.y) * k, (b.x - tb.x) * k, (b.y - tb.y) * k, b.x * k, b.y * k); } else c.lineTo(b.x * k, b.y * k); }
+  if (it.closed && p.length > 2) c.closePath(); }
+function pleDrawLine(c, it, w, h){ if (it.pts.length < 2) return; const k = w / it.W, L = pleCanvas(w, h), l = L.getContext('2d');
+  l.strokeStyle = '#fff'; l.lineWidth = pleSty().lw / 100 * it.W * k; l.lineJoin = 'miter'; l.miterLimit = 6; l.lineCap = 'butt'; pleTrace(l, it, k); l.stroke();
+  if (it.mask) { l.globalCompositeOperation = 'destination-out'; l.imageSmoothingQuality = 'high'; l.drawImage(it.mask, 0, 0, w, h); }
+  c.drawImage(L, 0, 0); }
+function pleDrawText(c, W, H){ const lines = [PLS.a1.trim(), PLS.a2.trim()].filter(Boolean); if (!lines.length) return; const s = pleSty();
+  const f = PLE_FONTS[s.font], px = PLE_STY.textFrac * s.ts * H;
+  c.save(); c.font = `${f.w} ${px}px "${f.fam}", sans-serif`; c.fillStyle = `rgba(255,255,255,${PLE_STY.textAlpha})`; c.textBaseline = 'alphabetic'; c.textAlign = s.corner === 'L' ? 'left' : 'right';
+  const x = s.corner === 'L' ? PLE_STY.leftFrac * W : (1 - PLE_STY.leftFrac) * W; let y = (1 - PLE_STY.baseFrac) * H - (lines.length - 1) * px * PLE_STY.lineGap;
+  for (const t of lines) { c.fillText(t, x, y); y += px * PLE_STY.lineGap; } c.restore(); }
+const pleFonts = () => { const f = PLE_FONTS[pleSty().font]; return document.fonts.load(`${f.w} 64px "${f.fam}"`).catch(() => {}); };
+async function pleRender(it){
+  await pleLoad(it); await pleFonts(); const c = pleCanvas(it.W, it.H), x = c.getContext('2d');
+  x.drawImage(it.img, 0, 0); pleDrawLine(x, it, it.W, it.H); pleDrawText(x, it.W, it.H);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('Could not make the JPG')), 'image/jpeg', 0.95));
+}
+
+// ----- photos -----
+function pleItem(o){ return { id: Math.random().toString(36).slice(2), name: o.name, f: o.f || null, src: o.src || null, fallback: null, getSrc: o.getSrc || null, thumb: o.thumb || '',
+  img: null, W: 0, H: 0, pts: [], closed: true, mask: null, mscale: 1, undo: [], st: '', note: '', conf: null, small: false, saved: false, loading: null }; }
+async function pleLoad(it){
+  if (it.img) return it;
+  if (!it.loading) it.loading = (async () => {
+    if (it.getSrc && !it.src) Object.assign(it, await it.getSrc());
+    const ld = async s => createImageBitmap(typeof s === 'string' ? await (await fetch(s)).blob() : s);
+    try { it.img = await ld(it.src); } catch (err) { if (!it.fallback) throw err; it.img = await ld(it.fallback); it.small = true; }
+    it.W = it.img.width; it.H = it.img.height; it.mscale = Math.min(1, 2400 / it.W);
+    it.mask = pleCanvas(Math.round(it.W * it.mscale), Math.round(it.H * it.mscale)); return it;
+  })().catch(err => { it.loading = null; throw err; });
+  return it.loading;
+}
+const pleSnap = it => { const m = it.mask; it.undo.push({ pts: JSON.stringify(it.pts), closed: it.closed, mask: m ? (c => (c.getContext('2d').drawImage(m, 0, 0), c))(pleCanvas(m.width, m.height)) : null }); if (it.undo.length > 40) it.undo.shift(); };
+function pleAddFiles(files){
+  const ok = [...(files || [])].filter(f => /^image\//.test(f.type)); if (!ok.length) return;
+  for (const f of ok) PLS.items.push(pleItem({ name: f.name, src: f, thumb: URL.createObjectURL(f) }));
+  if (!PLS.a1) { const m = ok[0].name.match(/^(\d+)[_ ]([A-Za-z][A-Za-z_ ]*?)[_ ]+\d{3,}/); if (m) PLS.a1 = `${m[1]} ${m[2].replace(/_/g, ' ').trim()}`; }
+  if (PLS.cur < 0) PLS.cur = 0; pleRefresh();
+}
+function pleOrderItem(b, f){
+  const l = () => omLink(b, f.name);
+  return pleItem({ name: f.name, f, thumb: l().thumb || l().view || '', getSrc: async () => {
+    let src = null;
+    try { if (f.src === 'upload' && f.path) src = (await sb.storage.from('delivery').createSignedUrl(f.path, 3600)).data?.signedUrl; else src = l().dl || null; } catch (_) {}
+    return { src: src || l().view, fallback: src ? l().view : null };
+  } });
+}
+
+// ----- parcel map -----
+async function pleSetMap(blob, name){
+  try { const bmp = await createImageBitmap(blob);
+    PLS.map = { name, url: URL.createObjectURL(blob), bmp, w: bmp.width, h: bmp.height, annot: null }; PLS.parcel = null; pleRefresh();
+  } catch (_) { toast('That map image could not be read. Try a PNG or JPG screenshot.'); }
+}
+// Claude sees images up to about 2576 px / 3.5 MP; send exactly that so the pixels it answers in are the pixels we sent
+function pleForClaude(src, w, h){ const k = Math.min(1, 2576 / Math.max(w, h), Math.sqrt(3.5e6 / (w * h))), c = pleCanvas(Math.round(w * k), Math.round(h * k));
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height); return { c, k }; }
+const pleB64 = c => c.toDataURL('image/jpeg', 0.88).split(',')[1];
+// The map Claude places from: the parcel it read in red with numbered corners, landmarks as blue letters
+function pleAnnot(){
+  const { c } = pleForClaude(PLS.map.bmp, PLS.map.w, PLS.map.h), x = c.getContext('2d'), P = PLS.parcel, u = Math.max(c.width, c.height) / 100;
+  x.lineJoin = 'round'; x.strokeStyle = '#ff1744'; x.lineWidth = Math.max(3, u * 0.35); x.beginPath(); P.corners.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.closePath(); x.stroke();
+  const tag = (p, t, bg, round) => { const r = Math.max(11, u * 1.3); x.beginPath(); if (round) x.arc(p.x, p.y, r, 0, 7); else x.rect(p.x - r, p.y - r, 2 * r, 2 * r);
+    x.fillStyle = bg; x.fill(); x.lineWidth = 2; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#fff'; x.font = `700 ${Math.round(r * 1.15)}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, p.x, p.y + 1); };
+  P.corners.forEach((p, i) => tag(p, String(i + 1), '#ff1744', true));
+  (P.landmarks || []).forEach((p, i) => tag(p, String.fromCharCode(65 + i), '#2962ff', false));
+  PLS.map.send = { w: c.width, h: c.height }; PLS.map.annot = { data: pleB64(c), w: c.width, h: c.height, url: c.toDataURL('image/jpeg', 0.85) };
+}
+async function pleCall(body){
+  const { data, error } = await sb.functions.invoke('property-lines', { body });
+  if (error) { let m = error.message; try { const j = await error.context?.json?.(); if (j?.error) m = j.error; } catch (_) {} throw new Error(m); }
+  if (!data || data.error) throw new Error(data?.error || 'No answer from Claude');
+  return data;
+}
+
+// ----- Claude: read the parcel once, then place it on every photo at the same time -----
+async function pleAuto(){
+  if (PLS.busy) return;
+  if (!PLS.map) return toast('Add the LandGlide screenshot first');
+  if (!PLS.items.length) return toast('Add the drone photos first');
+  let todo = PLS.items.filter(it => !it.pts.length || it.st === 'error');
+  if (!todo.length) { if (!confirm('Every photo already has lines. Let Claude redraw all of them? Your changes will be replaced (Undo brings them back).')) return; todo = PLS.items; }
+  PLS.busy = true;
+  try {
+    if (!PLS.parcel) {
+      PLS.msg = 'Reading the parcel off the map…'; pleSide();
+      const { c } = pleForClaude(PLS.map.bmp, PLS.map.w, PLS.map.h);
+      const r = await pleCall({ action: 'parcel', map: { data: pleB64(c), w: c.width, h: c.height } });
+      if ((r.corners || []).length < 3) throw new Error('Claude could not find the highlighted parcel on that map');
+      PLS.parcel = r; if (r.address && !PLS.a1.trim()) PLS.a1 = r.address; pleAnnot(); PLS.ed?.sync();
+    }
+    PLS.msg = `Drawing ${todo.length} photo${todo.length === 1 ? '' : 's'}. This takes about a minute.`; pleSide();
+    await Promise.all(todo.map(plePlace));
+    const bad = PLS.items.filter(it => it.st === 'error').length;
+    PLS.msg = bad ? `${bad} photo${bad === 1 ? '' : 's'} didn't work. Draw ${bad === 1 ? 'it' : 'them'} by hand or try again.` : 'Done. Check each photo, drag any corner that is off, then save.';
+  } catch (err) { PLS.msg = ''; fail(err); }
+  PLS.busy = false; pleSide(); PLS.ed?.show();
+}
+async function plePlace(it){
+  it.st = 'run'; it.note = ''; pleSide();
+  try {
+    await pleLoad(it);
+    const { c, k } = pleForClaude(it.img, it.W, it.H);
+    const r = await pleCall({ action: 'place', map: PLS.map.annot, photo: { data: pleB64(c), w: c.width, h: c.height }, corners: PLS.parcel.corners, marks: PLS.parcel.landmarks || [] });
+    const cs = (r.corners || []).slice().sort((a, b) => a.n - b.n);
+    if (cs.length < 3) throw new Error('Claude could not find the property in this photo');
+    pleSnap(it); it.pts = cs.map(p => ({ x: p.x / k, y: p.y / k, smooth: false })); it.closed = true;
+    it.mask.getContext('2d').clearRect(0, 0, it.mask.width, it.mask.height);
+    for (const h of r.hidden || []) pleHideRun(it, h);
+    it.st = 'ok'; it.conf = r.confidence; it.note = r.note || ''; it.saved = false;
+  } catch (err) { it.st = 'err'; it.note = err?.message || 'Something went wrong'; }
+  if (pleCurIt() === it) PLS.ed?.show(); pleSide();
+}
+// Hide a stretch of one edge (from..to as fractions along it), with a brush about 3x the line width
+function pleHideRun(it, h){
+  const n = it.pts.length, i = h.edge - 1; if (!(i >= 0 && i < n)) return;
+  const a = it.pts[i], b = it.pts[(i + 1) % n], f0 = Math.max(0, Math.min(h.from, h.to)), f1 = Math.min(1, Math.max(h.from, h.to)); if (f1 - f0 < 0.01) return;
+  const k = it.mscale, m = it.mask.getContext('2d'), r = pleSty().lw / 100 * it.W * 1.6 * k, len = Math.hypot(b.x - a.x, b.y - a.y) * k * (f1 - f0), steps = Math.max(2, Math.ceil(len / (r * 0.5)));
+  m.fillStyle = '#000';
+  for (let s = 0; s <= steps; s++) { const t = f0 + (f1 - f0) * s / steps; m.beginPath(); m.arc((a.x + (b.x - a.x) * t) * k, (a.y + (b.y - a.y) * t) * k, r, 0, 7); m.fill(); }
+}
+
+// ----- save / download -----
+async function pleSaveToOrder(b, f, blob, name){
+  const prevFirst = omFirstKey(b), obj = p => `${SUPABASE_URL}/storage/v1/object/delivery/${p}`;
+  const file = new File([blob], name, { type: 'image/jpeg' });
+  const base = `${b.id}/photos/${Date.now()}-${name.replace(/[^\w.\- ]+/g, '').replace(/\s+/g, '-')}`;
+  const { error } = await sb.storage.from('delivery').upload(base, file, { contentType: 'image/jpeg', upsert: false }); if (error) throw error;
+  const item = { src: 'upload', name, path: base, url: obj(base), size: file.size, lines_from: f.name };
+  for (const [k, max] of [['preview', 1024], ['web', 2048]]) {
+    const sm = await omResize(file, max); if (!sm) break;
+    const sp = `${b.id}/photos/sizes/${base.split('/').pop().replace(/\.[^.]+$/, '')}-${k}.jpg`;
+    const up = await sb.storage.from('delivery').upload(sp, sm, { contentType: 'image/jpeg', upsert: true });
+    if (!up.error) { item[k] = obj(sp); item[k + '_path'] = sp; }
+  }
+  const replaced = [];
+  await omMutate(b, d => {
+    const cur = (d.photo_files || []).filter(x => x && x.name);
+    const old = cur.findIndex(x => omLc(x.name) === omLc(name));
+    if (old >= 0) { if (cur[old].src === 'upload') replaced.push(cur[old]); cur.splice(old, 1); }
+    const at = cur.findIndex(x => x.name === f.name);
+    cur.splice(at >= 0 ? at + 1 : cur.length, 0, item);
+    return { photo_files: cur, photo_hidden: (d.photo_hidden || []).filter(n => omLc(n) !== omLc(name)) };
+  });
+  const gone = replaced.flatMap(omPaths); if (gone.length) await sb.storage.from('delivery').remove(gone);
+  b._links?.photo?.delete(name);
+  await omUploadLinks(b, [item]);
+  omCoverCheck(b, prevFirst);
+}
+const pleDownload = (blob, name) => { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
+async function pleOut(list, save){
+  list = list.filter(it => it.pts.length > 1 && (!save || it.f)); if (!list.length) return toast('Nothing to save yet: no photo has lines');
+  PLS.busy = true; let n = 0;
+  try {
+    for (const it of list) {
+      PLS.msg = `${save ? 'Saving' : 'Rendering'} ${++n} of ${list.length}…`; pleSide();
+      const blob = await pleRender(it), name = pleName(it.name);
+      if (save) await pleSaveToOrder(PLS.b, it.f, blob, name); else { pleDownload(blob, name); await new Promise(r => setTimeout(r, 400)); }
+      it.saved = true;
+    }
+    PLS.msg = save ? `Saved ${list.length} to the Media Library, each next to its original.` : `Downloaded ${list.length}.`;
+  } catch (err) { PLS.msg = ''; fail(err); }
+  PLS.busy = false; pleSide(); PLS.ed?.sync();
+}
+
+// ----- the editor (one canvas; shows whichever photo is picked) -----
+function pleEditor(host){
+  const E = { mode: 'draw', brush: 60, view: { z: 1, ox: 0, oy: 0 }, sel: -1, space: false, shownId: null };
+  const sty = pleSty(), prefs = () => pleSavePrefs(sty);
+  host.innerHTML = `<div class="ple">
+      <div class="ple-stage"><canvas></canvas><div class="ple-load"></div><div class="ple-tip"></div>
+        <div class="ple-pip hidden" title="Click to enlarge"><img alt="Parcel map" /></div>
+        <div class="ple-hud"><button type="button" data-a="zin" title="Zoom in">+</button><button type="button" data-a="zout" title="Zoom out">−</button><button type="button" data-a="fit">Fit</button><button type="button" data-a="pip">Map</button></div></div>
       <aside class="ple-rail">
+        <p class="ple-name"></p><p class="ple-note"></p>
         <label>Mode</label>
         <div class="ple-seg" data-g="mode"><button type="button" data-mode="draw" class="on">Corners</button><button type="button" data-mode="hide">Hide line</button><button type="button" data-mode="show">Unhide</button></div>
         <div class="ple-rng hidden" data-brush><input type="range" min="10" max="200" value="60" aria-label="Brush size" /><output>60 px</output></div>
         <label class="check"><input type="checkbox" data-closed checked /> Closed shape</label>
-        <label>Line thickness</label>
-        <div class="ple-rng"><input type="range" data-lw min="0.25" max="1.5" step="0.05" value="${S.lw}" /><output>${(+S.lw).toFixed(2)}%</output></div>
         <div class="ple-btns"><button type="button" class="btn small" data-a="undo">Undo</button><button type="button" class="btn small" data-a="curve" disabled>Make curve</button>
           <button type="button" class="btn small" data-a="del" disabled>Delete point</button><button type="button" class="btn small" data-a="clear">Clear</button></div>
-        <p class="ple-keys">Click the photo to add a corner, click a line to add a bend. Drag to move. Double-click: corner ⇄ curve. Right-click or Del: remove. Scroll to zoom, Space + drag to pan.</p>
-        <label>Address</label>
-        <input data-a1 value="${esc(opts.a1 || '')}" placeholder="186 Matthews Way" />
-        <input data-a2 value="${esc(opts.a2 || '')}" placeholder="City, ST (optional)" style="margin-top:6px" />
-        <div class="ple-row"><div><label>Font</label><select data-font>${Object.entries(PLE_FONTS).map(([k, f]) => `<option value="${k}" ${k === S.font ? 'selected' : ''}>${f.label}</option>`).join('')}</select></div>
+        <p class="ple-keys">Drag a corner to move it. Click the photo to add a corner, click a line to add a bend. Double-click: corner ⇄ curve. Right-click or Del: remove. Scroll to zoom, Space + drag to pan.</p>
+        <label>Line thickness</label>
+        <div class="ple-rng"><input type="range" data-lw min="0.25" max="1.5" step="0.05" value="${sty.lw}" /><output>${(+sty.lw).toFixed(2)}%</output></div>
+        <label>Address (all photos)</label>
+        <input data-a1 placeholder="186 Matthews Way" />
+        <input data-a2 placeholder="City, ST (optional)" style="margin-top:6px" />
+        <div class="ple-row"><div><label>Font</label><select data-font>${Object.entries(PLE_FONTS).map(([k, f]) => `<option value="${k}" ${k === sty.font ? 'selected' : ''}>${f.label}</option>`).join('')}</select></div>
           <div><label>Corner</label><div class="ple-seg two" data-g="corner"><button type="button" data-corner="L">Left</button><button type="button" data-corner="R">Right</button></div></div></div>
         <label>Text size</label>
-        <div class="ple-rng"><input type="range" data-ts min="60" max="160" step="5" value="${Math.round(S.ts * 100)}" /><output>${Math.round(S.ts * 100)}%</output></div>
-        ${opts.onSave ? `<button type="button" class="btn primary ple-go" data-a="save" disabled>Save to Media Library</button>` : ''}
-        <button type="button" class="btn ${opts.onSave ? '' : 'primary ple-go'}" data-a="dl" disabled style="width:100%;margin-top:8px">Download JPG</button>
+        <div class="ple-rng"><input type="range" data-ts min="60" max="160" step="5" value="${Math.round(sty.ts * 100)}" /><output>${Math.round(sty.ts * 100)}%</output></div>
+        <button type="button" class="btn primary ple-go" data-a="save" disabled>Save this photo</button>
+        <button type="button" class="btn" data-a="dl" disabled style="width:100%;margin-top:8px">Download JPG</button>
         <p class="ple-st"></p>
       </aside></div>`;
-  document.body.appendChild(el); document.body.style.overflow = 'hidden';
-  const q = s => el.querySelector(s), cv = q('canvas'), ctx = cv.getContext('2d'), stage = q('.ple-stage');
-  const undoStack = []; let layer = document.createElement('canvas'), dirty = true, drag = null, space = false, hover = null;
+  const el = host.firstElementChild, q = s => el.querySelector(s), cv = q('canvas'), ctx = cv.getContext('2d'), stage = q('.ple-stage');
   const a1 = q('[data-a1]'), a2 = q('[data-a2]'), st = q('.ple-st');
-  const prefs = () => pleSavePrefs({ font: S.font, corner: S.corner, ts: S.ts, lw: S.lw });
+  let layer = pleCanvas(1, 1), dirty = true, drag = null, hover = null;
+  const it = () => { const x = pleCurIt(); return x && x.img ? x : null; };
 
-  // geometry
-  const toImg = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - S.view.ox) / S.view.z, y: (e.clientY - r.top - S.view.oy) / S.view.z, sx: e.clientX - r.left, sy: e.clientY - r.top }; };
-  const segs = () => { const n = S.pts.length, o = []; for (let i = 0; i < n - 1 + (S.closed && n > 2 ? 1 : 0); i++) o.push([i, (i + 1) % n]); return o; };
-  const tan = i => { const n = S.pts.length, p = S.pts, a = S.closed ? p[(i - 1 + n) % n] : p[Math.max(i - 1, 0)], b = S.closed ? p[(i + 1) % n] : p[Math.min(i + 1, n - 1)]; return { x: (b.x - a.x) / 6, y: (b.y - a.y) / 6 }; };
-  const trace = (c, k) => { const p = S.pts; c.beginPath(); c.moveTo(p[0].x * k, p[0].y * k);
-    for (const [i, j] of segs()) { const a = p[i], b = p[j];
-      if (a.smooth || b.smooth) { const ta = a.smooth ? tan(i) : { x: 0, y: 0 }, tb = b.smooth ? tan(j) : { x: 0, y: 0 };
-        c.bezierCurveTo((a.x + ta.x) * k, (a.y + ta.y) * k, (b.x - tb.x) * k, (b.y - tb.y) * k, b.x * k, b.y * k); } else c.lineTo(b.x * k, b.y * k); }
-    if (S.closed && p.length > 2) c.closePath(); };
+  const toImg = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - E.view.ox) / E.view.z, y: (e.clientY - r.top - E.view.oy) / E.view.z, sx: e.clientX - r.left, sy: e.clientY - r.top }; };
   const distSeg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l)); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
-
-  // house style
-  const drawLine = (c, w, h) => { if (S.pts.length < 2) return; const k = w / S.W, L = document.createElement('canvas'); L.width = w; L.height = h; const l = L.getContext('2d');
-    l.strokeStyle = '#fff'; l.lineWidth = S.lw / 100 * S.W * k; l.lineJoin = 'miter'; l.miterLimit = 6; l.lineCap = 'butt'; trace(l, k); l.stroke();
-    if (S.mask) { l.globalCompositeOperation = 'destination-out'; l.imageSmoothingQuality = 'high'; l.drawImage(S.mask, 0, 0, w, h); }
-    c.drawImage(L, 0, 0); };
-  const drawText = c => { const lines = [a1.value.trim(), a2.value.trim()].filter(Boolean); if (!lines.length) return;
-    const f = PLE_FONTS[S.font], px = PLE_STY.textFrac * S.ts * S.H;
-    c.save(); c.font = `${f.w} ${px}px "${f.fam}", sans-serif`; c.fillStyle = `rgba(255,255,255,${PLE_STY.textAlpha})`; c.textBaseline = 'alphabetic'; c.textAlign = S.corner === 'L' ? 'left' : 'right';
-    const x = S.corner === 'L' ? PLE_STY.leftFrac * S.W : (1 - PLE_STY.leftFrac) * S.W; let y = (1 - PLE_STY.baseFrac) * S.H - (lines.length - 1) * px * PLE_STY.lineGap;
-    for (const t of lines) { c.fillText(t, x, y); y += px * PLE_STY.lineGap; } c.restore(); };
-
-  // screen
-  const fit = () => { if (!S.img) return; const r = stage.getBoundingClientRect(), m = 16, z = Math.min((r.width - 2 * m) / S.W, (r.height - 2 * m) / S.H); S.view = { z, ox: (r.width - S.W * z) / 2, oy: (r.height - S.H * z) / 2 }; paint(); };
+  const fit = () => { const I = it(); if (!I) return; const r = stage.getBoundingClientRect(), m = 16, z = Math.min((r.width - 2 * m) / I.W, (r.height - 2 * m) / I.H); E.view = { z, ox: (r.width - I.W * z) / 2, oy: (r.height - I.H * z) / 2 }; paint(); };
   const resize = () => { const r = stage.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); paint(); };
   function paint(){
-    const d = devicePixelRatio || 1, v = S.view; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); if (!S.img) return;
-    ctx.setTransform(d * v.z, 0, 0, d * v.z, d * v.ox, d * v.oy); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(S.img, 0, 0);
-    if (dirty) { layer.width = Math.round(S.W * S.mscale); layer.height = Math.round(S.H * S.mscale); drawLine(layer.getContext('2d'), layer.width, layer.height); dirty = false; }
-    ctx.drawImage(layer, 0, 0, S.W, S.H); drawText(ctx); ctx.setTransform(d, 0, 0, d, 0, 0);
-    if (S.mode === 'draw') S.pts.forEach((p, i) => { const x = v.ox + p.x * v.z, y = v.oy + p.y * v.z, r = i === S.sel ? 8 : 6;
+    const d = devicePixelRatio || 1, v = E.view, I = it(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); if (!I) return;
+    ctx.setTransform(d * v.z, 0, 0, d * v.z, d * v.ox, d * v.oy); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(I.img, 0, 0);
+    if (dirty) { layer.width = Math.round(I.W * I.mscale); layer.height = Math.round(I.H * I.mscale); pleDrawLine(layer.getContext('2d'), I, layer.width, layer.height); dirty = false; }
+    ctx.drawImage(layer, 0, 0, I.W, I.H); pleDrawText(ctx, I.W, I.H); ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (E.mode === 'draw') I.pts.forEach((p, i) => { const x = v.ox + p.x * v.z, y = v.oy + p.y * v.z, r = i === E.sel ? 8 : 6;
       ctx.beginPath(); if (p.smooth) ctx.arc(x, y, r, 0, 7); else ctx.rect(x - r, y - r, 2 * r, 2 * r);
-      ctx.fillStyle = i === S.sel ? '#ff6b1f' : 'rgba(20,22,25,.55)'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b1f'; ctx.stroke(); });
-    else if (hover) { ctx.beginPath(); ctx.arc(hover.sx, hover.sy, S.brush / 2, 0, 7); ctx.strokeStyle = '#ff6b1f'; ctx.lineWidth = 1.5; ctx.stroke(); }
+      ctx.fillStyle = i === E.sel ? '#ff6b1f' : 'rgba(20,22,25,.55)'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff6b1f'; ctx.stroke(); });
+    else if (hover) { ctx.beginPath(); ctx.arc(hover.sx, hover.sy, E.brush / 2, 0, 7); ctx.strokeStyle = '#ff6b1f'; ctx.lineWidth = 1.5; ctx.stroke(); }
     if (drag?.kind === 'pt' && drag.last) loupe(drag.last);
   }
   function loupe(p){ const R = 70, Z = 4, cx = R + 14, cy = R + 14, d = devicePixelRatio || 1; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
@@ -10835,171 +11010,222 @@ async function pleOpen(opts){
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.strokeStyle = '#ff6b1f'; ctx.lineWidth = 2; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(cx - 10, cy); ctx.lineTo(cx + 10, cy); ctx.moveTo(cx, cy - 10); ctx.lineTo(cx, cy + 10); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke(); }
 
-  // state
-  const copyC = c => { const n = document.createElement('canvas'); n.width = c.width; n.height = c.height; n.getContext('2d').drawImage(c, 0, 0); return n; };
-  const snap = () => { undoStack.push({ pts: JSON.stringify(S.pts), closed: S.closed, mask: S.mask ? copyC(S.mask) : null }); if (undoStack.length > 40) undoStack.shift(); };
-  const undo = () => { const u = undoStack.pop(); if (!u) return; S.pts = JSON.parse(u.pts); S.closed = u.closed; q('[data-closed]').checked = u.closed; if (u.mask) S.mask = u.mask; S.sel = -1; changed(); };
-  function changed(){ dirty = true; sync(); paint(); }
-  function sync(){ const has = S.sel >= 0 && S.sel < S.pts.length;
-    q('[data-a=curve]').disabled = q('[data-a=del]').disabled = !has; q('[data-a=curve]').textContent = has && S.pts[S.sel].smooth ? 'Make corner' : 'Make curve';
-    el.querySelectorAll('[data-a=save],[data-a=dl]').forEach(b => b.disabled = !S.img || S.pts.length < 2);
-    q('.ple-tip').textContent = !S.img ? '' : S.mode !== 'draw' ? (S.mode === 'hide' ? 'Paint over the line where trees or roofs should cover it.' : 'Paint to bring hidden line back.')
-      : S.pts.length < 3 ? `Click corner ${S.pts.length + 1} of the property on the photo.` : 'Drag corners to fine-tune. Click a line to add a bend.';
-    el.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === S.mode)); q('[data-brush]').classList.toggle('hidden', S.mode === 'draw');
-    el.querySelectorAll('[data-corner]').forEach(b => b.classList.toggle('on', b.dataset.corner === S.corner)); }
+  const undo = () => { const I = it(), u = I?.undo.pop(); if (!u) return; I.pts = JSON.parse(u.pts); I.closed = u.closed; if (u.mask) I.mask = u.mask; E.sel = -1; changed(); };
+  function changed(){ dirty = true; const I = it(); if (I) I.saved = false; sync(); paint(); pleSideThumbs(); }
+  function sync(){
+    const I = it(), cur = pleCurIt(), has = !!I && E.sel >= 0 && E.sel < I.pts.length;
+    q('[data-a=curve]').disabled = q('[data-a=del]').disabled = !has; q('[data-a=curve]').textContent = has && I.pts[E.sel].smooth ? 'Make corner' : 'Make curve';
+    q('[data-closed]').checked = I ? I.closed : true;
+    const sv = q('[data-a=save]'); sv.classList.toggle('hidden', !(PLS.b && cur?.f)); sv.disabled = !I || I.pts.length < 2 || PLS.busy; sv.textContent = cur?.saved ? 'Saved ✓ (save again)' : 'Save this photo to the order';
+    const dl = q('[data-a=dl]'); dl.disabled = !I || I.pts.length < 2; dl.classList.toggle('primary', !(PLS.b && cur?.f)); dl.classList.toggle('ple-go', !(PLS.b && cur?.f));
+    if (document.activeElement !== a1) a1.value = PLS.a1; if (document.activeElement !== a2) a2.value = PLS.a2;
+    q('.ple-name').textContent = cur ? cur.name : '';
+    q('.ple-note').textContent = cur?.st === 'err' ? 'Claude: ' + cur.note : cur?.note ? `Claude${cur.conf != null ? ` (${Math.round(cur.conf * 100)}% sure)` : ''}: ${cur.note}` : '';
+    q('.ple-tip').textContent = !I ? '' : E.mode !== 'draw' ? (E.mode === 'hide' ? 'Paint over the line where trees or roofs should cover it.' : 'Paint to bring hidden line back.')
+      : cur.st === 'run' ? 'Claude is drawing this one…' : I.pts.length < 3 ? `Click corner ${I.pts.length + 1} of the property on the photo, or let Claude draw it.` : 'Drag corners to fine-tune. Click a line to add a bend.';
+    el.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === E.mode)); q('[data-brush]').classList.toggle('hidden', E.mode === 'draw');
+    el.querySelectorAll('[data-corner]').forEach(b => b.classList.toggle('on', b.dataset.corner === sty.corner));
+    const pip = q('.ple-pip'), src = PLS.map ? (PLS.map.annot?.url || PLS.map.url) : ''; q('[data-a=pip]').classList.toggle('hidden', !src);
+    if (!src) pip.classList.add('hidden'); else if (pip.querySelector('img').getAttribute('src') !== src) pip.querySelector('img').src = src;
+    q('[data-a=pip]').classList.toggle('on', !pip.classList.contains('hidden'));
+  }
+  async function show(){
+    const cur = pleCurIt(), ld = q('.ple-load');
+    if (!cur) { ld.textContent = PLS.items.length ? '' : 'Add drone photos on the left to start.'; dirty = true; sync(); paint(); return; }
+    const same = E.shownId === cur.id; E.shownId = cur.id; if (!same) { E.sel = -1; }
+    if (!cur.img) { ld.textContent = 'Loading the full-size photo…'; sync(); paint();
+      try { await pleLoad(cur); } catch (err) { if (pleCurIt() === cur) ld.textContent = 'Couldn’t load this photo. ' + (err?.message || ''); return; }
+      if (pleCurIt() !== cur) return; }
+    ld.textContent = ''; if (cur.small) st.textContent = `Couldn't get the full-size original, so this is the ${cur.W}px copy.`; else if (!same) st.textContent = '';
+    dirty = true; await pleFonts(); resize(); if (!same) fit(); sync(); paint();
+  }
 
-  // pointer
   cv.oncontextmenu = e => e.preventDefault();
-  cv.onpointerdown = e => { if (!S.img) return; cv.setPointerCapture(e.pointerId); const p = toImg(e), z = S.view.z;
-    if (space || e.button === 1 || (e.button === 2 && S.mode !== 'draw')) { drag = { kind: 'pan', sx: p.sx, sy: p.sy, ox: S.view.ox, oy: S.view.oy }; return; }
-    if (S.mode !== 'draw') { snap(); drag = { kind: 'paint' }; brush(p); return; }
-    const hit = S.pts.findIndex(o => Math.hypot(o.x - p.x, o.y - p.y) * z < 12);
-    if (hit >= 0) { snap(); if (e.button === 2 || e.altKey) { S.pts.splice(hit, 1); S.sel = -1; return changed(); } S.sel = hit; drag = { kind: 'pt', i: hit, last: p }; return changed(); }
+  cv.onpointerdown = e => { const I = it(); if (!I) return; cv.setPointerCapture(e.pointerId); const p = toImg(e), z = E.view.z;
+    if (E.space || e.button === 1 || (e.button === 2 && E.mode !== 'draw')) { drag = { kind: 'pan', sx: p.sx, sy: p.sy, ox: E.view.ox, oy: E.view.oy }; return; }
+    if (E.mode !== 'draw') { pleSnap(I); drag = { kind: 'paint' }; brush(p); return; }
+    const hit = I.pts.findIndex(o => Math.hypot(o.x - p.x, o.y - p.y) * z < 12);
+    if (hit >= 0) { pleSnap(I); if (e.button === 2 || e.altKey) { I.pts.splice(hit, 1); E.sel = -1; return changed(); } E.sel = hit; drag = { kind: 'pt', i: hit, last: p }; return changed(); }
     if (e.button === 2) return;
-    snap(); let at = -1; for (const [i, j] of segs()) if (distSeg(p, S.pts[i], S.pts[j]) * z < 9) { at = i + 1; break; }
-    const np = { x: p.x, y: p.y, smooth: false }; if (at >= 0) S.pts.splice(at, 0, np); else { S.pts.push(np); at = S.pts.length - 1; }
-    S.sel = at; drag = { kind: 'pt', i: at, last: p }; changed(); };
-  cv.onpointermove = e => { if (!S.img) return; const p = toImg(e); hover = p;
-    if (!drag) { if (S.mode !== 'draw') paint(); return; }
-    if (drag.kind === 'pan') { S.view.ox = drag.ox + p.sx - drag.sx; S.view.oy = drag.oy + p.sy - drag.sy; paint(); }
-    else if (drag.kind === 'pt') { const o = S.pts[drag.i]; o.x = Math.max(0, Math.min(S.W, p.x)); o.y = Math.max(0, Math.min(S.H, p.y)); drag.last = p; changed(); }
+    pleSnap(I); let at = -1; for (const [i, j] of pleSegs(I)) if (distSeg(p, I.pts[i], I.pts[j]) * z < 9) { at = i + 1; break; }
+    const np = { x: p.x, y: p.y, smooth: false }; if (at >= 0) I.pts.splice(at, 0, np); else { I.pts.push(np); at = I.pts.length - 1; }
+    E.sel = at; drag = { kind: 'pt', i: at, last: p }; changed(); };
+  cv.onpointermove = e => { const I = it(); if (!I) return; const p = toImg(e); hover = p;
+    if (!drag) { if (E.mode !== 'draw') paint(); return; }
+    if (drag.kind === 'pan') { E.view.ox = drag.ox + p.sx - drag.sx; E.view.oy = drag.oy + p.sy - drag.sy; paint(); }
+    else if (drag.kind === 'pt') { const o = I.pts[drag.i]; o.x = p.x; o.y = p.y; drag.last = p; changed(); }
     else brush(p); };
   cv.onpointerup = () => { drag = null; paint(); };
   cv.onpointerleave = () => { hover = null; if (!drag) paint(); };
-  cv.ondblclick = e => { if (S.mode !== 'draw') return; const p = toImg(e), hit = S.pts.findIndex(o => Math.hypot(o.x - p.x, o.y - p.y) * S.view.z < 12);
-    if (hit >= 0) { undoStack.pop(); S.pts[hit].smooth = !S.pts[hit].smooth; S.sel = hit; changed(); } };
-  function brush(p){ const m = S.mask.getContext('2d'), k = S.mscale; m.globalCompositeOperation = S.mode === 'hide' ? 'source-over' : 'destination-out';
-    m.fillStyle = '#000'; m.beginPath(); m.arc(p.x * k, p.y * k, S.brush / 2 / S.view.z * k, 0, 7); m.fill(); changed(); }
-  const zoomAt = (sx, sy, f) => { const v = S.view, nz = Math.max(0.02, Math.min(8, v.z * f)), ix = (sx - v.ox) / v.z, iy = (sy - v.oy) / v.z; v.z = nz; v.ox = sx - ix * nz; v.oy = sy - iy * nz; paint(); };
-  cv.addEventListener('wheel', e => { if (!S.img) return; e.preventDefault(); const p = toImg(e); zoomAt(p.sx, p.sy, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  cv.ondblclick = e => { const I = it(); if (!I || E.mode !== 'draw') return; const p = toImg(e), hit = I.pts.findIndex(o => Math.hypot(o.x - p.x, o.y - p.y) * E.view.z < 12);
+    if (hit >= 0) { I.undo.pop(); I.pts[hit].smooth = !I.pts[hit].smooth; E.sel = hit; changed(); } };
+  function brush(p){ const I = it(), m = I.mask.getContext('2d'), k = I.mscale; m.globalCompositeOperation = E.mode === 'hide' ? 'source-over' : 'destination-out';
+    m.fillStyle = '#000'; m.beginPath(); m.arc(p.x * k, p.y * k, E.brush / 2 / E.view.z * k, 0, 7); m.fill(); m.globalCompositeOperation = 'source-over'; changed(); }
+  const zoomAt = (sx, sy, f) => { const v = E.view, nz = Math.max(0.02, Math.min(8, v.z * f)), ix = (sx - v.ox) / v.z, iy = (sy - v.oy) / v.z; v.z = nz; v.ox = sx - ix * nz; v.oy = sy - iy * nz; paint(); };
+  cv.addEventListener('wheel', e => { if (!it()) return; e.preventDefault(); const p = toImg(e); zoomAt(p.sx, p.sy, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
   const zoomC = f => { const r = stage.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, f); };
-  const delPt = () => { if (S.sel < 0) return; snap(); S.pts.splice(S.sel, 1); S.sel = -1; changed(); };
-  const curve = () => { if (S.sel < 0) return; snap(); S.pts[S.sel].smooth = !S.pts[S.sel].smooth; changed(); };
-
-  // keys (capture, so the Media Library's own keys don't fire underneath)
-  const close = () => { if (S.pts.length > 1 && !el.dataset.saved && !confirm('Close without saving the property lines?')) return;
-    el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key, true); document.removeEventListener('keyup', keyUp, true); ro.disconnect(); };
-  const key = e => { if (e.target.matches('input:not([type=range]):not([type=checkbox]),select,textarea')) { if (e.key === 'Escape') e.target.blur(); e.stopPropagation(); return; }
-    e.stopPropagation();
-    if (e.code === 'Space') { space = true; e.preventDefault(); }
+  const delPt = () => { const I = it(); if (!I || E.sel < 0) return; pleSnap(I); I.pts.splice(E.sel, 1); E.sel = -1; changed(); };
+  const curve = () => { const I = it(); if (!I || E.sel < 0) return; pleSnap(I); I.pts[E.sel].smooth = !I.pts[E.sel].smooth; changed(); };
+  E.key = e => {
+    if (e.target.matches?.('input:not([type=range]):not([type=checkbox]),select,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+    if (document.querySelector('.om-lb,.modal-bg:not(.hidden)')) return;
+    if (e.code === 'Space') { E.space = true; e.preventDefault(); }
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel >= 0) { e.preventDefault(); delPt(); }
-    else if (e.key.toLowerCase() === 'c' && S.sel >= 0 && !e.ctrlKey && !e.metaKey) curve();
-    else if (e.key === 'Escape') { e.preventDefault(); if (S.sel >= 0) { S.sel = -1; changed(); } else close(); } };
-  const keyUp = e => { if (e.code === 'Space') space = false; };
-  document.addEventListener('keydown', key, true); document.addEventListener('keyup', keyUp, true);
-
-  // controls
-  const rng = (sel, fn) => { const i = q(sel); i.oninput = () => { fn(+i.value); }; return i; };
-  rng('[data-brush] input', v => { S.brush = v; q('[data-brush] output').textContent = v + ' px'; });
-  rng('[data-lw]', v => { S.lw = v; q('[data-lw]').nextElementSibling.textContent = v.toFixed(2) + '%'; prefs(); changed(); });
-  rng('[data-ts]', v => { S.ts = v / 100; q('[data-ts]').nextElementSibling.textContent = v + '%'; prefs(); paint(); });
-  q('[data-closed]').onchange = e => { snap(); S.closed = e.target.checked; changed(); };
-  q('[data-font]').onchange = e => { S.font = e.target.value; prefs(); fonts().then(paint); };
-  a1.oninput = a2.oninput = () => paint();
-  el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; changed(); });
-  el.querySelectorAll('[data-corner]').forEach(b => b.onclick = () => { S.corner = b.dataset.corner; prefs(); sync(); paint(); });
-  el.querySelectorAll('[data-ref]').forEach(b => b.onclick = () => { q('.ple-ref img').src = refs[+b.dataset.ref].url; el.querySelectorAll('[data-ref]').forEach(x => x.classList.toggle('on', x === b)); });
-  const fonts = () => { const f = PLE_FONTS[S.font]; return document.fonts.load(`${f.w} 64px "${f.fam}"`).catch(() => {}); };
-  async function render(){
-    await fonts(); const c = document.createElement('canvas'); c.width = S.W; c.height = S.H; const x = c.getContext('2d');
-    x.drawImage(S.img, 0, 0); drawLine(x, S.W, S.H); drawText(x);
-    return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('Could not make the JPG')), 'image/jpeg', 0.95));
-  }
-  el.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
-    if (a === 'x') close(); else if (a === 'undo') undo(); else if (a === 'del') delPt(); else if (a === 'curve') curve();
-    else if (a === 'clear') { snap(); S.pts = []; S.sel = -1; S.mask?.getContext('2d').clearRect(0, 0, S.mask.width, S.mask.height); changed(); }
-    else if (a === 'zin') zoomC(1.4); else if (a === 'zout') zoomC(1 / 1.4); else if (a === 'fit') fit();
-    else if (a === 'ref') { const on = el.querySelector('.ple-body').classList.toggle('split'); e.target.textContent = on ? 'Hide map' : 'Show map'; requestAnimationFrame(() => { resize(); fit(); }); }
-    else if (a === 'dl' || a === 'save') {
-      const b = e.target.closest('button'); b.disabled = true; st.textContent = 'Rendering full size…';
-      try { const blob = await render(), fname = pleName(opts.name);
-        if (a === 'save') { st.textContent = 'Saving…'; await opts.onSave(blob, fname); el.dataset.saved = '1'; st.textContent = `Saved ${fname} next to the original`; }
-        else { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = fname; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); el.dataset.saved = '1'; st.textContent = `Downloaded ${fname}`; }
-      } catch (err) { st.textContent = ''; fail(err); }
-      b.disabled = false; }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && E.sel >= 0) { e.preventDefault(); delPt(); }
+    else if (e.key.toLowerCase() === 'c' && E.sel >= 0 && !e.ctrlKey && !e.metaKey) curve();
+    else if (e.key === 'Escape' && E.sel >= 0) { E.sel = -1; changed(); }
+    else if ((e.key === ']' || e.key === '[') && PLS.items.length > 1) { PLS.cur = (PLS.cur + (e.key === ']' ? 1 : -1) + PLS.items.length) % PLS.items.length; pleSideThumbs(); show(); }
   };
-  const ro = new ResizeObserver(() => { resize(); }); ro.observe(stage);
 
-  // load the photo (full size; falls back to the 2048px copy)
-  const load = async src => { const blob = typeof src === 'string' ? await (await fetch(src)).blob() : src; return await createImageBitmap(blob); };
-  try {
-    let small = false;
-    try { S.img = await load(opts.src); } catch (err) { if (!opts.fallback) throw err; S.img = await load(opts.fallback); small = true; }
-    if (!el.isConnected) return;
-    S.W = S.img.width; S.H = S.img.height; S.mscale = Math.min(1, 2400 / S.W);
-    S.mask = document.createElement('canvas'); S.mask.width = Math.round(S.W * S.mscale); S.mask.height = Math.round(S.H * S.mscale);
-    q('.ple-load').remove(); if (small) st.textContent = `Couldn't get the full-size original, so this is the ${S.W}px copy.`;
-    await fonts(); resize(); fit(); changed(); el.focus();
-  } catch (err) { q('.ple-load').textContent = 'Couldn’t load this photo. ' + (err?.message || ''); }
+  const rng = (sel, fn) => { const i = q(sel); i.oninput = () => fn(+i.value); };
+  rng('[data-brush] input', v => { E.brush = v; q('[data-brush] output').textContent = v + ' px'; });
+  rng('[data-lw]', v => { sty.lw = v; q('[data-lw]').nextElementSibling.textContent = v.toFixed(2) + '%'; prefs(); changed(); });
+  rng('[data-ts]', v => { sty.ts = v / 100; q('[data-ts]').nextElementSibling.textContent = v + '%'; prefs(); paint(); });
+  q('[data-closed]').onchange = e => { const I = it(); if (!I) return; pleSnap(I); I.closed = e.target.checked; changed(); };
+  q('[data-font]').onchange = e => { sty.font = e.target.value; prefs(); pleFonts().then(paint); };
+  a1.oninput = () => { PLS.a1 = a1.value; PLS.items.forEach(x => x.saved = false); paint(); };
+  a2.oninput = () => { PLS.a2 = a2.value; PLS.items.forEach(x => x.saved = false); paint(); };
+  el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { E.mode = b.dataset.mode; changed(); });
+  el.querySelectorAll('[data-corner]').forEach(b => b.onclick = () => { sty.corner = b.dataset.corner; prefs(); sync(); paint(); });
+  q('.ple-pip').onclick = e => e.currentTarget.classList.toggle('big');
+  el.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const I = it();
+    if (a === 'undo') undo(); else if (a === 'del') delPt(); else if (a === 'curve') curve();
+    else if (a === 'clear' && I) { pleSnap(I); I.pts = []; E.sel = -1; I.mask.getContext('2d').clearRect(0, 0, I.mask.width, I.mask.height); changed(); }
+    else if (a === 'zin') zoomC(1.4); else if (a === 'zout') zoomC(1 / 1.4); else if (a === 'fit') fit();
+    else if (a === 'pip') { q('.ple-pip').classList.toggle('hidden'); sync(); }
+    else if ((a === 'dl' || a === 'save') && I) {
+      const b = e.target.closest('button'); b.disabled = true; st.textContent = 'Rendering full size…';
+      try { const blob = await pleRender(I), fname = pleName(I.name);
+        if (a === 'save') { st.textContent = 'Saving…'; await pleSaveToOrder(PLS.b, I.f, blob, fname); I.saved = true; st.textContent = `Saved ${fname} next to the original`; toast(`${fname} added to the Media Library`); }
+        else { pleDownload(blob, fname); st.textContent = `Downloaded ${fname}`; }
+      } catch (err) { st.textContent = ''; fail(err); }
+      b.disabled = false; sync(); pleSideThumbs(); }
+  };
+  const ro = new ResizeObserver(() => resize()); ro.observe(stage);
+  E.show = show; E.sync = sync; E.alive = () => el.isConnected; E.stop = () => ro.disconnect();
+  if (PLS.map?.annot || PLS.map) q('.ple-pip').classList.toggle('hidden', !PLS.map);
+  show();
+  return E;
 }
+document.addEventListener('keydown', e => { if (S.view === 'lines' && PLS.ed?.alive()) PLS.ed.key(e); });
+document.addEventListener('keyup', e => { if (e.code === 'Space' && PLS.ed) PLS.ed.space = false; });
 
-// From an order's Media Library: full-size original, address from the order, LandGlide files from the order's project(s)
-async function pleFromOrder(b, f){
-  if (!f) return;
-  const l = omLink(b, f.name);
-  let src = null;
-  try {
-    if (f.src === 'upload' && f.path) src = (await sb.storage.from('delivery').createSignedUrl(f.path, 3600)).data?.signedUrl;
-    else src = l.dl || null;
-  } catch (_) {}
-  const refs = [];
+// ----- Media Library → Property Lines -----
+function pleGoOrder(b, names){
+  PLS.pending = { id: b.id, names: [...names] };
+  const h = `#/lines/${b.id}`; if (location.hash === h) { PLS.key = ''; renderLines(); } else location.hash = h;
+}
+async function pleLoadOrder(id){
+  const pend = PLS.pending?.id === id ? PLS.pending.names : null; PLS.pending = null;
+  if (PLS.items.some(it => it.pts.length > 1 && !it.saved) && PLS.b?.id !== id && !confirm('Start on this order? The photos you were drawing that aren\'t saved will be cleared.')) { PLS.key = PLS.b ? 'o:' + PLS.b.id : 'free'; location.hash = PLS.b ? `#/lines/${PLS.b.id}` : '#/lines'; return; }
+  Object.assign(PLS, { b: null, map: null, parcel: null, items: [], cur: -1, a1: '', a2: '', msg: 'Loading the order…', picking: false });
+  pleSide();
+  let b = (typeof BK !== 'undefined' && BK.list?.find(x => x.id === id)) || null;
+  if (!b) { const { data } = await sb.from('bookings').select('*').eq('id', id).maybeSingle(); b = data; }
+  if (!b) { PLS.msg = 'That order wasn\'t found.'; return pleSide(); }
+  PLS.b = b; PLS.a1 = [b.address, b.unit ? `#${b.unit}` : ''].filter(Boolean).join(' '); PLS.a2 = [b.city, b.state].filter(Boolean).join(', ');
+  const list = omList(b);
+  if (list.some(f => !omLink(b, f.name).thumb)) {
+    try { const g = await dbxCall('gallery', { bookingId: b.id }); omLinksSet(b, g.photos); } catch (_) { await omUploadLinks(b, list.filter(f => f.src === 'upload')).catch(() => {}); }
+  }
+  let nums = [], mapFile = null;
   try {
     if ((b.project_ids || []).length) {
-      const { data } = await sb.from('project_tasks').select('files').eq('kind', 'property_lines').in('project_id', b.project_ids);
-      const files = (data || []).flatMap(t => t.files || []).filter(x => /^image\/(jpeg|png|webp|gif)$/.test(x.type || ''));
-      if (files.length) { const { data: u } = await sb.storage.from(PL_BUCKET).createSignedUrls(files.map(x => x.path), 3600); (u || []).forEach((r, i) => r.signedUrl && refs.push({ url: r.signedUrl, name: files[i].name })); }
+      const { data } = await sb.from('project_tasks').select('files, photo_numbers').eq('kind', 'property_lines').in('project_id', b.project_ids);
+      nums = (data || []).flatMap(t => plNums(t.photo_numbers));
+      mapFile = (data || []).flatMap(t => t.files || []).find(x => /^image\/(jpeg|png|webp|gif)$/.test(x.type || ''));
     }
   } catch (_) {}
-  const city = [b.city, b.state].filter(Boolean).join(', ');
-  pleOpen({ src: src || l.view, fallback: src ? l.view : null, name: f.name, a1: [b.address, b.unit ? `#${b.unit}` : ''].filter(Boolean).join(' '), a2: city, refs,
-    onSave: async (blob, name) => {
-      const prevFirst = omFirstKey(b), obj = p => `${SUPABASE_URL}/storage/v1/object/delivery/${p}`;
-      const file = new File([blob], name, { type: 'image/jpeg' });
-      const base = `${b.id}/photos/${Date.now()}-${name.replace(/[^\w.\- ]+/g, '').replace(/\s+/g, '-')}`;
-      const { error } = await sb.storage.from('delivery').upload(base, file, { contentType: 'image/jpeg', upsert: false }); if (error) throw error;
-      const item = { src: 'upload', name, path: base, url: obj(base), size: file.size, lines_from: f.name };
-      for (const [k, max] of [['preview', 1024], ['web', 2048]]) {
-        const sm = await omResize(file, max); if (!sm) break;
-        const sp = `${b.id}/photos/sizes/${base.split('/').pop().replace(/\.[^.]+$/, '')}-${k}.jpg`;
-        const up = await sb.storage.from('delivery').upload(sp, sm, { contentType: 'image/jpeg', upsert: true });
-        if (!up.error) { item[k] = obj(sp); item[k + '_path'] = sp; }
-      }
-      const replaced = [];
-      await omMutate(b, d => {
-        const cur = (d.photo_files || []).filter(x => x && x.name);
-        const old = cur.findIndex(x => omLc(x.name) === omLc(name));
-        if (old >= 0) { if (cur[old].src === 'upload') replaced.push(cur[old]); cur.splice(old, 1); }
-        const at = cur.findIndex(x => x.name === f.name);
-        cur.splice(at >= 0 ? at + 1 : cur.length, 0, item);
-        return { photo_files: cur, photo_hidden: (d.photo_hidden || []).filter(n => omLc(n) !== omLc(name)) };
-      });
-      const gone = replaced.flatMap(omPaths); if (gone.length) await sb.storage.from('delivery').remove(gone);
-      b._links?.photo?.delete(name);
-      await omUploadLinks(b, [item]);
-      toast(`${name} added next to ${f.name}`);
-      omGallery(b); omPaintCounts(b); omCoverCheck(b, prevFirst);
-    } });
+  const plain = list.filter(f => !/property line/i.test(f.name));
+  let pick = pend ? list.filter(f => pend.includes(f.name)) : nums.map(n => list[parseInt(n, 10) - 1]).filter(Boolean);
+  if (!pick.length && !pend) PLS.picking = true;
+  PLS.items = pick.map(f => pleOrderItem(b, f)); PLS.cur = PLS.items.length ? 0 : -1;
+  PLS.msg = !plain.length ? 'This order has no photos in its Media Library yet. You can still drop photos here.' : '';
+  pleRefresh();
+  if (mapFile) try {
+    const { data } = await sb.storage.from(PL_BUCKET).createSignedUrl(mapFile.path, 3600);
+    if (data?.signedUrl && PLS.b === b && !PLS.map) await pleSetMap(await (await fetch(data.signedUrl)).blob(), mapFile.name);
+  } catch (_) {}
 }
 
-// #/lines: drop any drone photo (and the LandGlide screenshot), draw, download
+// ----- the page -----
+function pleSideThumbs(){
+  const box = $('#plsPh'); if (!box) return;
+  const chip = it => it.st === 'run' ? '<i class="run">Drawing…</i>' : it.st === 'err' ? '<i class="err">Failed</i>' : it.saved ? '<i class="ok">Saved</i>' : it.pts.length > 1 ? '<i class="ok">Lines</i>' : '';
+  box.innerHTML = PLS.items.map((it, i) => `<button type="button" class="pls-t ${i === PLS.cur ? 'on' : ''}" data-i="${i}" title="${esc(it.name)}">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" />` : ''}${chip(it)}<span class="x" data-rm="${i}" title="Remove from this batch">✕</span></button>`).join('')
+    + `<button type="button" class="pls-add" id="plsAdd">+ Add photos</button>`;
+  box.querySelectorAll('.pls-t').forEach(t => t.onclick = e => {
+    if (e.target.dataset.rm != null) { const i = +e.target.dataset.rm; PLS.items.splice(i, 1); if (PLS.cur >= PLS.items.length) PLS.cur = PLS.items.length - 1; else if (i < PLS.cur) PLS.cur--; pleRefresh(); return; }
+    PLS.cur = +t.dataset.i; pleSideThumbs(); PLS.ed?.show(); });
+  const add = $('#plsAdd'), inp = $('#plsFile');
+  add.onclick = () => PLS.b && omList(PLS.b).length ? (PLS.picking = !PLS.picking, pleSide()) : inp.click();
+  add.ondragover = e => { e.preventDefault(); add.classList.add('over'); }; add.ondragleave = () => add.classList.remove('over');
+  add.ondrop = e => { e.preventDefault(); add.classList.remove('over'); pleAddFiles(e.dataTransfer.files); };
+}
+function pleSide(){
+  const side = $('#plsSide'); if (!side) return;
+  const b = PLS.b, ready = PLS.map && PLS.items.length, lined = PLS.items.filter(it => it.pts.length > 1), toSave = lined.filter(it => it.f && !it.saved);
+  side.innerHTML = `
+    <section class="panel"><h3>1 · Parcel map ${PLS.map ? `<button type="button" class="btn small" id="plsMapX">Change</button>` : ''}</h3>
+      <div class="pls-map ${PLS.map ? 'has' : ''}" id="plsMap" tabindex="0" role="button">${PLS.map ? `<img src="${esc(PLS.map.annot?.url || PLS.map.url)}" alt="Parcel map" />` : `<span><b>Drop the LandGlide screenshot</b><br><span class="muted">or tap to choose</span></span>`}</div>
+      ${PLS.parcel ? `<p class="pls-note">Claude read ${PLS.parcel.corners.length} corners (red) and ${(PLS.parcel.landmarks || []).length} landmarks (blue).${PLS.parcel.note ? ' ' + esc(PLS.parcel.note) : ''} <a href="#" id="plsReread">Read again</a></p>` : ''}</section>
+    <section class="panel"><h3>2 · Drone photos <span class="muted" style="font-weight:400">${PLS.items.length ? `${PLS.items.length} · [ ] to switch` : '3 or 4 is ideal'}</span></h3>
+      <div class="pls-ph" id="plsPh"></div>
+      ${b && PLS.picking ? `<p class="pls-note">Tap photos from this order to add or remove them.</p><div class="pls-pick">${omList(b).map((f, i) => { const on = PLS.items.some(it => it.f?.name === f.name), l = omLink(b, f.name);
+        return `<button type="button" data-n="${esc(f.name)}" class="${on ? 'on' : ''}" title="${esc(f.name)}">${l.thumb ? `<img src="${esc(l.thumb)}" alt="" loading="lazy" />` : ''}<span>${i + 1}</span></button>`; }).join('')}</div>
+        <div class="pls-row"><button type="button" class="btn small" id="plsPickDone">Done</button><button type="button" class="btn small" id="plsPickFile">Drop other files…</button></div>` : ''}
+      <input type="file" id="plsFile" accept="image/jpeg,image/png,image/webp" multiple hidden /></section>
+    <section class="panel"><h3>3 · Lines</h3>
+      <button type="button" class="btn primary pls-go" id="plsAuto" ${!ready || PLS.busy ? 'disabled' : ''}>${PLS.busy ? 'Working…' : lined.length && lined.length === PLS.items.length ? 'Redraw all with Claude' : 'Draw lines with Claude'}</button>
+      ${!ready ? `<p class="pls-note">Add the map and at least one photo. You can always draw by hand on the photo too.</p>` : ''}
+      <p class="pls-msg">${esc(PLS.msg)}</p>
+      <div class="pls-row">${b ? `<button type="button" class="btn small primary" id="plsSave" ${!toSave.length || PLS.busy ? 'disabled' : ''}>Save ${toSave.length || ''} to order</button>` : ''}
+        <button type="button" class="btn small" id="plsDl" ${!lined.length || PLS.busy ? 'disabled' : ''}>Download all</button></div>
+      ${b ? `<p class="pls-note">Saves "&lt;photo&gt; - Property Line.jpg" next to each original in <a href="#/bookings/${b.id}/media">the Media Library</a>.</p>` : ''}
+      <div class="pls-row"><button type="button" class="btn small" id="plsNew">Start over</button></div></section>`;
+  pleSideThumbs();
+  const mapEl = $('#plsMap'), pickMap = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => i.files[0] && pleSetMap(i.files[0], i.files[0].name); i.click(); };
+  mapEl.onclick = () => PLS.map ? PLS.ed && (document.querySelector('.ple-pip')?.classList.remove('hidden'), PLS.ed.sync()) : pickMap();
+  mapEl.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickMap(); } };
+  mapEl.ondragover = e => { e.preventDefault(); mapEl.classList.add('over'); }; mapEl.ondragleave = () => mapEl.classList.remove('over');
+  mapEl.ondrop = e => { e.preventDefault(); mapEl.classList.remove('over'); const f = [...e.dataTransfer.files].find(x => /^image\//.test(x.type)); if (f) pleSetMap(f, f.name); };
+  if ($('#plsMapX')) $('#plsMapX').onclick = pickMap;
+  if ($('#plsReread')) $('#plsReread').onclick = e => { e.preventDefault(); PLS.parcel = null; PLS.map.annot = null; pleRefresh(); };
+  const inp = $('#plsFile'); inp.onchange = () => { pleAddFiles(inp.files); inp.value = ''; };
+  side.querySelectorAll('.pls-pick [data-n]').forEach(x => x.onclick = () => { const n = x.dataset.n, i = PLS.items.findIndex(it => it.f?.name === n);
+    if (i >= 0) { PLS.items.splice(i, 1); if (PLS.cur >= PLS.items.length) PLS.cur = PLS.items.length - 1; }
+    else { PLS.items.push(pleOrderItem(PLS.b, omList(PLS.b).find(f => f.name === n))); if (PLS.cur < 0) PLS.cur = 0; }
+    pleRefresh(); });
+  if ($('#plsPickDone')) $('#plsPickDone').onclick = () => { PLS.picking = false; pleSide(); };
+  if ($('#plsPickFile')) $('#plsPickFile').onclick = () => inp.click();
+  $('#plsAuto').onclick = pleAuto;
+  if ($('#plsSave')) $('#plsSave').onclick = () => pleOut(PLS.items.filter(it => !it.saved), true);
+  $('#plsDl').onclick = () => pleOut(PLS.items, false);
+  $('#plsNew').onclick = () => { if (PLS.items.some(it => it.pts.length > 1 && !it.saved) && !confirm('Clear the map and photos? Lines that aren\'t saved will be lost.')) return;
+    Object.assign(PLS, { b: null, map: null, parcel: null, items: [], cur: -1, a1: '', a2: '', msg: '', picking: false, key: '' }); if (location.hash !== '#/lines') location.hash = '#/lines'; else renderLines(); };
+}
+function pleRefresh(){ pleSide(); PLS.ed?.show(); }
+
+// #/lines and #/lines/<orderId>
 function renderLines(){
-  const root = $('#linesView');
-  root.innerHTML = `<div class="page-head"><div><h1>Property Lines</h1><p class="muted">Drop a drone photo and, if you have it, the LandGlide or parcel map screenshot. Click the property corners, check the address and download the finished JPG. For photos already on an order, open the order's Media Library and use Property Lines on the photo: it saves straight to the order.</p></div></div>
-    <div class="panel ple-pick"><div class="ple-drop" id="pleDropPhoto" tabindex="0" role="button"><b>${hqi('upload')} Drone photo</b><span class="muted">Drag it here or tap to choose</span><input type="file" accept="image/jpeg,image/png,image/webp" hidden /></div>
-      <div class="ple-drop" id="pleDropRef" tabindex="0" role="button"><b>${hqi('upload')} Parcel map <span class="muted">(optional)</span></b><span class="muted">LandGlide screenshot or any image</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden /></div>
-      <div class="ple-pickrow"><input id="pleA1" placeholder="Address, e.g. 186 Matthews Way" /><input id="pleA2" placeholder="City, ST (optional)" /><button type="button" class="btn primary" id="pleGo" disabled>Open editor</button></div></div>`;
-  let photo = null, ref = null;
-  const wire = (id, set) => { const d = $('#' + id), inp = d.querySelector('input');
-    const take = fl => { const f = [...(fl || [])].find(x => /^image\//.test(x.type)); if (!f) return; set(f); d.querySelector('.muted:last-of-type').textContent = f.name; d.classList.add('done'); };
-    d.onclick = () => inp.click(); d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } };
-    inp.onchange = () => take(inp.files);
-    d.ondragover = e => { e.preventDefault(); d.classList.add('over'); }; d.ondragleave = () => d.classList.remove('over');
-    d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); take(e.dataTransfer.files); }; };
-  wire('pleDropPhoto', f => { photo = f; $('#pleGo').disabled = false;
-    const m = f.name.match(/^(\d+)[_ ]([A-Za-z][A-Za-z_ ]*?)[_ ]+\d{3,}/); if (m && !$('#pleA1').value) $('#pleA1').value = `${m[1]} ${m[2].replace(/_/g, ' ').trim()}`; });
-  wire('pleDropRef', f => { ref = f; });
-  $('#pleGo').onclick = () => pleOpen({ src: photo, name: photo.name, a1: $('#pleA1').value, a2: $('#pleA2').value, refs: ref ? [{ url: URL.createObjectURL(ref), name: ref.name }] : [] });
+  const root = $('#linesView'), want = PLS.want || '';
+  const key = want ? 'o:' + want : PLS.b ? 'o:' + PLS.b.id : 'free';
+  if (root.dataset.k === key && PLS.ed?.alive()) { pleSide(); PLS.ed.sync(); return; }
+  root.dataset.k = key;
+  const b = want || PLS.b;
+  root.innerHTML = `<div class="page-head"><div><h1>Property Lines</h1><p class="muted">Drop the LandGlide screenshot and 3 or 4 drone photos. Claude reads the parcel off the map and draws it on every photo in the house style; drag any corner to fix it, then save.${b ? '' : ' To save straight to an order, use Property Lines in that order\'s Media Library.'}</p></div></div>
+    <div class="plw"><div class="plw-side" id="plsSide"></div><div class="plw-main" id="plsEd"></div></div>`;
+  PLS.ed?.stop?.(); PLS.ed = pleEditor($('#plsEd'));
+  pleSide();
+  if (want && PLS.key !== key) { PLS.key = key; pleLoadOrder(want); } else if (!want) PLS.key = key;
+  const page = $('#linesView');
+  page.ondragover = e => { if (e.dataTransfer?.types?.includes('Files')) e.preventDefault(); };
+  page.ondrop = e => { if (e.defaultPrevented || !e.dataTransfer?.files?.length) return; e.preventDefault();
+    const fs = [...e.dataTransfer.files].filter(f => /^image\//.test(f.type)); if (!fs.length) return;
+    // A tall screenshot (phone) next to landscape drone photos is the map
+    if (!PLS.map && fs.length > 1) Promise.all(fs.map(f => createImageBitmap(f).then(i => ({ f, tall: i.height > i.width * 1.15, png: f.type === 'image/png' })).catch(() => ({ f })))).then(r => {
+      const m = r.find(x => x.tall) || r.find(x => x.png); if (m) pleSetMap(m.f, m.f.name); pleAddFiles(r.filter(x => x !== m).map(x => x.f)); });
+    else pleAddFiles(fs); };
 }
 
 /* ----- viewer: click to enlarge, ← → to move, D to download the original, Esc to close ----- */
@@ -11111,7 +11337,7 @@ async function omViewPhotos(b, i){
   if (list.some(f => f.src === 'upload' && !omLink(b, f.name).view)) await omUploadLinks(b, list.filter(f => f.src === 'upload'));
   omViewer(list.map(f => { const l = omLink(b, f.name); return { name: f.name, thumb: l.thumb, view: l.view, dl: l.dl, badge: f.src === 'upload' ? 'Uploaded in HQ' : 'Dropbox',
     getDl: f.src === 'upload' ? async () => (await sb.storage.from('delivery').createSignedUrl(f.path, 600, { download: f.name })).data?.signedUrl : null }; }), i,
-    { onRemove: it => omRemove(b, [it.name]), onLines: it => pleFromOrder(b, omList(b).find(f => f.name === it.name)), onStage: isSuperAdmin() ? it => omsStart(b, omList(b).find(f => f.name === it.name)) : null });
+    { onRemove: it => omRemove(b, [it.name]), onLines: it => pleGoOrder(b, [it.name]), onStage: isSuperAdmin() ? it => omsStart(b, omList(b).find(f => f.name === it.name)) : null });
 }
 // Smaller JPEG copies made in the browser: "preview" (1024px, thumbnails + watermarked previews) and "web" (2048px download)
 async function omResize(file, max){
