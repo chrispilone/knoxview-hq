@@ -1711,32 +1711,84 @@ body.cc-noscroll{overflow:hidden}
 .sg-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--border);border-radius:14px;background:var(--panel);padding:34px 16px;cursor:pointer;transition:border-color .15s,background .15s}
 .sg-drop:hover,.sg-drop.over{border-color:var(--accent);background:var(--sec-soft)}.sg-drop b{font-size:16px}.sg-drop .muted{font-size:13px}
 .sg-drop-ic svg{width:34px;height:34px;color:var(--muted)}
-.sg-set{margin-top:18px}.sg-set-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}.sg-set-head h2{margin:0;font-size:17px}
-.sg-set-act{display:flex;gap:8px}.sg-set-act svg{width:15px;height:15px;vertical-align:-3px}
-.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.sg-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.sg-card.ok{border-color:var(--ok)}
-.sg-img{position:relative;aspect-ratio:3/2;background:var(--panel-2);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.sg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none}
-.sg-before{opacity:0}.sg-before.show,.sg-img.peek .sg-before{opacity:1}
-.sg-badge{position:absolute;left:8px;bottom:8px;background:rgba(29,50,80,.82);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;letter-spacing:.02em}
-.sg-img.peek .sg-badge{display:none}.sg-hold{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(255,255,255,.85);color:#1d3250;padding:3px 7px;border-radius:6px}
+.sg-set{margin-top:18px}
+.sg-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.sg-hd h2{margin:0;font-size:17px}
+.sg-set-head{margin-bottom:12px}
+.sg-set-act{display:flex;gap:8px;flex-wrap:wrap}.sg-set-act svg{width:15px;height:15px;vertical-align:-3px}.sg-set-act .btn{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.sg-prog,.sg-sum{margin-top:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.sg-progwrap{position:sticky;top:8px;z-index:6;margin:-4px 0 12px}.sg-progwrap:empty{display:none}.sg-prog{margin-top:0;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sg-prog-t{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:14px}.sg-prog-t .muted{font-size:12.5px}
+.sg-bar{height:8px;border-radius:6px;background:var(--panel-2);overflow:hidden;margin-top:8px}.sg-bar i{display:block;height:100%;background:var(--sec);border-radius:6px;transition:width .5s ease}
+.sg-bar.indet i{width:35%;animation:sgind 1.3s ease-in-out infinite}@keyframes sgind{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+.sg-sum{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}.sg-sum b{color:var(--text);font-size:15px}.sg-sum .ok b{color:var(--ok)}.sg-sum .warn b{color:var(--warn)}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media(min-width:1200px){.sg-wrap{max-width:1500px}.sg-grid{grid-template-columns:repeat(3,1fr)}}
+.sg-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.sg-card.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.sg-img{position:relative;aspect-ratio:3/2;background:var(--panel-2);user-select:none;-webkit-user-select:none;overflow:hidden}
+.sg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none;pointer-events:none;transition:opacity .35s ease,filter .3s ease}
+.sg-before{opacity:0}.sg-before.show,.sg-img.peek .sg-before{opacity:1}.sg-img.peek .sg-after{opacity:0}
+.sg-after.fresh,.sg-after.leaving{opacity:0}
+.sg-img.has-after::after{content:'Virtually Staged';position:absolute;left:8px;bottom:8px;background:rgba(29,50,80,.82);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;letter-spacing:.02em;pointer-events:none}
+.sg-img.peek::after{content:'Original'}
+.sg-img.has-after::before{content:'Hold for before · tap to enlarge';position:absolute;right:8px;top:8px;z-index:1;font-size:11px;background:rgba(255,255,255,.88);color:#1d3250;padding:3px 7px;border-radius:6px;pointer-events:none}
+.sg-card.working .sg-img::before,.sg-card.working .sg-img::after{display:none}
 .sg-img[data-hold]{cursor:zoom-in}
-.sg-view{position:fixed;inset:0;z-index:1000;background:rgba(14,22,36,.94);display:flex;flex-direction:column}
-.sg-view-top{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#fff}.sg-view-top b{font-size:14px;font-weight:600;margin-right:auto}
-.sg-view-top .icon-btn{color:#fff}.sg-view-top .icon-btn svg{width:18px;height:18px}
-.sg-view-stage{position:relative;flex:1;min-height:0;margin:0 12px 12px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.sg-view-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:none}
-.sg-view-stage .sg-before{opacity:0}.sg-view-stage.peek .sg-before,.sg-view-stage .sg-before.show{opacity:1}
-.sg-view-tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(255,255,255,.88);color:#1d3250;font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;pointer-events:none}
-.sg-busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(244,242,238,.78);color:#1d3250;font-size:13px;font-weight:500;padding:12px;text-align:center}
-.sg-meta{display:flex;align-items:center;gap:8px;padding:10px 12px 0}.sg-meta small{font-size:12px}
-.sg-ver{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}.sg-ver button{border:1px solid var(--border);background:none;border-radius:6px;width:24px;height:24px;color:var(--text)}.sg-ver button:disabled{opacity:.35}
-.sg-qc{margin:6px 12px 0;font-size:12.5px;color:var(--warn)}
-.sg-notes{padding:8px 12px 0;display:flex;flex-direction:column;gap:6px}.sg-notes textarea{width:100%;min-height:44px;resize:vertical;font:inherit;font-size:16px;line-height:1.35}.sg-notes .btn{align-self:flex-end}.sg-notes .btn svg{width:13px;height:13px;vertical-align:-2px}
-.sg-why{padding:6px 12px 0}.sg-why input{width:100%;font-size:16px}
-.sg-lcard textarea{width:100%;font:inherit;font-size:16px;resize:vertical}
-.sg-act{display:flex;align-items:center;gap:2px;padding:6px 8px 10px}.sg-act .btn{margin-left:auto}.sg-act .btn svg{width:13px;height:13px;vertical-align:-2px}
-.sg-act .icon-btn svg{width:19px;height:19px}.sg-act .icon-btn.on{color:var(--ok)}.sg-act .icon-btn.on.bad{color:var(--warn)}.sg-act .icon-btn:disabled{opacity:.35}
+.sg-card.working .sg-img img{filter:brightness(.5) saturate(.7)}
+.sg-busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;color:#fff;pointer-events:none;z-index:2}
+.sg-steps{display:flex;flex-direction:column;gap:7px;background:rgba(14,22,36,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:12px;padding:12px 14px;min-width:min(240px,90%)}
+.sg-st{display:flex;align-items:center;gap:9px;font-size:14px;opacity:.55}.sg-st.now{opacity:1;font-weight:600}.sg-st.done{opacity:.85}
+.sg-dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;flex:none}
+.sg-st.done .sg-dot{background:#3fae6b;border-color:#3fae6b}.sg-st.done .sg-dot svg{width:12px;height:12px;color:#fff}
+.sg-st.now .sg-dot{border:none}.sg-st.now .spin{width:18px;height:18px;border-color:rgba(255,255,255,.35);border-top-color:#fff}
+.sg-el{font-size:12px;opacity:.8;margin-top:2px}.sg-retry{margin:0 0 4px;font-size:12.5px;color:#ffd58a}
+.sg-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 14px 0;min-height:52px}.sg-meta b{font-size:15px}.sg-meta small{font-size:12px}
+.sg-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--panel-2);color:var(--muted)}
+.sg-pill svg{width:13px;height:13px}.sg-pill.ok{background:rgba(46,160,90,.14);color:var(--ok)}.sg-pill.bad{background:rgba(200,120,20,.14);color:var(--warn)}
+.sg-ver{margin-left:auto;display:flex;align-items:center;gap:2px;font-size:13px;color:var(--muted)}
+.sg-ver button{border:1px solid var(--border);background:var(--panel);border-radius:10px;width:44px;height:40px;color:var(--text);font-size:20px;line-height:1}.sg-ver button:disabled{opacity:.3}.sg-ver span{min-width:48px;text-align:center}
+.sg-err{margin:10px 14px 0;padding:10px 12px;border-radius:10px;background:rgba(200,60,40,.08);border:1px solid rgba(200,60,40,.3);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sg-err p{margin:0;font-size:13.5px;flex:1 1 200px}.sg-err.warn{background:rgba(200,120,20,.08);border-color:rgba(200,120,20,.3)}.sg-err .btn{min-height:40px;display:inline-flex;align-items:center;gap:6px}.sg-err svg{width:13px;height:13px}
+.sg-lbl{font-size:12.5px;font-weight:600;color:var(--muted);margin:0}
+.sg-notes{padding:12px 14px 0;display:flex;flex-direction:column;gap:6px}
+.sg-notes textarea{width:100%;min-height:52px;resize:vertical;font:inherit;font-size:16px;line-height:1.35;border-radius:10px}
+.sg-nrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;flex-wrap:wrap}
+.sg-stat{font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}.sg-stat svg{width:13px;height:13px}.sg-stat .ok{color:var(--ok);font-weight:600;display:inline-flex;gap:4px;align-items:center}.sg-stat .bad{color:var(--warn);font-weight:600}
+.sg-stat .linkish{text-decoration:underline;color:var(--text);font-size:12.5px;min-height:32px}
+.sg-nrow .btn{min-height:44px;display:inline-flex;align-items:center;gap:6px;margin-left:auto}.sg-nrow .btn svg{width:14px;height:14px}
+.sg-fb{padding:12px 14px 0}.sg-fb:empty{display:none}
+.sg-fb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.sg-fb-q{font-size:13.5px;font-weight:600}
+.sg-thumbs{display:flex;gap:8px}
+.sg-th{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:500;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.sg-th svg{width:18px;height:18px}.sg-th:active{transform:scale(.96)}
+.sg-th.on{background:var(--ok);border-color:var(--ok);color:#fff}.sg-th.bad.on{background:var(--warn);border-color:var(--warn)}
+.sg-fb .sg-stat{margin-top:6px}
+.sg-fb-q2{margin:10px 0 6px;font-size:13px;font-weight:600}
+.sg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sg-chip{min-height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:13.5px}
+.sg-chip.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.sg-why{display:flex;gap:8px;margin-top:10px}.sg-why input{flex:1;min-width:0;font-size:16px;min-height:44px;border-radius:10px}.sg-why .btn{min-height:44px;min-width:76px}
+.sg-act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 14px 14px;margin-top:auto}
+.sg-act .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;min-width:0;overflow:hidden;text-overflow:ellipsis}.sg-act .btn.wide{grid-column:1/-1}
+.sg-act .btn svg{width:15px;height:15px;flex:none}.sg-act .btn .spin{margin:0}.sg-act .btn:disabled{opacity:.45}
+.sg-view{position:fixed;inset:0;z-index:1000;background:rgba(10,16,28,.96);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.sg-view-top{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;color:#fff}.sg-view-top b{font-size:15px;font-weight:600}.sg-view-n{margin-right:auto;font-size:13px;opacity:.75}
+.sg-vbtn{width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}.sg-vbtn svg{width:22px;height:22px}
+.sg-view-stage{position:relative;flex:1;min-height:0;margin:0 8px;user-select:none;-webkit-user-select:none}
+.sg-view-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:none;pointer-events:none;transition:opacity .3s ease}
+.sg-view-stage .sg-before{opacity:0}.sg-view-stage.peek .sg-before,.sg-view-stage .sg-before.show{opacity:1}.sg-view-stage.peek .sg-vafter,.sg-vafter.fresh{opacity:0}
+.sg-view-tag{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(255,255,255,.88);color:#1d3250;font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.sg-varr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:none;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1}.sg-varr.l{left:4px}.sg-varr.r{right:4px}
+.sg-view-bot{display:flex;gap:10px;justify-content:center;padding:12px 14px 16px}.sg-view-bot:empty{display:none}
+.sg-view-bot .btn{min-height:48px;min-width:140px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.sg-view-bot .btn svg{width:16px;height:16px}
+.sg-view-bot .btn:not(.primary){background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+@media(max-width:420px){.sg-act .btn{font-size:13.5px;gap:4px;padding:0 4px}.sg-act .btn svg{width:14px;height:14px}.sg-img.has-after::before{content:'Hold: before'}}
+@media(max-width:640px){.sg-grid{grid-template-columns:1fr;gap:14px}.sg-hd .sg-set-act{width:100%}.sg-hd .sg-set-act .btn{flex:1;justify-content:center}.sg-view-bot .btn{flex:1;min-width:0}.sg-varr{display:none}
+  .modal.sg-label{top:auto;bottom:0;left:0;right:0;transform:none;width:100%;max-width:none;max-height:92vh;border-radius:16px 16px 0 0;padding:18px 16px 0}.sg-label .sg-lgrid{gap:8px}
+  .sg-label .actions{position:sticky;bottom:0;background:var(--panel);margin:14px -22px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+  .sg-label .actions .btn{min-height:46px}.sg-label .actions #sgGo{flex:1}.sg-label select,.sg-label input{font-size:16px;min-height:44px}}
+.sg-label #sgGo:disabled{opacity:.6;cursor:default}
+@media(min-width:641px){.sg-label .actions{position:sticky;bottom:-22px;background:var(--panel);padding:12px 0 4px}}
 .sg-recent{margin-top:26px}.sg-recent h2{font-size:15px;margin:0 0 8px}.sg-list{display:flex;flex-direction:column;gap:6px}
 .sg-row{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text)}.sg-row.on{border-color:var(--accent)}
 .sg-label{width:min(980px,calc(100% - 24px))}.sg-sub{margin:-8px 0 12px;font-size:13px}.sg-top{margin-bottom:12px}
@@ -7490,8 +7542,9 @@ function sgLabelUpdate(p){
 }
 function sgLabelReady(){
   const go = $('#sgGo'); if (!go) return;
-  const live = SG.photos.filter(p => !p._err);
-  go.disabled = !live.length || live.some(p => !p.width || !p.room_label);
+  const live = SG.photos.filter(p => !p._err), up = live.filter(p => !p.width).length, nolab = live.filter(p => p.width && !p.room_label).length;
+  go.disabled = !live.length || up > 0 || nolab > 0;
+  go.textContent = !live.length ? 'No photos ready' : up ? `Uploading ${up} photo${up === 1 ? '' : 's'}…` : nolab ? `Choose a room for ${nolab} photo${nolab === 1 ? '' : 's'}` : `Confirm & Stage ${live.length} photo${live.length === 1 ? '' : 's'}`;
 }
 async function sgConfirm(){
   const preset_id = $('#sgPreset').value || null, notes = $('#sgNotes').value.trim() || null;
@@ -7507,33 +7560,64 @@ async function sgConfirm(){
 }
 
 // ---- 2. stage the set: first room → other rooms (style ref) → extra angles (same-room ref) ----
+// Each photo goes through visible steps: Claude writes the prompt → the engine stages it → Claude reviews it.
+// Only the card that changed is updated (sgSync), so images never reload and typing is never interrupted.
+const SG_STEPS = [['prompt', 'Writing the prompt'], ['render', 'Staging the room'], ['review', 'Reviewing the result']];
+const SG_TAGS = ['Too much furniture', 'Wrong style', 'Changed the room', 'Looks fake', 'Wrong scale'];
+const SG_NET = /Failed to send a request|Failed to fetch|NetworkError|Load failed|network connection|timed? ?out/i;
+const sgPlain = m => SG_NET.test(m || '') ? 'Lost the connection to HQ while staging (the phone may have slept or lost signal).' : (m || 'Something went wrong.');
+
 async function sgRun(){
   if (SG.run) return;
   const bid = SG.batch.id, ps = SG.photos;
+  const todo = ps.filter(p => !(SG.outputs[p.id] || []).length);
   const heroes = ps.filter(p => !p.same_as || !ps.some(x => x.id === p.same_as)), followers = ps.filter(p => !heroes.includes(p));
-  SG.run = { bid, stop: false, allowOver: false };
+  SG.run = { bid, stop: false, allowOver: false, total: todo.length, done: 0 };
+  sgHead();
   const refOf = p => { const o = (SG.outputs[p.id] || []).filter(x => x.qc_path); const ok = o.filter(x => x.qc?.pass !== false); return (ok.at(-1) || o.at(-1))?.qc_path || null; };
+  const go = (p, refs, same) => (SG.run.stop || !todo.includes(p)) ? null : sgStageOne(p, refs, same).finally(() => { if (SG.run) { SG.run.done++; sgHead(); } });
   try {
-    if (heroes[0]) await sgStageOne(heroes[0], []);
-    const style = heroes[0] && refOf(heroes[0]);
-    if (!SG.run.stop) await sgPool(heroes.slice(1), 3, p => SG.run.stop ? null : sgStageOne(p, style ? [style] : []));
-    if (!SG.run.stop) await sgPool(followers, 3, p => { const r = refOf(ps.find(x => x.id === p.same_as)); return SG.run.stop ? null : sgStageOne(p, r ? [r] : (style ? [style] : []), !!r); });
-  } finally { const done = SG.run; SG.run = null; if (SG.batch?.id === done.bid && !done.stop) toast('Staging finished'); sgRenderBatch(); }
+    const h0 = heroes.find(p => todo.includes(p)) || null;
+    if (h0) await go(h0, []);
+    const styleSrc = heroes.find(h => refOf(h)), style = styleSrc && refOf(styleSrc);
+    if (!SG.run.stop) await sgPool(heroes.filter(p => p !== h0), 3, p => go(p, style ? [style] : []));
+    if (!SG.run.stop) await sgPool(followers, 3, p => { const r = refOf(ps.find(x => x.id === p.same_as)); return go(p, r ? [r] : (style ? [style] : []), !!r); });
+  } finally {
+    const done = SG.run; SG.run = null;
+    if (SG.batch?.id === done.bid) { sgHead(); SG.photos.forEach(p => sgSync(p.id)); if (!done.stop) toast('Staging finished'); }
+  }
 }
+function sgStep(p, step, retry){ SG.busy[p.id] = { step, retry: !!retry, t0: SG.busy[p.id]?.t0 || Date.now() }; sgSync(p.id); }
 async function sgStageOne(p, refs, sameRoom = false, issues = [], retry = 0){
   const live = () => SG.batch && SG.photos.includes(p);
-  p._error = null; SG.busy[p.id] = retry ? 'Fixing what review flagged…' : 'Claude is writing the prompt and staging…'; sgRenderBatch();
+  const opts = () => ({ photoId: p.id, refs, sameRoom, issues, allowOver: !!(SG.run?.allowOver || SG.allowOver) });
+  p._error = null; p._errRetry = null; if (!retry) delete SG.busy[p.id];
   try {
-    let r = await sgCall({ action: 'stage', photoId: p.id, refs, sameRoom, issues, allowOver: !!SG.run?.allowOver });
-    if (r.needsOk) {
-      if (!confirm(`This month's staging budget is used (${sgMoney(r.spent)} of ${sgMoney(r.cap)}).\n\nKeep staging this set anyway?`)) { if (SG.run) SG.run.stop = true; delete SG.busy[p.id]; sgRenderBatch(); return; }
-      if (SG.run) SG.run.allowOver = true;
-      r = await sgCall({ action: 'stage', photoId: p.id, refs, sameRoom, issues, allowOver: true });
+    // step 1: Claude writes the prompt (also where the budget and engine checks happen)
+    sgStep(p, 'prompt', retry);
+    let w = await sgCall({ action: 'stage', promptOnly: true, ...opts() });
+    if (w.needsOk) {
+      if (!confirm(`This month's staging budget is used (${sgMoney(w.spent)} of ${sgMoney(w.cap)}).\n\nKeep staging anyway?`)) { if (SG.run) SG.run.stop = true; delete SG.busy[p.id]; sgSync(p.id); return; }
+      if (SG.run) SG.run.allowOver = true; SG.allowOver = true;
+      w = await sgCall({ action: 'stage', promptOnly: true, ...opts() });
     }
-    if (r.needsEngine) { if (SG.run) SG.run.stop = true; delete SG.busy[p.id]; SG.status && (SG.status[r.needsEngine] = false); toast('Connect the image engine in Settings → Virtual Staging to start staging'); sgRenderBatch(); return; }
+    if (w.needsEngine) { if (SG.run) SG.run.stop = true; delete SG.busy[p.id]; SG.status && (SG.status[w.needsEngine] = false); p._error = 'The image engine isn’t connected. Add its key in Settings → Virtual Staging.'; sgSync(p.id); return; }
+    // step 2: the engine stages it. If the connection drops, the server may still finish: look for the result.
+    sgStep(p, 'render', retry);
+    const t0 = new Date(Date.now() - 5000).toISOString();
+    let r;
+    try { r = await sgCall({ action: 'stage', prompt: w.prompt, promptCost: w.promptCost, ...opts() }); }
+    catch (e) {
+      if (!SG_NET.test(e.message || '')) throw e;
+      SG.busy[p.id].checking = true; sgSync(p.id);
+      const found = await sgFindLate(p.id, t0);
+      if (!found) throw e;
+      r = { output: found };
+    }
+    if (r.needsEngine || r.needsOk) throw new Error('Staging stopped: check the budget and engine in Settings → Virtual Staging.');
     const o = r.output; (SG.outputs[p.id] = SG.outputs[p.id] || []).push(o); SG.view[p.id] = SG.outputs[p.id].length - 1;
-    // review copy (1024px JPEG) for Claude's check, and the reference for the next rooms
-    SG.busy[p.id] = 'Claude is reviewing it…'; sgRenderBatch();
+    // step 3: review copy (1024px JPEG) for Claude's check; also the reference for the next rooms
+    sgStep(p, 'review', retry);
     const url = (await sgUrls([o.path]))(o.path);
     const q = await sgJpeg(url, 1024, 0.85);
     o.qc_path = o.path.replace(/^out\//, 'qc/').replace(/\.\w+$/, '.jpg');
@@ -7541,111 +7625,270 @@ async function sgStageOne(p, refs, sameRoom = false, issues = [], retry = 0){
     await sb.from('staging_outputs').update({ qc_path: o.qc_path }).eq('id', o.id);
     const v = await sgCall({ action: 'qc', outputId: o.id }); o.qc = v.qc;
     if (!v.qc.pass && retry < 1 && live()) return sgStageOne(p, refs, sameRoom, v.qc.issues || [], retry + 1);
-  } catch (e) { p._error = e.message || String(e); toast(p._error); }
-  delete SG.busy[p.id]; if (live()) sgRenderBatch();
+  } catch (e) { p._error = sgPlain(e.message || String(e)); }
+  delete SG.busy[p.id]; if (live()) sgSync(p.id);
 }
-
-// ---- 3. results ----
-function sgRenderBatch(){
-  const box = $('#sgBatch'); if (!box || !SG.batch) { if (box) box.innerHTML = ''; return; }
-  const ps = SG.photos, approved = ps.filter(p => (SG.outputs[p.id] || []).some(o => o.approved));
-  const paths = ps.flatMap(p => [p.original_path, ...(SG.outputs[p.id] || []).map(o => o.qc_path || o.path)]);
-  sgUrls(paths).then(U => {
-    const preset = SG.presets.find(x => x.id === SG.batch.preset_id);
-    const ae = document.activeElement, keep = ae && box.contains(ae) && (ae.dataset.notes || ae.dataset.why) ? { sel: ae.dataset.notes ? `[data-notes="${ae.dataset.notes}"]` : `[data-why="${ae.dataset.why}"]`, val: ae.value, a: ae.selectionStart, b: ae.selectionEnd } : null;
-    box.innerHTML = `<section class="sg-set"><div class="sg-set-head"><div><h2>${esc(SG.batch.title || 'Staging set')}</h2><small class="muted">${preset ? esc(preset.name) : 'No preset'}${SG.batch.notes ? ' · ' + esc(SG.batch.notes) : ''}${SG.run?.bid === SG.batch.id ? ' · staging…' : ''}</small></div>
-      <div class="sg-set-act">${!SG.run && ps.some(p => !(SG.outputs[p.id] || []).length) ? '<button class="btn small" type="button" id="sgResume">Stage the rest</button>' : ''}${approved.length ? `<button class="btn small primary" type="button" id="sgDlAll">${SG_ICON.dl} Download approved (${approved.length})</button>` : ''}</div></div>
-      <div class="sg-grid">${ps.map((p, i) => {
-        const outs = SG.outputs[p.id] || [], k = Math.min(SG.view[p.id] ?? outs.length - 1, outs.length - 1), o = outs[k], busy = SG.busy[p.id];
-        const after = o ? U(o.qc_path || o.path) : '', before = U(p.original_path) || p._thumb || '';
-        return `<article class="sg-card ${o?.approved ? 'ok' : ''}" data-p="${p.id}">
-          <div class="sg-img" data-hold="${p.id}">${after ? `<img class="sg-after" src="${after}" alt="Staged ${esc(p.room_label || '')}" />` : ''}<img class="sg-before ${after ? '' : 'show'}" src="${before}" alt="Original" />
-            ${after ? '<span class="sg-badge">Virtually Staged</span><span class="sg-hold muted">Hold to see before</span>' : ''}${busy ? `<div class="sg-busy"><span class="spin"></span>${esc(busy)}</div>` : ''}</div>
-          <div class="sg-meta"><b>${i + 1}. ${esc(p.room_label || p.room_guess || 'Room')}</b>${p.same_as ? `<small class="muted">same room as ${ps.findIndex(x => x.id === p.same_as) + 1}</small>` : ''}
-            ${outs.length > 1 ? `<span class="sg-ver"><button type="button" data-ver="${p.id}" data-d="-1" ${k <= 0 ? 'disabled' : ''}>‹</button>${k + 1}/${outs.length}<button type="button" data-ver="${p.id}" data-d="1" ${k >= outs.length - 1 ? 'disabled' : ''}>›</button></span>` : ''}</div>
-          ${o?.qc && !o.qc.pass ? `<p class="sg-qc">Review flagged: ${esc((o.qc.issues || []).join('; ') || 'issues')}</p>` : ''}
-          ${p._error && !o ? `<p class="sg-qc">${esc(p._error)}</p>` : ''}
-          <div class="sg-notes"><textarea data-notes="${p.id}" rows="2" placeholder="${o ? 'Notes to fix it, e.g. smaller dining table, lighter rug' : 'Notes for this photo, e.g. navy sofa facing the fireplace'}" ${busy ? 'disabled' : ''}>${esc(p.notes || '')}</textarea>
-            ${o && p.notes && p.notes !== (o.notes_used || null) && !busy ? `<button type="button" class="btn small primary" data-redo="${p.id}" ${SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage with notes</button>` : ''}</div>
-          ${o && o.rating ? `<div class="sg-why"><input data-why="${o.id}" value="${esc(o.rating_note || '')}" placeholder="${o.rating === -1 ? 'What’s off? This teaches future staging' : 'What do you like about it? (optional)'}" /></div>` : ''}
-          ${o ? `<div class="sg-act">
-            <button type="button" class="icon-btn ${o.rating === 1 ? 'on' : ''}" title="Good result" data-rate="${o.id}" data-v="1">${SG_ICON.up}</button>
-            <button type="button" class="icon-btn ${o.rating === -1 ? 'on bad' : ''}" title="Bad result" data-rate="${o.id}" data-v="-1">${SG_ICON.down}</button>
-            <button type="button" class="icon-btn" title="Regenerate" data-redo="${p.id}" ${busy || SG.run ? 'disabled' : ''}>${SG_ICON.refresh}</button>
-            <button type="button" class="icon-btn" title="Download JPEG" data-dl="${o.id}">${SG_ICON.dl}</button>
-            <button type="button" class="btn small ${o.approved ? 'primary' : ''}" data-ok="${o.id}">${o.approved ? SG_ICON.check + ' Approved' : 'Approve'}</button></div>`
-          : (!busy ? `<div class="sg-act"><button type="button" class="btn small" data-redo="${p.id}" ${SG.run ? 'disabled' : ''}>Stage</button></div>` : '')}
-        </article>`; }).join('')}</div></section>`;
-    sgWire(box);
-    if (keep) { const el = box.querySelector(keep.sel); if (el && !el.disabled) { el.value = keep.val; el.focus(); try { el.setSelectionRange(keep.a, keep.b); } catch {} } }
-  }).catch(fail);
-}
-const sgOut = id => Object.values(SG.outputs).flat().find(o => o.id === id);
-function sgWire(box){
-  box.querySelectorAll('[data-hold]').forEach(el => sgHold(el, () => sgViewer(el.dataset.hold)));
-  box.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { const id = b.dataset.ver; SG.view[id] = Math.max(0, Math.min((SG.outputs[id] || []).length - 1, (SG.view[id] ?? 0) + +b.dataset.d)); sgRenderBatch(); });
-  box.querySelectorAll('[data-rate]').forEach(b => b.onclick = async () => { const o = sgOut(b.dataset.rate), v = +b.dataset.v, nv = o.rating === v ? null : v;
-    const { error } = await sb.from('staging_outputs').update({ rating: nv, rated_at: nv ? new Date().toISOString() : null }).eq('id', o.id); if (error) return fail(error); o.rating = nv; sgRenderBatch();
-    if (nv === -1) setTimeout(() => box.querySelector(`[data-why="${o.id}"]`)?.focus(), 60); });
-  box.querySelectorAll('[data-notes]').forEach(t => { const p = SG.photos.find(x => x.id === t.dataset.notes); let tm;
-    const save = async () => { clearTimeout(tm); const v = t.value.trim() || null; if (v === (p.notes || null)) return; p.notes = v;
-      const { error } = await sb.from('staging_photos').update({ notes: v }).eq('id', p.id); if (error) return fail(error);
-      const o = (SG.outputs[p.id] || []).at(-1); if (o && !t.matches(':focus')) sgRenderBatch(); };
-    t.oninput = () => { clearTimeout(tm); tm = setTimeout(save, 700); }; t.onblur = save; });
-  box.querySelectorAll('[data-why]').forEach(i => { const o = sgOut(i.dataset.why); let tm;
-    const save = async () => { clearTimeout(tm); const v = i.value.trim() || null; if (v === (o.rating_note || null)) return; o.rating_note = v;
-      const { error } = await sb.from('staging_outputs').update({ rating_note: v }).eq('id', o.id); if (error) fail(error); };
-    i.oninput = () => { clearTimeout(tm); tm = setTimeout(save, 700); }; i.onblur = save; i.onkeydown = e => { if (e.key === 'Enter') i.blur(); }; });
-  box.querySelectorAll('[data-redo]').forEach(b => b.onclick = () => sgRedo(b.dataset.redo));
-  box.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => sgApprove(sgOut(b.dataset.ok), b));
-  box.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => sgDownload(sgOut(b.dataset.dl), b));
-  const all = $('#sgDlAll'); if (all) all.onclick = async () => { for (const p of SG.photos) { const o = (SG.outputs[p.id] || []).filter(x => x.approved).at(-1); if (o) { await sgDownload(o); await new Promise(r => setTimeout(r, 400)); } } };
-  const res = $('#sgResume'); if (res) res.onclick = () => sgRun();
-}
-// Hold shows the original; a quick tap (no hold) runs onTap. Used by the cards and the full-size viewer.
-function sgHold(el, onTap){
-  let t = null, held = false, down = false;
-  el.addEventListener('pointerdown', e => { if (e.button > 0) return; down = true; held = false; clearTimeout(t); t = setTimeout(() => { held = true; el.classList.add('peek'); }, 180); });
-  const end = tap => () => { clearTimeout(t); el.classList.remove('peek'); if (tap && down && !held && onTap) onTap(); down = false; held = false; };
-  el.addEventListener('pointerup', end(true)); ['pointerleave', 'pointercancel'].forEach(e => el.addEventListener(e, end(false)));
-  el.oncontextmenu = e => e.preventDefault();
-}
-// Full-size viewer: tap a card's image to open; hold to see before; approve or download from here.
-async function sgViewer(pid){
-  const p = SG.photos.find(x => x.id === pid); if (!p) return;
-  const outs = SG.outputs[pid] || [], o = outs[Math.min(SG.view[pid] ?? outs.length - 1, outs.length - 1)];
-  const full = o && (o.approved_path || o.path); // full-resolution render, not the 1024px review copy
-  const U = await sgUrls([p.original_path, ...(full ? [full] : [])]).catch(() => null); if (!U) return;
-  const after = full ? U(full) : '', before = U(p.original_path) || p._thumb || '';
-  document.querySelector('.sg-view')?.remove();
-  const v = document.createElement('div'); v.className = 'sg-view'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Full-size view');
-  const draw = () => { v.innerHTML = `<div class="sg-view-top"><b>${esc(p.room_label || p.room_guess || 'Room')}${o ? '' : ' · Original'}</b>
-      ${o ? `<button type="button" class="icon-btn" title="Download JPEG" data-vdl>${SG_ICON.dl}</button>
-      <button type="button" class="btn small ${o.approved ? 'primary' : ''}" data-vok>${o.approved ? SG_ICON.check + ' Approved' : 'Approve'}</button>` : ''}
-      <button type="button" class="icon-btn" title="Close" data-vx><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="sg-view-stage">${after ? `<img src="${after}" alt="Staged ${esc(p.room_label || '')}" />` : ''}<img class="sg-before ${after ? '' : 'show'}" src="${before}" alt="Original" />
-      ${after ? '<span class="sg-view-tag">Hold to see before</span>' : ''}</div>`;
-    v.querySelector('[data-vx]').onclick = close;
-    const ok = v.querySelector('[data-vok]'); if (ok) ok.onclick = async () => { await sgApprove(o, ok); draw(); };
-    const dl = v.querySelector('[data-vdl]'); if (dl) dl.onclick = () => sgDownload(o, dl);
-    sgHold(v.querySelector('.sg-view-stage'));
-  };
-  const esc1 = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  function close(){ v.remove(); document.removeEventListener('keydown', esc1, true); document.body.style.overflow = ''; }
-  draw(); document.body.appendChild(v); document.body.style.overflow = 'hidden';
-  document.addEventListener('keydown', esc1, true);
+async function sgFindLate(pid, since){
+  for (let i = 0; i < 24; i++) {
+    await new Promise(r => setTimeout(r, 5000));
+    const { data } = await sb.from('staging_outputs').select('*').eq('photo_id', pid).gt('created_at', since).order('created_at', { ascending: false }).limit(1);
+    if (data?.[0]) return data[0];
+  }
+  return null;
 }
 async function sgRedo(pid){
   if (SG.run) return;
-  const p = SG.photos.find(x => x.id === pid); if (!p) return;
-  const t = document.querySelector(`[data-notes="${pid}"]`), v = t ? (t.value.trim() || null) : p.notes || null;
-  if (v !== (p.notes || null) || t) { p.notes = v; const { error } = await sb.from('staging_photos').update({ notes: v }).eq('id', p.id); if (error) return fail(error); }
+  const p = SG.photos.find(x => x.id === pid); if (!p || SG.busy[pid]) return;
+  await sgSaveNotes(p, true);
   const ps = SG.photos, heroes = ps.filter(x => !x.same_as);
   const refOf = x => { const o = (SG.outputs[x.id] || []).filter(y => y.qc_path); return ((o.filter(y => y.approved).at(-1)) || o.filter(y => y.qc?.pass !== false).at(-1) || o.at(-1))?.qc_path || null; };
   const same = p.same_as && ps.find(x => x.id === p.same_as), sr = same && refOf(same);
   const style = heroes.find(h => h.id !== p.id && refOf(h)); const st = style && refOf(style);
-  SG.run = { bid: SG.batch.id, stop: false, allowOver: false };
-  try { await sgStageOne(p, sr ? [sr] : st ? [st] : [], !!sr); } finally { SG.run = null; sgRenderBatch(); }
+  SG.redos = (SG.redos || 0) + 1; sgHead();
+  try { await sgStageOne(p, sr ? [sr] : st ? [st] : [], !!sr); } finally { SG.redos--; sgHead(); }
+}
+
+// ---- 3. results ----
+const sgOut = id => Object.values(SG.outputs).flat().find(o => o.id === id);
+const sgCur = p => { const outs = SG.outputs[p.id] || []; return outs[Math.min(SG.view[p.id] ?? outs.length - 1, outs.length - 1)] || null; };
+SG.ui = SG.ui || { note: {}, fb: {}, btn: {} }; // transient states: note saving, feedback saving, button progress
+
+function sgRenderBatch(){
+  const box = $('#sgBatch'); if (!box) return;
+  if (!SG.batch) { box.innerHTML = ''; return; }
+  box.innerHTML = `<section class="sg-set"><div class="sg-set-head" id="sgHead"></div><div class="sg-progwrap" id="sgProg"></div>
+    <div class="sg-grid">${SG.photos.map((p, i) => `<article class="sg-card" data-p="${p.id}">
+      <div class="sg-img" data-hold="${p.id}"><img class="sg-before" alt="Original" /><div class="sg-busy hidden"></div></div>
+      <div class="sg-meta" data-slot="meta"></div>
+      <div data-slot="msg"></div>
+      <div class="sg-notes"><label class="sg-lbl" for="sgn-${p.id}">Notes for this photo</label>
+        <textarea id="sgn-${p.id}" data-notes="${p.id}" rows="2" enterkeyhint="done">${esc(p.notes || '')}</textarea>
+        <div class="sg-nrow"><span class="sg-stat" data-slot="nstat"></span><span data-slot="nbtn"></span></div></div>
+      <div class="sg-fb" data-slot="fb"></div>
+      <div class="sg-act" data-slot="act"></div>
+    </article>`).join('')}</div></section>`;
+  sgHead();
+  SG.photos.forEach(p => sgSync(p.id));
+  sgWire(box);
+}
+// set header: progress while staging, a summary after
+function sgHead(){
+  const h = $('#sgHead'); if (!h || !SG.batch) return;
+  const ps = SG.photos, preset = SG.presets.find(x => x.id === SG.batch.preset_id);
+  const outs = ps.map(p => (SG.outputs[p.id] || []).at(-1)).filter(Boolean);
+  const staged = outs.length, flagged = outs.filter(o => o.qc && !o.qc.pass).length;
+  const approved = ps.filter(p => (SG.outputs[p.id] || []).some(o => o.approved)).length;
+  const rated = ps.filter(p => { const o = sgCur(p); return o && o.rating; }).length;
+  const run = SG.run?.bid === SG.batch.id ? SG.run : null, redos = SG.redos || 0;
+  const pct = run ? Math.round(100 * run.done / Math.max(1, run.total)) : 0;
+  const left = ps.filter(p => !(SG.outputs[p.id] || []).length && !SG.busy[p.id]).length;
+  const prog = run ? `<div class="sg-prog" role="status"><div class="sg-prog-t"><b>Staging ${Math.min(run.done + 1, run.total)} of ${run.total}</b><span class="muted">${run.done} done · about 1 minute per photo</span></div><div class="sg-bar"><i style="width:${Math.max(4, pct)}%"></i></div></div>`
+    : redos ? `<div class="sg-prog" role="status"><div class="sg-prog-t"><b>Restaging ${redos} photo${redos === 1 ? '' : 's'}…</b><span class="muted">You can keep rating and adding notes</span></div><div class="sg-bar indet"><i></i></div></div>` : '';
+  const pe = $('#sgProg'); if (pe && pe._html !== prog) { pe.innerHTML = prog; pe._html = prog; }
+  const html = `<div class="sg-hd"><div><h2>${esc(SG.batch.title || 'Staging set')}</h2><small class="muted">${preset ? esc(preset.name) : 'No preset'}${SG.batch.notes ? ' · ' + esc(SG.batch.notes) : ''}</small></div>
+      <div class="sg-set-act">${!run && !redos && left ? `<button class="btn" type="button" data-resume>Stage the rest (${left})</button>` : ''}${approved ? `<button class="btn primary" type="button" data-dlall>${SG_ICON.dl} Download approved (${approved})</button>` : ''}</div></div>
+    ${run || redos ? '' : staged ? `<div class="sg-sum" role="status"><span><b>${staged}</b> of ${ps.length} staged</span>${flagged ? `<span class="warn"><b>${flagged}</b> flagged by review</span>` : ''}<span class="${approved ? 'ok' : ''}"><b>${approved}</b> approved</span><span class="${rated === staged ? 'ok' : ''}"><b>${rated}</b> of ${staged} rated</span></div>` : ''}`;
+  if (h._html !== html) { h.innerHTML = html; h._html = html; }
+}
+// update one card in place
+function sgSync(pid){
+  const card = document.querySelector(`.sg-card[data-p="${pid}"]`), p = SG.photos.find(x => x.id === pid);
+  if (!card || !p) return;
+  const outs = SG.outputs[pid] || [], k = Math.min(SG.view[pid] ?? outs.length - 1, outs.length - 1), o = outs[k] || null, busy = SG.busy[pid], i = SG.photos.indexOf(p);
+  const set = (slot, html) => { const el = card.querySelector(`[data-slot="${slot}"]`); if (el && el._html !== html) { el.innerHTML = html; el._html = html; } return el; };
+  card.classList.toggle('ok', !!o?.approved); card.classList.toggle('working', !!busy);
+  sgImages(card, p, o);
+  // progress overlay
+  const ov = card.querySelector('.sg-busy');
+  ov.classList.toggle('hidden', !busy);
+  if (busy) {
+    const at = SG_STEPS.findIndex(s => s[0] === busy.step);
+    const html = `<div class="sg-steps">${busy.retry ? '<p class="sg-retry">Review found problems. Restaging to fix them…</p>' : ''}${SG_STEPS.map(([key, label], j) => `<div class="sg-st ${j < at ? 'done' : j === at ? 'now' : ''}"><span class="sg-dot">${j < at ? SG_ICON.check : j === at ? '<span class="spin"></span>' : ''}</span>${label}${j === at && busy.checking ? ' · reconnecting…' : ''}</div>`).join('')}<small class="sg-el" data-t0="${busy.t0}"></small></div>`;
+    if (ov._html !== html) { ov.innerHTML = html; ov._html = html; }
+    sgTick();
+  }
+  // title row: room, rated state, versions
+  set('meta', `<b>${i + 1}. ${esc(p.room_label || p.room_guess || 'Room')}</b>${p.same_as ? `<small class="muted">same room as ${SG.photos.findIndex(x => x.id === p.same_as) + 1}</small>` : ''}
+    ${o ? (o.rating === 1 ? `<span class="sg-pill ok">${SG_ICON.up} Liked</span>` : o.rating === -1 ? `<span class="sg-pill bad">${SG_ICON.down} Needs work</span>` : '<span class="sg-pill">Not rated</span>') : ''}
+    ${outs.length > 1 ? `<span class="sg-ver"><button type="button" data-ver="${pid}" data-d="-1" aria-label="Previous version" ${k <= 0 ? 'disabled' : ''}>‹</button><span>${k + 1} of ${outs.length}</span><button type="button" data-ver="${pid}" data-d="1" aria-label="Next version" ${k >= outs.length - 1 ? 'disabled' : ''}>›</button></span>` : ''}`);
+  // problems, on the card, with a way forward
+  set('msg', !busy && p._error ? `<div class="sg-err" role="alert"><p>${esc(p._error)}</p><button type="button" class="btn small" data-eretry="${pid}" ${SG.run && !p._errRetry ? 'disabled' : ''}>${SG_ICON.refresh} Try again</button></div>`
+    : !busy && o?.qc && !o.qc.pass && k === outs.length - 1 ? `<div class="sg-err warn"><p><b>Review flagged:</b> ${esc((o.qc.issues || []).join('; ') || 'possible problems')}</p></div>` : '');
+  // notes
+  const ta = card.querySelector('[data-notes]');
+  if (ta && document.activeElement !== ta && ta.value.trim() !== (p.notes || '')) ta.value = p.notes || '';
+  if (ta) ta.placeholder = o ? 'What should change? e.g. smaller dining table, lighter rug' : 'e.g. navy sofa facing the fireplace, no rug';
+  sgSyncNotes(pid);
+  // feedback
+  sgFb(card, p, o, busy);
+  // actions
+  const bs = SG.ui.btn;
+  set('act', o ? `<button type="button" class="btn" data-redo="${pid}" ${busy || SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage</button>
+      <button type="button" class="btn" data-dl="${o.id}" ${bs['dl' + o.id] === 'busy' ? 'disabled' : ''}>${bs['dl' + o.id] === 'busy' ? '<span class="spin"></span> Preparing' : bs['dl' + o.id] === 'done' ? `${SG_ICON.check} Downloaded` : `${SG_ICON.dl} Download`}</button>
+      <button type="button" class="btn ${o.approved ? 'primary' : ''}" data-ok="${o.id}" ${bs['ok' + o.id] === 'busy' ? 'disabled' : ''}>${bs['ok' + o.id] === 'busy' ? '<span class="spin"></span> Saving' : o.approved ? `${SG_ICON.check} Approved` : 'Approve'}</button>`
+    : busy ? '' : `<button type="button" class="btn primary wide" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>Stage this photo</button>`);
+}
+function sgSyncNotes(pid){
+  const card = document.querySelector(`.sg-card[data-p="${pid}"]`), p = SG.photos.find(x => x.id === pid); if (!card || !p) return;
+  const o = sgCur(p), busy = SG.busy[pid], ta = card.querySelector('[data-notes]');
+  const set = (slot, html) => { const el = card.querySelector(`[data-slot="${slot}"]`); if (el && el._html !== html) { el.innerHTML = html; el._html = html; } };
+  const ns = SG.ui.note[pid];
+  set('nstat', ns === 'saving' ? 'Saving…' : ns === 'saved' ? `<span class="ok">${SG_ICON.check} Saved</span>` : ns === 'error' ? `<span class="bad">Couldn’t save.</span> <button type="button" class="linkish" data-nretry="${pid}">Try again</button>` : ta && (ta.value.trim() || null) !== (p.notes || null) ? '<span class="muted">Typing…</span>' : (p.notes ? '<span class="muted">Saved</span>' : ''));
+  const typed = ta ? ta.value.trim() : (p.notes || '');
+  set('nbtn', o && !busy && typed && typed !== (o.notes_used || '') ? `<button type="button" class="btn primary" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage with notes</button>` : '');
+}
+// images: original underneath, current version on top; a new version fades in, nothing reloads
+function sgImages(card, p, o){
+  const box = card.querySelector('.sg-img'), before = box.querySelector('.sg-before');
+  const want = o ? (o.qc_path || o.path) : null;
+  sgUrls([p.original_path, ...(want ? [want] : [])]).then(U => {
+    const b = U(p.original_path) || p._thumb || '';
+    if (b && before.dataset.src !== b) { before.src = b; before.dataset.src = b; }
+    let cur = box.querySelector('.sg-after:not(.leaving)');
+    before.classList.toggle('show', !want);
+    box.classList.toggle('has-after', !!want);
+    if (!want) { if (cur) cur.remove(); return; }
+    if ((cur && cur.dataset.path === want) || box._want === want) return;
+    box._want = want;
+    const im = new Image(); im.className = 'sg-after fresh'; im.alt = `Staged ${p.room_label || ''}`; im.dataset.path = want; im.draggable = false;
+    im.onload = () => { if (box._want !== want) return; box._want = null; cur = box.querySelector('.sg-after:not(.leaving)'); box.insertBefore(im, box.querySelector('.sg-busy')); requestAnimationFrame(() => im.classList.remove('fresh'));
+      if (cur) { cur.classList.add('leaving'); setTimeout(() => cur.remove(), 400); } };
+    im.src = U(want);
+  }).catch(() => {});
+}
+function sgFb(card, p, o, busy){
+  const el = card.querySelector('[data-slot="fb"]');
+  if (!o) { if (el._key) { el.innerHTML = ''; el._key = ''; } return; }
+  const st = SG.ui.fb[o.id];
+  const status = st === 'saving' ? 'Saving…' : st === 'saved' ? `<span class="ok">${SG_ICON.check} Feedback saved</span>` : st === 'error' ? `<span class="bad">Couldn’t save feedback.</span> <button type="button" class="linkish" data-fbretry="${o.id}">Try again</button>` : o.rating ? '<span class="muted">Feedback saved</span>' : '<span class="muted">Rate it so staging learns your style</span>';
+  const key = `${o.id}|${o.rating || 0}`;
+  if (el._key !== key) {
+    el._key = key;
+    const tags = o.rating_tags || [];
+    el.innerHTML = `<div class="sg-fb-top"><span class="sg-fb-q">${o.rating ? 'Your rating' : 'How did this one turn out?'}</span>
+        <div class="sg-thumbs"><button type="button" class="sg-th ${o.rating === 1 ? 'on' : ''}" data-rate="${o.id}" data-v="1" aria-pressed="${o.rating === 1}">${SG_ICON.up}<span>Good</span></button>
+        <button type="button" class="sg-th bad ${o.rating === -1 ? 'on' : ''}" data-rate="${o.id}" data-v="-1" aria-pressed="${o.rating === -1}">${SG_ICON.down}<span>Needs work</span></button></div></div>
+      <div class="sg-stat" data-fbstat></div>
+      ${o.rating === -1 ? `<p class="sg-fb-q2">What’s wrong? Tap any that apply</p><div class="sg-chips">${SG_TAGS.map(t => `<button type="button" class="sg-chip ${tags.includes(t) ? 'on' : ''}" data-tag="${esc(t)}" data-o="${o.id}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      ${o.rating ? `<div class="sg-why"><input data-why="${o.id}" value="${esc(o.rating_note || '')}" placeholder="${o.rating === -1 ? 'Anything else? (optional)' : 'What do you like about it? (optional)'}" enterkeyhint="done" />
+        <button type="button" class="btn" data-whysave="${o.id}" disabled>Save</button></div>` : ''}`;
+  }
+  const s = el.querySelector('[data-fbstat]'); if (s && s._html !== status) { s.innerHTML = status; s._html = status; }
+  el.querySelectorAll('.sg-th').forEach(b => b.disabled = st === 'saving');
+}
+// elapsed time on every working card, one timer for the page
+function sgTick(){
+  if (SG._tick) return;
+  SG._tick = setInterval(() => {
+    const els = document.querySelectorAll('.sg-el[data-t0]');
+    if (!els.length) { clearInterval(SG._tick); SG._tick = null; return; }
+    els.forEach(e => { const s = Math.round((Date.now() - +e.dataset.t0) / 1000); e.textContent = `${s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's'} · usually about a minute`; });
+  }, 1000);
+}
+
+// ---- saving: notes, ratings, reasons (each shows Saving… then Saved, or an error with Try again) ----
+function sgFlash(bag, id, pid){ bag[id] = 'saved'; pid && sgSync(pid); clearTimeout(bag['_t' + id]); bag['_t' + id] = setTimeout(() => { if (bag[id] === 'saved') { delete bag[id]; pid && sgSync(pid); } }, 2500); }
+async function sgSaveNotes(p, quiet){
+  const ta = document.querySelector(`[data-notes="${p.id}"]`); if (!ta) return true;
+  clearTimeout(ta._tm);
+  const v = ta.value.trim() || null; if (v === (p.notes || null)) return true;
+  SG.ui.note[p.id] = 'saving'; sgSync(p.id);
+  const { error } = await sb.from('staging_photos').update({ notes: v }).eq('id', p.id);
+  if (error) { SG.ui.note[p.id] = 'error'; sgSync(p.id); return false; }
+  p.notes = v; quiet ? (delete SG.ui.note[p.id], sgSync(p.id)) : sgFlash(SG.ui.note, p.id, p.id);
+  return true;
+}
+async function sgSaveFb(o, patch){
+  const prev = { rating: o.rating, rating_tags: o.rating_tags, rating_note: o.rating_note, rated_at: o.rated_at };
+  Object.assign(o, patch); SG.ui.fb[o.id] = 'saving'; sgSync(o.photo_id); sgHead();
+  const { error } = await sb.from('staging_outputs').update(patch).eq('id', o.id);
+  if (error) { Object.assign(o, prev); o._retry = patch; SG.ui.fb[o.id] = 'error'; const c = document.querySelector(`.sg-card[data-p="${o.photo_id}"] [data-slot="fb"]`); if (c) c._key = ''; sgSync(o.photo_id); sgHead(); return false; }
+  delete o._retry; sgFlash(SG.ui.fb, o.id, o.photo_id); return true;
+}
+function sgWire(box){
+  box.onclick = e => {
+    const t = e.target.closest('button'); if (!t || t.disabled) return;
+    const d = t.dataset;
+    if (d.ver) { const id = d.ver; SG.view[id] = Math.max(0, Math.min((SG.outputs[id] || []).length - 1, (SG.view[id] ?? 0) + +d.d)); sgSync(id); sgHead(); }
+    else if (d.redo) sgRedo(d.redo);
+    else if (d.eretry) { const p = SG.photos.find(x => x.id === d.eretry), f = p._errRetry; p._error = null; p._errRetry = null; sgSync(p.id); f ? f() : sgRedo(p.id); }
+    else if (d.ok) sgApprove(sgOut(d.ok));
+    else if (d.dl) sgDownload(sgOut(d.dl));
+    else if (d.rate) { const o = sgOut(d.rate), v = +d.v, nv = o.rating === v ? null : v;
+      sgSaveFb(o, { rating: nv, rated_at: nv ? new Date().toISOString() : null, ...(nv !== -1 ? { rating_tags: null } : {}) }); }
+    else if (d.tag) { const o = sgOut(d.o), tags = new Set(o.rating_tags || []); tags.has(d.tag) ? tags.delete(d.tag) : tags.add(d.tag);
+      t.classList.toggle('on'); t.setAttribute('aria-pressed', tags.has(d.tag)); sgSaveFb(o, { rating_tags: tags.size ? [...tags] : null }); }
+    else if (d.whysave) { const o = sgOut(d.whysave), inp = box.querySelector(`[data-why="${o.id}"]`);
+      t.disabled = true; sgSaveFb(o, { rating_note: inp.value.trim() || null }).then(ok => { if (ok) { t.textContent = 'Saved ✓'; setTimeout(() => { t.textContent = 'Save'; }, 2000); } }); }
+    else if (d.fbretry) { const o = sgOut(d.fbretry); o._retry && sgSaveFb(o, o._retry); }
+    else if (d.nretry) { const p = SG.photos.find(x => x.id === d.nretry); delete SG.ui.note[p.id]; sgSaveNotes(p); }
+    else if ('resume' in d) sgRun();
+    else if ('dlall' in d) sgDownloadAll(t);
+  };
+  box.oninput = e => {
+    const t = e.target;
+    if (t.dataset.notes) { const p = SG.photos.find(x => x.id === t.dataset.notes); clearTimeout(t._tm); t._tm = setTimeout(() => sgSaveNotes(p), 800); sgSyncNotes(p.id); }
+    else if (t.dataset.why) { const o = sgOut(t.dataset.why), b = box.querySelector(`[data-whysave="${o.id}"]`); if (b) { b.disabled = (t.value.trim() || null) === (o.rating_note || null); b.textContent = 'Save'; } }
+  };
+  box.addEventListener('focusout', e => { const t = e.target; if (t.dataset?.notes) sgSaveNotes(SG.photos.find(x => x.id === t.dataset.notes)); }, true);
+  box.addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.dataset?.why) { e.preventDefault(); box.querySelector(`[data-whysave="${t.dataset.why}"]`)?.click(); t.blur(); } });
+  box.querySelectorAll('[data-hold]').forEach(el => sgHold(el, () => sgViewer(el.dataset.hold), d => sgSwipe(el.dataset.hold, d)));
+}
+function sgSwipe(pid, d){
+  const n = (SG.outputs[pid] || []).length; if (n < 2) return false;
+  const k = Math.max(0, Math.min(n - 1, (SG.view[pid] ?? n - 1) + d)); if (k === SG.view[pid]) return false;
+  SG.view[pid] = k; sgSync(pid); sgHead(); return true;
+}
+// Hold shows the original; a quick tap runs onTap; a sideways swipe runs onSwipe(±1). Vertical scrolling is left alone.
+function sgHold(el, onTap, onSwipe){
+  let t = null, held = false, down = false, x0 = 0, y0 = 0, moved = false;
+  el.style.touchAction = onSwipe ? 'pan-y' : 'manipulation';
+  el.addEventListener('pointerdown', e => { if (e.button > 0) return; down = true; held = false; moved = false; x0 = e.clientX; y0 = e.clientY; clearTimeout(t); t = setTimeout(() => { if (!moved) { held = true; el.classList.add('peek'); } }, 180); });
+  el.addEventListener('pointermove', e => { if (!down) return; if (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10) { moved = true; clearTimeout(t); if (!held) el.classList.remove('peek'); } });
+  el.addEventListener('pointerup', e => { clearTimeout(t); el.classList.remove('peek'); const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (down && moved && onSwipe && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) onSwipe(dx < 0 ? 1 : -1);
+    else if (down && !held && !moved && onTap) onTap();
+    down = false; held = false; });
+  ['pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, () => { clearTimeout(t); el.classList.remove('peek'); down = false; held = false; }));
+  el.oncontextmenu = e => e.preventDefault();
+}
+// Full-size viewer: hold for the original, swipe or arrows for versions, swipe down or ✕ to close.
+async function sgViewer(pid){
+  const p = SG.photos.find(x => x.id === pid); if (!p) return;
+  document.querySelector('.sg-view')?.remove();
+  const v = document.createElement('div'); v.className = 'sg-view'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Full-size view');
+  const xs = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  v.innerHTML = `<div class="sg-view-top"><b></b><span class="sg-view-n"></span><button type="button" class="sg-vbtn" title="Close" data-vx>${xs}</button></div>
+    <div class="sg-view-stage"><img class="sg-before" alt="Original" draggable="false" /><img class="sg-vafter" alt="" draggable="false" /><span class="sg-view-tag">Hold to see before</span>
+      <button type="button" class="sg-varr l" data-vd="-1" aria-label="Previous version">‹</button><button type="button" class="sg-varr r" data-vd="1" aria-label="Next version">›</button></div>
+    <div class="sg-view-bot"></div>`;
+  const stage = v.querySelector('.sg-view-stage'), bImg = v.querySelector('.sg-before'), aImg = v.querySelector('.sg-vafter');
+  const draw = async () => {
+    const outs = SG.outputs[pid] || [], k = Math.min(SG.view[pid] ?? outs.length - 1, outs.length - 1), o = outs[k];
+    const full = o && (o.approved_path || o.path);
+    const U = await sgUrls([p.original_path, ...(full ? [full] : [])]).catch(() => null); if (!U) return;
+    v.querySelector('.sg-view-top b').textContent = (p.room_label || p.room_guess || 'Room') + (o ? '' : ' · Original');
+    v.querySelector('.sg-view-n').textContent = outs.length > 1 ? `Version ${k + 1} of ${outs.length}` : '';
+    const bs = U(p.original_path) || p._thumb || ''; if (bImg.dataset.src !== bs) { bImg.src = bs; bImg.dataset.src = bs; }
+    bImg.classList.toggle('show', !full); aImg.style.display = full ? '' : 'none'; v.querySelector('.sg-view-tag').style.display = full ? '' : 'none';
+    if (full && aImg.dataset.path !== full) { aImg.classList.add('fresh'); const n = new Image(); n.onload = () => { aImg.src = n.src; aImg.dataset.path = full; requestAnimationFrame(() => aImg.classList.remove('fresh')); }; n.src = U(full); }
+    v.querySelector('[data-vd="-1"]').hidden = k <= 0; v.querySelector('[data-vd="1"]').hidden = k >= outs.length - 1;
+    const bt = SG.ui.btn;
+    v.querySelector('.sg-view-bot').innerHTML = o ? `<button type="button" class="btn" data-vdl ${bt['dl' + o.id] === 'busy' ? 'disabled' : ''}>${bt['dl' + o.id] === 'busy' ? '<span class="spin"></span> Preparing' : bt['dl' + o.id] === 'done' ? SG_ICON.check + ' Downloaded' : SG_ICON.dl + ' Download'}</button>
+      <button type="button" class="btn ${o.approved ? 'primary' : ''}" data-vok ${bt['ok' + o.id] === 'busy' ? 'disabled' : ''}>${bt['ok' + o.id] === 'busy' ? '<span class="spin"></span> Saving' : o.approved ? SG_ICON.check + ' Approved' : 'Approve'}</button>` : '';
+    const ok = v.querySelector('[data-vok]'); if (ok) ok.onclick = async () => { await sgApprove(o); draw(); };
+    const dl = v.querySelector('[data-vdl]'); if (dl) dl.onclick = async () => { const w = sgDownload(o); draw(); await w; draw(); };
+  };
+  const step = d => { if (sgSwipe(pid, d)) draw(); };
+  v.querySelector('[data-vx]').onclick = close;
+  v.querySelectorAll('[data-vd]').forEach(b => b.onclick = e => { e.stopPropagation(); step(+b.dataset.vd); });
+  sgHold(stage, null, step); stage.style.touchAction = 'none';
+  // swipe down to close
+  let y0 = null; stage.addEventListener('pointerdown', e => { y0 = e.clientY; }); stage.addEventListener('pointerup', e => { if (y0 != null && e.clientY - y0 > 90) close(); y0 = null; });
+  const keys = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); };
+  function close(){ v.remove(); document.removeEventListener('keydown', keys, true); document.body.style.overflow = ''; }
+  await draw(); document.body.appendChild(v); document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', keys, true);
 }
 // full-size JPEG of a render (engines can return PNG); cached as approved_path
 async function sgFinalJpeg(o){
@@ -7657,29 +7900,35 @@ async function sgFinalJpeg(o){
   await sgUpload(path, j.blob);
   return path;
 }
-async function sgApprove(o, btn){
+async function sgApprove(o){
   if (!o) return;
-  btn && (btn.disabled = true);
+  const k = 'ok' + o.id; SG.ui.btn[k] = 'busy'; sgSync(o.photo_id);
   try {
     const approved = !o.approved, patch = { approved };
     if (approved) patch.approved_path = await sgFinalJpeg(o);
     const { error } = await sb.from('staging_outputs').update(patch).eq('id', o.id); if (error) throw error;
     Object.assign(o, patch);
-    if (approved) toast('Approved · saved as a full-size JPEG');
-  } catch (e) { fail(e); }
-  sgRenderBatch();
+    toast(approved ? 'Approved · saved as a full-size JPEG' : 'Approval removed');
+  } catch (e) { const p = SG.photos.find(x => x.id === o.photo_id); if (p) { p._error = 'Couldn’t save the approval. ' + sgPlain(e.message); p._errRetry = () => sgApprove(o); } }
+  delete SG.ui.btn[k]; sgSync(o.photo_id); sgHead();
 }
-async function sgDownload(o, btn){
+async function sgDownload(o){
   if (!o) return;
-  btn && (btn.disabled = true);
+  const k = 'dl' + o.id; SG.ui.btn[k] = 'busy'; sgSync(o.photo_id);
   try {
     const path = await sgFinalJpeg(o), p = SG.photos.find(x => x.id === o.photo_id);
     const base = (p?.file_name || 'photo').replace(/\.\w+$/, '').replace(/[^\w-]+/g, '-');
     const { data, error } = await sb.storage.from('staging').createSignedUrl(path, 300, { download: `${base}-${(p?.room_label || 'Room').replace(/[^\w-]+/g, '-')}-Virtually-Staged.jpg` });
     if (error) throw error;
     const a = document.createElement('a'); a.href = data.signedUrl; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
-  } catch (e) { fail(e); }
-  btn && (btn.disabled = false);
+    SG.ui.btn[k] = 'done'; sgSync(o.photo_id); setTimeout(() => { if (SG.ui.btn[k] === 'done') { delete SG.ui.btn[k]; sgSync(o.photo_id); } }, 2500);
+  } catch (e) { delete SG.ui.btn[k]; const p = SG.photos.find(x => x.id === o.photo_id); if (p) { p._error = 'Couldn’t download it. ' + sgPlain(e.message); p._errRetry = () => sgDownload(o); } sgSync(o.photo_id); }
+}
+async function sgDownloadAll(btn){
+  const list = SG.photos.map(p => (SG.outputs[p.id] || []).filter(x => x.approved).at(-1)).filter(Boolean);
+  btn.disabled = true;
+  for (let i = 0; i < list.length; i++) { btn.innerHTML = `<span class="spin"></span> Downloading ${i + 1} of ${list.length}`; await sgDownload(list[i]); await new Promise(r => setTimeout(r, 400)); }
+  btn.innerHTML = `${SG_ICON.check} Downloaded ${list.length}`; setTimeout(() => { const h = $('#sgHead'); if (h) h._html = ''; sgHead(); }, 2500);
 }
 
 // ---- Settings → Virtual Staging ----
