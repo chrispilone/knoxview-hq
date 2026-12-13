@@ -1729,7 +1729,7 @@ body.cc-noscroll{overflow:hidden}
 .sg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none;pointer-events:none;transition:opacity .35s ease,filter .3s ease}
 .sg-before{opacity:0}.sg-before.show,.sg-img.peek .sg-before{opacity:1}.sg-img.peek .sg-after{opacity:0}
 .sg-after.fresh,.sg-after.leaving{opacity:0}
-.sg-img.has-after::after{content:'Virtually Staged';position:absolute;left:8px;bottom:8px;background:rgba(29,50,80,.82);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;letter-spacing:.02em;pointer-events:none}
+.sg-img.has-after::after{content:attr(data-badge);position:absolute;left:8px;bottom:8px;background:rgba(29,50,80,.82);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;letter-spacing:.02em;pointer-events:none}
 .sg-img.peek::after{content:'Original'}
 .sg-img.has-after::before{content:'Hold for before · tap to enlarge';position:absolute;right:8px;top:8px;z-index:1;font-size:11px;background:rgba(255,255,255,.88);color:#1d3250;padding:3px 7px;border-radius:6px;pointer-events:none}
 .sg-card.working .sg-img::before,.sg-card.working .sg-img::after{display:none}
@@ -2325,6 +2325,7 @@ button.bk-pkg{text-align:left;background:var(--panel);font:inherit}
         <a href="#/projects/video" data-view="projects" data-pv="video" title="Video projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span class="lbl">Video projects</span></a>
         <a href="#/projects/custom" data-view="projects" data-pv="custom" title="Custom projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/></svg><span class="lbl">Custom projects</span></a>
         <a href="#/staging" data-view="staging" title="Virtual Staging · stage empty rooms" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3z"/><path d="M5 17v2M19 17v2"/></svg><span class="lbl">Virtual Staging</span></a>
+        <a href="#/twilight" data-view="twilight" title="Virtual Twilight · turn daytime exteriors to dusk" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M3 20h18"/></svg><span class="lbl">Virtual Twilight</span></a>
         <a href="#/lines" data-view="lines" title="Property Lines · draw the boundary and address on a drone photo" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-11 7 3 4 9z"/><circle cx="4" cy="17" r="1.2"/><circle cx="9" cy="6" r="1.2"/><circle cx="16" cy="9" r="1.2"/><circle cx="20" cy="18" r="1.2"/></svg><span class="lbl">Property Lines</span></a>
         <a href="#/branding" data-view="branding" title="Branding Projects · headshots, lifestyle shoots, brand videos and other non-listing media" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 20c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2"/><path d="M17.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span class="lbl">Branding Projects</span></a>
         <a href="#/tours" data-view="tours" title="3D Tours · Zillow 3D tour links for each order" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="lbl">3D Tours</span></a>
@@ -2620,9 +2621,9 @@ const can = k => permFor(S.me, k);
 // Bookings = the booking portal control center (orders, packages & prices, upsells, hours, fees). Super admins only.
 // Brought back Nov 14 2026 (was hidden Nov 13). Set to false to hide the tab again.
 const BOOKINGS_ENABLED = true;
-const viewAllowed = v => v === 'lines' ? (isSuperAdmin() || can('photo')) : v === 'care' || v === 'staging' || v === 'scripts' || v === 'studio' ? isSuperAdmin() : v === 'branding' || v === 'tours' || v === 'metrics' ? viewAllowed('bookings') : v === 'settings' ? isSuperAdmin() : v === 'companies' ? can('agents') : (v === 'bookings' || v === 'orderpages') && !BOOKINGS_ENABLED ? false : v === 'orderpages' ? isSuperAdmin() : ['tasks','mail','calendar','agents','chat','hiring'].includes(v) ? can(v) : v === 'projects' ? (can('photo') || can('video')) : v === 'bookings' ? isSuperAdmin() : v === 'finance' ? isOwner() : true;
+const viewAllowed = v => v === 'lines' ? (isSuperAdmin() || can('photo')) : v === 'care' || v === 'staging' || v === 'twilight' || v === 'scripts' || v === 'studio' ? isSuperAdmin() : v === 'branding' || v === 'tours' || v === 'metrics' ? viewAllowed('bookings') : v === 'settings' ? isSuperAdmin() : v === 'companies' ? can('agents') : (v === 'bookings' || v === 'orderpages') && !BOOKINGS_ENABLED ? false : v === 'orderpages' ? isSuperAdmin() : ['tasks','mail','calendar','agents','chat','hiring'].includes(v) ? can(v) : v === 'projects' ? (can('photo') || can('video')) : v === 'bookings' ? isSuperAdmin() : v === 'finance' ? isOwner() : true;
 function applyAccess(){
-  ['tasks','mail','calendar','care','staging','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','studio','projects','agents','companies','chat','finance','settings'].forEach(v => document.querySelectorAll(`#tabs a[data-view=${v}]`).forEach(a => a.classList.toggle('hidden', !viewAllowed(v))));
+  ['tasks','mail','calendar','care','staging','twilight','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','studio','projects','agents','companies','chat','finance','settings'].forEach(v => document.querySelectorAll(`#tabs a[data-view=${v}]`).forEach(a => a.classList.toggle('hidden', !viewAllowed(v))));
   $('#clientsTab')?.classList.toggle('hidden', !viewAllowed('agents') && !viewAllowed('care'));
   $('#quickLinks').classList.toggle('hidden', !isOwner());
   document.querySelectorAll('#mediaSwitch button').forEach(b => b.classList.toggle('hidden', ['photo','video'].includes(b.dataset.m) && !can(b.dataset.m)));
@@ -2998,7 +2999,7 @@ async function reloadProjects(){
 function route(){
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   if (parts[0] === 'orders') parts[0] = 'bookings'; // #/orders is an alias of the Orders (bookings) view
-  let view = ['home','notifications','tasks','mail','calendar','care','staging','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','studio','finance','projects','agents','companies','chat','team','settings'].includes(parts[0]) ? parts[0] : 'home';
+  let view = ['home','notifications','tasks','mail','calendar','care','staging','twilight','lines','bookings','branding','tours','metrics','orderpages','hiring','scripts','studio','finance','projects','agents','companies','chat','team','settings'].includes(parts[0]) ? parts[0] : 'home';
   if (!viewAllowed(view)) { view = 'home'; history.replaceState(null, '', '#/home'); }
   if (view === 'projects') {
     if ((parts[1] === 'photo' || parts[1] === 'video') && can(parts[1])) { S.media = S.pview = parts[1]; savePrefs(); }
@@ -3234,8 +3235,8 @@ function render(){
   if (S.view === 'metrics') renderMetrics();
   $('#toursView').classList.toggle('hidden', S.view !== 'tours');
   if (S.view === 'tours') renderTours();
-  $('#stagingView').classList.toggle('hidden', S.view !== 'staging');
-  if (S.view === 'staging') renderStaging();
+  $('#stagingView').classList.toggle('hidden', S.view !== 'staging' && S.view !== 'twilight');
+  if (S.view === 'staging' || S.view === 'twilight') renderStaging();
   $('#linesView').classList.toggle('hidden', S.view !== 'lines');
   if (S.view === 'lines') renderLines();
   $('#settingsView').classList.toggle('hidden', S.view !== 'settings');
@@ -7415,9 +7416,28 @@ function renderScript(id){
    the first room renders alone, the other rooms use it as a style reference, then extra angles of a room use
    that room as their reference. Claude reviews every render against the original and retries once on a fail.
    All resizing/JPEG work happens here in the browser; the function only moves bytes. Bucket: staging. */
-const SG = { loaded: false, status: null, presets: [], batches: [], batch: null, photos: [], outputs: {}, view: {}, run: null, busy: {} };
+const SG = { kind: 'staging', loaded: false, status: null, presets: [], batches: [], batch: null, photos: [], outputs: {}, view: {}, run: null, busy: {} };
 const SG_ROOMS = ['Living Room', 'Family Room', 'Great Room', 'Bedroom', 'Primary Bedroom', 'Kitchen', 'Dining Room', 'Home Office', 'Bathroom', 'Bonus Room', 'Loft', 'Game Room', 'Basement', 'Sunroom', 'Nursery', 'Covered Porch', 'Deck'];
 const SG_MAX = 10;
+// Virtual Twilight (#/twilight) runs on the same machinery; batches carry kind = 'staging' | 'twilight'.
+const SG_TW_SHOTS = ['Exterior – Front', 'Exterior – Back', 'Exterior – Side', 'Aerial'];
+const SG_TW_LOOKS = [['blue_hour', 'Classic Blue Hour'], ['golden_sunset', 'Golden Sunset'], ['pink_twilight', 'Pink Twilight'], ['purple_twilight', 'Purple Twilight'], ['natural_dusk', 'Natural Dusk']];
+const sgTw = () => SG.kind === 'twilight';
+const sgRooms = () => sgTw() ? SG_TW_SHOTS : SG_ROOMS;
+const sgLookName = id => (SG_TW_LOOKS.find(l => l[0] === id) || SG_TW_LOOKS[0])[1];
+const SGW = k => (sgTw() ? {
+  title: 'Virtual Twilight', set: 'Twilight set', none: 'No twilights yet.', drop: 'exteriors of one house get a matching sky', label: 'Label each shot',
+  sub: 'Claude fills in its best guess. Fix anything it got wrong.', unit: 'shot', make: 'Create twilight', go: 'Create', redo: 'Redo', render: 'Creating the twilight',
+  running: 'Creating', redoing: 'Redoing', done: 'Twilights finished', badge: 'Virtual Twilight', file: 'Virtual-Twilight', retry: 'Review found problems. Redoing to fix them…',
+  ph0: 'e.g. glow in every window, keep the sky softer', ph1: 'What should change? e.g. darker sky, porch lights on', setPh: 'e.g. warm glow, keep it subtle',
+  tags: ['Sky looks fake', 'Too dark', 'Too bright', 'Windows not glowing', 'Changed the house'],
+} : {
+  title: 'Virtual Staging', set: 'Staging set', none: 'Nothing staged yet.', drop: 'rooms of one house stage as a matching set', label: 'Label each room',
+  sub: 'Claude fills in its best guess. Fix anything it got wrong, and link photos that show the same room so they get identical furniture.', unit: 'room', make: 'Stage this photo', go: 'Stage', redo: 'Restage', render: 'Staging the room',
+  running: 'Staging', redoing: 'Restaging', done: 'Staging finished', badge: 'Virtually Staged', file: 'Virtually-Staged', retry: 'Review found problems. Restaging to fix them…',
+  ph0: 'e.g. navy sofa facing the fireplace, no rug', ph1: 'What should change? e.g. smaller dining table, lighter rug', setPh: 'e.g. warmer wood tones, king bed in the primary',
+  tags: ['Too much furniture', 'Wrong style', 'Changed the room', 'Looks fake', 'Wrong scale'],
+})[k];
 const SG_ICON = {
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13V4H4v9zM7 13l4 7c1.5 0 2.5-1 2.2-2.6L12.6 14H19a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 17.8 4H7"/></svg>',
@@ -7479,7 +7499,7 @@ async function sgLoad(){
   const [st, pr, bt] = await Promise.all([
     sgCall({ action: 'status' }).catch(e => ({ error: e.message })),
     sb.from('staging_presets').select('*').order('sort'),
-    sb.from('staging_batches').select('id, created_at, title, preset_id, booking_id, staging_photos(id, sort, original_path, archived_at, staging_outputs(approved, qc_path, created_at))').order('created_at', { ascending: false }).limit(30),
+    sb.from('staging_batches').select('id, created_at, title, preset_id, look, kind, booking_id, staging_photos(id, sort, original_path, archived_at, staging_outputs(approved, qc_path, created_at))').eq('kind', SG.kind).order('created_at', { ascending: false }).limit(30),
   ]);
   SG.status = st; SG.presets = pr.data || []; SG.batches = bt.data || []; SG.loaded = true;
 }
@@ -7492,24 +7512,28 @@ async function sgOpenBatch(id){
 
 // ---- page ----
 async function renderStaging(){
-  const root = $('#stagingView');
-  if (!SG.loaded) { root.innerHTML = '<div class="panel"><p class="muted">Loading Virtual Staging…</p></div>'; try { await sgLoad(); } catch (e) { root.innerHTML = `<div class="panel"><p class="muted">${esc(e.message)}</p></div>`; return; } if (S.view !== 'staging') return; }
+  const root = $('#stagingView'), kind = S.view === 'twilight' ? 'twilight' : 'staging';
+  if (SG.kind !== kind) {
+    if (SG.run || SG.redos) { root.innerHTML = `<div class="panel"><p class="muted">${SG.kind === 'twilight' ? 'Virtual Twilight' : 'Virtual Staging'} is still working on a set. Come back when it finishes.</p></div>`; return; }
+    Object.assign(SG, { kind, loaded: false, batch: null, photos: [], removed: [], batches: [], outputs: {}, view: {}, lab: null }); sgSnack(null);
+  }
+  if (!SG.loaded) { root.innerHTML = `<div class="panel"><p class="muted">Loading ${SGW('title')}…</p></div>`; try { await sgLoad(); } catch (e) { root.innerHTML = `<div class="panel"><p class="muted">${esc(e.message)}</p></div>`; return; } if (S.view !== kind) return; }
   const st = SG.status || {};
   const ready = sgEngineReady(st);
   // the open set always shows, even if it's older than the recent list
   const sets = SG.batch && !SG.batches.some(b => b.id === SG.batch.id) ? [{ ...SG.batch, created_at: SG.batch.created_at || new Date().toISOString(), staging_photos: SG.photos }, ...SG.batches] : SG.batches;
   root.innerHTML = `<div class="sg-wrap">
-    <div class="page-head"><div><h1>Virtual Staging</h1><p class="muted">${st.error ? esc(st.error) : `${esc(sgEngineName(st))} · Standing Instructions v${st.version || 1} · ${sgMoney(st.spent)} of ${sgMoney(st.cap_usd)} this month`}</p></div>
-      <a class="btn small" href="#/settings/staging">Staging settings</a></div>
+    <div class="page-head"><div><h1>${SGW('title')}</h1><p class="muted">${st.error ? esc(st.error) : `${esc(sgEngineName(st))}${sgTw() ? '' : ` · Standing Instructions v${st.version || 1}`} · ${sgMoney(st.spent)} of ${sgMoney(st.cap_usd)} this month${sgTw() ? ' (shared with staging)' : ''}`}</p></div>
+      <a class="btn small" href="#/settings/staging">${sgTw() ? 'Engine settings' : 'Staging settings'}</a></div>
     ${!st.error && !ready ? `<div class="sg-note">The image engine isn't connected yet. Room detection and Claude's prompts work now; staging starts once ${st.engine === 'openai' ? 'OPENAI_API_KEY' : 'GEMINI_API_KEY'} is added. <a href="#/settings/staging">How to connect</a></div>` : ''}
     <label class="sg-drop" id="sgDrop"><input type="file" id="sgFile" accept="image/*" multiple hidden />
-      <span class="sg-drop-ic">${SG_ICON.img}</span><span><b>Start a new set</b><span class="muted">Drop or tap to add 1–${SG_MAX} photos · rooms of one house stage as a matching set</span></span></label>
+      <span class="sg-drop-ic">${SG_ICON.img}</span><span><b>Start a new set</b><span class="muted">Drop or tap to add 1–${SG_MAX} photos · ${SGW('drop')}</span></span></label>
     <section class="sg-sets"><h2>Sets <span class="muted">(${sets.length})</span></h2>${sets.length ? sets.map(b => `<section class="sg-setrow ${SG.batch?.id === b.id ? 'open' : ''}" data-set="${b.id}">
         <button type="button" class="sg-setbtn" data-sg-open="${b.id}" aria-expanded="${SG.batch?.id === b.id}">
           <span class="sg-setthumbs">${sgSetThumbs(b).map(pth => `<img data-spath="${esc(pth)}" alt="" />`).join('')}</span>
-          <span class="sg-setinfo"><b>${esc(b.title || 'Staging set')}</b><small class="muted" data-setsub="${b.id}">${esc(sgSetSub(b))}</small></span>
+          <span class="sg-setinfo"><b>${esc(b.title || SGW('set'))}</b><small class="muted" data-setsub="${b.id}">${esc(sgSetSub(b))}</small></span>
           <span class="sg-chev ${SG.batch?.id === b.id ? 'up' : ''}">›</span></button>
-        ${SG.batch?.id === b.id ? '<div id="sgBatch"></div>' : ''}</section>`).join('') : '<p class="muted">Nothing staged yet.</p>'}</section>
+        ${SG.batch?.id === b.id ? '<div id="sgBatch"></div>' : ''}</section>`).join('') : `<p class="muted">${SGW('none')}</p>`}</section>
   </div>`;
   const simgs = [...root.querySelectorAll('img[data-spath]')];
   if (simgs.length) sgUrls(simgs.map(i => i.dataset.spath)).then(U => simgs.forEach(i => { i.src = U(i.dataset.spath); })).catch(() => {});
@@ -7537,7 +7561,7 @@ function sgSetSub(b){
   const live = SG.batch?.id === b.id;
   const ps = live ? SG.photos : (b.staging_photos || []).filter(p => !p.archived_at);
   const n = ps.length, ap = live ? ps.filter(p => (SG.outputs[p.id] || []).some(o => o.approved)).length : ps.filter(p => (p.staging_outputs || []).some(o => o.approved)).length;
-  const preset = SG.presets.find(x => x.id === (live ? SG.batch.preset_id : b.preset_id));
+  const preset = sgTw() ? { name: sgLookName(live ? SG.batch.look : b.look) } : SG.presets.find(x => x.id === (live ? SG.batch.preset_id : b.preset_id));
   const day = new Date(b.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   return [(b.title || '').includes(day) ? '' : day, `${n} photo${n === 1 ? '' : 's'}`, ap ? `${ap} approved` : '', preset?.name || ''].filter(Boolean).join(' · ');
 }
@@ -7556,13 +7580,13 @@ async function sgStart(files, addTo = false){
     photos = files.map((f, i) => { const id = crypto.randomUUID(); return { id, batch_id: bid, sort: start + i, file_name: f.name, original_path: `in/${bid}/${id}.jpg`, _file: f, _thumb: URL.createObjectURL(f), room_label: null, room_guess: null, same_as: null, _new: true, _state: 'Uploading…' }; });
     SG.lab = photos; SG.photos = [...SG.photos, ...photos];
   } else {
-    const preset = SG.presets.find(p => p.active) || null;
+    const preset = sgTw() ? null : SG.presets.find(p => p.active) || null, look = sgTw() ? 'blue_hour' : null;
     bid = crypto.randomUUID();
     const title = `${files.length} photo${files.length === 1 ? '' : 's'} · ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-    const { error } = await sb.from('staging_batches').insert({ id: bid, created_by: S.me.id, preset_id: preset?.id || null, title, prompt_version: SG.status?.version || null });
+    const { error } = await sb.from('staging_batches').insert({ id: bid, created_by: S.me.id, kind: SG.kind, look, preset_id: preset?.id || null, title, prompt_version: SG.status?.version || null });
     if (error) return fail(error);
     photos = files.map((f, i) => ({ id: crypto.randomUUID(), batch_id: bid, sort: i, file_name: f.name, original_path: `in/${bid}/${String(i + 1).padStart(2, '0')}.jpg`, _file: f, _thumb: URL.createObjectURL(f), room_label: null, room_guess: null, same_as: null, _state: 'Uploading…' }));
-    SG.batch = { id: bid, title, preset_id: preset?.id || null, notes: '' }; SG.photos = photos; SG.removed = []; SG.outputs = {}; SG.view = {}; SG.lab = photos;
+    SG.batch = { id: bid, kind: SG.kind, look, title, preset_id: preset?.id || null, notes: '' }; SG.photos = photos; SG.removed = []; SG.outputs = {}; SG.view = {}; SG.lab = photos;
   }
   photos.forEach(p => { SG.outputs[p.id] = []; });
   sgLabelModal(addTo);
@@ -7587,20 +7611,21 @@ function sgLabelModal(addTo = false){
   sgSnack(null);
   const ps = SG.lab || SG.photos, all = SG.photos, st = SG.status || {};
   const num = p => all.indexOf(p) + 1;
+  const lookOpts = SG_TW_LOOKS.map(([id, n]) => `<option value="${id}" ${id === (SG.batch.look || 'blue_hour') ? 'selected' : ''}>${esc(n)}</option>`).join('');
   const presetOpts = SG.presets.filter(p => p.active || p.id === SG.batch.preset_id).map(p => `<option value="${p.id}" ${p.id === SG.batch.preset_id ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   $('#layer').innerHTML = `<div class="overlay" id="ov"></div>
-  <div class="modal wide sg-label"><h2>${addTo ? `Add ${ps.length} photo${ps.length === 1 ? '' : 's'} to this set` : 'Label each room'}</h2>
-    <p class="muted sg-sub">Claude fills in its best guess. Fix anything it got wrong, and link photos that show the same room so they get identical furniture.${addTo ? ' They’ll match the style of the photos already staged.' : ''}</p>
-    <div class="grid2 sg-top ${addTo ? 'hidden' : ''}"><div><label>Style preset</label><select id="sgPreset">${presetOpts}</select></div>
-      <div><label>Notes for this set <span class="muted">(optional)</span></label><input id="sgNotes" placeholder="e.g. warmer wood tones, king bed in the primary" /></div></div>
+  <div class="modal wide sg-label"><h2>${addTo ? `Add ${ps.length} photo${ps.length === 1 ? '' : 's'} to this set` : SGW('label')}</h2>
+    <p class="muted sg-sub">${SGW('sub')}${addTo ? ` They’ll match the ${sgTw() ? 'sky and light' : 'style'} of the photos already done.` : ''}</p>
+    <div class="grid2 sg-top ${addTo ? 'hidden' : ''}"><div>${sgTw() ? `<label>Twilight look</label><select id="sgLook">${lookOpts}</select>` : `<label>Style preset</label><select id="sgPreset">${presetOpts}</select>`}</div>
+      <div><label>Notes for this set <span class="muted">(optional)</span></label><input id="sgNotes" placeholder="${SGW('setPh')}" /></div></div>
     <div class="sg-lgrid">${ps.map(p => `<div class="sg-lcard" data-p="${p.id}">
       <div class="sg-lthumb"><img src="${p._thumb}" alt="" /><span class="sg-num">${num(p)}</span></div>
-      <label>Room</label><select data-room="${p.id}"><option value="">Choose…</option>${SG_ROOMS.map(r => `<option>${r}</option>`).join('')}<option value="__other">Other…</option></select>
-      <input class="hidden" data-other="${p.id}" placeholder="Type the room" />
-      <label>Same room as</label><select data-same="${p.id}"><option value="">None</option>${all.map(q => q.id === p.id ? '' : `<option value="${q.id}">Photo ${num(q)}${q.room_label && !q._new ? ' · ' + esc(q.room_label) : ''}</option>`).join('')}</select>
-      <label>Notes for this photo <span class="muted">(optional)</span></label><textarea data-pnote="${p.id}" rows="2" placeholder="e.g. navy sofa facing the fireplace, no rug">${esc(p.notes || '')}</textarea>
+      <label>${sgTw() ? 'Shot' : 'Room'}</label><select data-room="${p.id}"><option value="">Choose…</option>${sgRooms().map(r => `<option>${r}</option>`).join('')}<option value="__other">Other…</option></select>
+      <input class="hidden" data-other="${p.id}" placeholder="Type the ${SGW('unit')}" />
+      <label class="${sgTw() ? 'hidden' : ''}">Same room as</label><select class="${sgTw() ? 'hidden' : ''}" data-same="${p.id}"><option value="">None</option>${all.map(q => q.id === p.id ? '' : `<option value="${q.id}">Photo ${num(q)}${q.room_label && !q._new ? ' · ' + esc(q.room_label) : ''}</option>`).join('')}</select>
+      <label>Notes for this photo <span class="muted">(optional)</span></label><textarea data-pnote="${p.id}" rows="2" placeholder="${SGW('ph0')}">${esc(p.notes || '')}</textarea>
       <small class="sg-state muted" data-state="${p.id}">${esc(p._state || '')}</small></div>`).join('')}</div>
-    <div class="actions"><span class="muted sg-est" id="sgEst"></span><button class="btn" type="button" id="sgCancel">Cancel</button><button class="btn primary" type="button" id="sgGo" disabled>Confirm &amp; Stage</button></div>
+    <div class="actions"><span class="muted sg-est" id="sgEst"></span><button class="btn" type="button" id="sgCancel">Cancel</button><button class="btn primary" type="button" id="sgGo" disabled>Confirm</button></div>
   </div>`;
   const est = () => { const n = ps.filter(p => !p._err).length; $('#sgEst').textContent = `${n} photo${n === 1 ? '' : 's'} · about ${sgMoney(n * sgPerPhoto(st))}${sgEngineReady(st) ? '' : ' · engine not connected'}`; };
   est();
@@ -7620,7 +7645,7 @@ function sgLabelModal(addTo = false){
 function sgLabelUpdate(p){
   const sel = document.querySelector(`[data-room="${p.id}"]`), oth = document.querySelector(`[data-other="${p.id}"]`), stt = document.querySelector(`[data-state="${p.id}"]`);
   if (!sel) return;
-  if (p.room_label && SG_ROOMS.includes(p.room_label)) { sel.value = p.room_label; oth.classList.add('hidden'); }
+  if (p.room_label && sgRooms().includes(p.room_label)) { sel.value = p.room_label; oth.classList.add('hidden'); }
   else if (p.room_label) { sel.value = '__other'; oth.value = p.room_label; oth.classList.remove('hidden'); }
   stt.textContent = p._state || (p.room_guess ? (p._touched && p.room_label !== p.room_guess ? `Claude guessed ${p.room_guess}` : 'Claude’s guess') : '');
   stt.classList.toggle('sg-warn', !!p._err || /fail|may not/i.test(p._state || ''));
@@ -7630,15 +7655,15 @@ function sgLabelReady(){
   const go = $('#sgGo'); if (!go) return;
   const live = (SG.lab || SG.photos).filter(p => !p._err), up = live.filter(p => !p.width).length, nolab = live.filter(p => p.width && !p.room_label).length;
   go.disabled = !live.length || up > 0 || nolab > 0;
-  go.textContent = !live.length ? 'No photos ready' : up ? `Uploading ${up} photo${up === 1 ? '' : 's'}…` : nolab ? `Choose a room for ${nolab} photo${nolab === 1 ? '' : 's'}` : `Confirm & Stage ${live.length} photo${live.length === 1 ? '' : 's'}`;
+  go.textContent = !live.length ? 'No photos ready' : up ? `Uploading ${up} photo${up === 1 ? '' : 's'}…` : nolab ? `Choose a ${SGW('unit')} for ${nolab} photo${nolab === 1 ? '' : 's'}` : `Confirm & ${SGW('go')} ${live.length} photo${live.length === 1 ? '' : 's'}`;
 }
 async function sgConfirm(addTo = false){
-  const preset_id = $('#sgPreset').value || null, notes = $('#sgNotes').value.trim() || null;
+  const preset_id = $('#sgPreset')?.value || null, look = $('#sgLook')?.value || null, notes = $('#sgNotes').value.trim() || null;
   const lab = SG.lab || SG.photos, live = lab.filter(p => !p._err), dead = lab.filter(p => p._err).map(p => p.id);
   closeLayer();
   const keep = SG.photos.filter(p => !dead.includes(p.id));
   try {
-    if (!addTo) { Object.assign(SG.batch, { preset_id, notes }); await sb.from('staging_batches').update({ preset_id, notes }).eq('id', SG.batch.id); }
+    if (!addTo) { const patch = sgTw() ? { look, notes } : { preset_id, notes }; Object.assign(SG.batch, patch); await sb.from('staging_batches').update(patch).eq('id', SG.batch.id); }
     await Promise.all(live.map(p => { p.same_as = p.same_as && keep.some(x => x.id === p.same_as) ? p.same_as : null;
       return sb.from('staging_photos').update({ room_label: p.room_label, notes: p.notes || null, same_as: p.same_as }).eq('id', p.id); }));
     if (addTo && /^\d+ photos? · /.test(SG.batch.title || '')) { SG.batch.title = SG.batch.title.replace(/^\d+ photos?/, `${keep.length} photo${keep.length === 1 ? '' : 's'}`); await sb.from('staging_batches').update({ title: SG.batch.title }).eq('id', SG.batch.id); }
@@ -7651,8 +7676,7 @@ async function sgConfirm(addTo = false){
 // ---- 2. stage the set: first room → other rooms (style ref) → extra angles (same-room ref) ----
 // Each photo goes through visible steps: Claude writes the prompt → the engine stages it → Claude reviews it.
 // Only the card that changed is updated (sgSync), so images never reload and typing is never interrupted.
-const SG_STEPS = [['prompt', 'Writing the prompt'], ['render', 'Staging the room'], ['review', 'Reviewing the result']];
-const SG_TAGS = ['Too much furniture', 'Wrong style', 'Changed the room', 'Looks fake', 'Wrong scale'];
+const sgSteps = () => [['prompt', 'Writing the prompt'], ['render', SGW('render')], ['review', 'Reviewing the result']];
 const SG_NET = /Failed to send a request|Failed to fetch|NetworkError|Load failed|network connection|timed? ?out/i;
 const sgPlain = m => SG_NET.test(m || '') ? 'Lost the connection to HQ while staging (the phone may have slept or lost signal).' : (m || 'Something went wrong.');
 
@@ -7675,7 +7699,7 @@ async function sgRun(){
     if (!SG.run.stop) await sgPool(followers, 3, p => { const r = refOf(ps.find(x => x.id === p.same_as)); return go(p, r ? [r] : (style ? [style] : []), !!r); });
   } finally {
     const done = SG.run; SG.run = null;
-    if (SG.batch?.id === done.bid) { sgHead(); SG.photos.forEach(p => sgSync(p.id)); if (!done.stop) toast('Staging finished'); }
+    if (SG.batch?.id === done.bid) { sgHead(); SG.photos.forEach(p => sgSync(p.id)); if (!done.stop) toast(SGW('done')); }
   }
 }
 function sgStep(p, step, retry){ SG.busy[p.id] = { step, retry: !!retry, t0: SG.busy[p.id]?.t0 || Date.now() }; sgSync(p.id); }
@@ -7749,7 +7773,7 @@ function sgRenderBatch(){
   if (!SG.batch) { box.innerHTML = ''; return; }
   box.innerHTML = `<section class="sg-set"><div class="sg-set-head" id="sgHead"></div><div class="sg-progwrap" id="sgProg"></div>
     <div class="sg-grid">${SG.photos.map((p, i) => `<article class="sg-card" data-p="${p.id}">
-      <div class="sg-img" data-hold="${p.id}"><img class="sg-before" alt="Original" /><div class="sg-busy hidden"></div></div>
+      <div class="sg-img" data-hold="${p.id}" data-badge="${SGW('badge')}"><img class="sg-before" alt="Original" /><div class="sg-busy hidden"></div></div>
       <div class="sg-meta" data-slot="meta"></div>
       <div data-slot="msg"></div>
       <div class="sg-notes"><div class="sg-nhead"><label class="sg-lbl" for="sgn-${p.id}">Notes</label><span class="sg-stat" data-slot="nstat"></span></div>
@@ -7767,7 +7791,7 @@ function sgRenderBatch(){
 // set header: progress while staging, a summary after
 function sgHead(){
   const h = $('#sgHead'); if (!h || !SG.batch) return;
-  const ps = SG.photos, preset = SG.presets.find(x => x.id === SG.batch.preset_id);
+  const ps = SG.photos;
   const outs = ps.map(p => (SG.outputs[p.id] || []).at(-1)).filter(Boolean);
   const staged = outs.length, flagged = outs.filter(o => o.qc && !o.qc.pass).length;
   const approved = ps.filter(p => (SG.outputs[p.id] || []).some(o => o.approved)).length;
@@ -7775,11 +7799,11 @@ function sgHead(){
   const run = SG.run?.bid === SG.batch.id ? SG.run : null, redos = SG.redos || 0;
   const pct = run ? Math.round(100 * run.done / Math.max(1, run.total)) : 0;
   const left = ps.filter(p => !(SG.outputs[p.id] || []).length && !SG.busy[p.id]).length;
-  const prog = run ? `<div class="sg-prog" role="status"><div class="sg-prog-t"><b>Staging ${Math.min(run.done + 1, run.total)} of ${run.total}</b><span class="muted">${run.done} done · about 1 minute per photo</span></div><div class="sg-bar"><i style="width:${Math.max(4, pct)}%"></i></div></div>`
-    : redos ? `<div class="sg-prog" role="status"><div class="sg-prog-t"><b>Restaging ${redos} photo${redos === 1 ? '' : 's'}…</b><span class="muted">You can keep rating and adding notes</span></div><div class="sg-bar indet"><i></i></div></div>` : '';
+  const prog = run ? `<div class="sg-prog" role="status"><div class="sg-prog-t"><b>${SGW('running')} ${Math.min(run.done + 1, run.total)} of ${run.total}</b><span class="muted">${run.done} done · about 1 minute per photo</span></div><div class="sg-bar"><i style="width:${Math.max(4, pct)}%"></i></div></div>`
+    : redos ? `<div class="sg-prog" role="status"><div class="sg-prog-t"><b>${SGW('redoing')} ${redos} photo${redos === 1 ? '' : 's'}…</b><span class="muted">You can keep rating and adding notes</span></div><div class="sg-bar indet"><i></i></div></div>` : '';
   const pe = $('#sgProg'); if (pe && pe._html !== prog) { pe.innerHTML = prog; pe._html = prog; }
   const html = `${run || redos || !staged ? '' : `<div class="sg-sum" role="status"><span><b>${staged}</b>/${ps.length} staged</span>${flagged ? `<span class="warn"><b>${flagged}</b> flagged</span>` : ''}<span class="${approved ? 'ok' : ''}"><b>${approved}</b> approved</span><span class="${rated === staged ? 'ok' : ''}"><b>${rated}</b>/${staged} rated</span></div>`}
-    ${SG.batch.notes ? `<small class="muted sg-setnote">Set notes: ${esc(SG.batch.notes)}</small>` : ''}
+    ${sgTw() ? `<small class="muted sg-setnote">Look: ${esc(sgLookName(SG.batch.look))}</small>` : ''}${SG.batch.notes ? `<small class="muted sg-setnote">Set notes: ${esc(SG.batch.notes)}</small>` : ''}
     <div class="sg-set-act"><input type="file" id="sgAddFile" accept="image/*" multiple hidden /><button class="btn" type="button" data-addph ${run || redos ? 'disabled' : ''}>${SG_ICON.plus} Add photos</button>${!run && !redos && left ? `<button class="btn" type="button" data-resume>Stage the rest (${left})</button>` : ''}${approved ? `<button class="btn primary" type="button" data-dlall>${SG_ICON.dl} Download approved (${approved})</button>` : ''}</div>`;
   if (h._html !== html) { h.innerHTML = html; h._html = html; }
 }
@@ -7795,8 +7819,8 @@ function sgSync(pid){
   const ov = card.querySelector('.sg-busy');
   ov.classList.toggle('hidden', !busy);
   if (busy) {
-    const at = SG_STEPS.findIndex(s => s[0] === busy.step);
-    const html = `<div class="sg-steps">${busy.retry ? '<p class="sg-retry">Review found problems. Restaging to fix them…</p>' : ''}${SG_STEPS.map(([key, label], j) => `<div class="sg-st ${j < at ? 'done' : j === at ? 'now' : ''}"><span class="sg-dot">${j < at ? SG_ICON.check : j === at ? '<span class="spin"></span>' : ''}</span>${label}${j === at && busy.checking ? ' · reconnecting…' : ''}</div>`).join('')}<small class="sg-el" data-t0="${busy.t0}"></small></div>`;
+    const at = sgSteps().findIndex(s => s[0] === busy.step);
+    const html = `<div class="sg-steps">${busy.retry ? `<p class="sg-retry">${SGW('retry')}</p>` : ''}${sgSteps().map(([key, label], j) => `<div class="sg-st ${j < at ? 'done' : j === at ? 'now' : ''}"><span class="sg-dot">${j < at ? SG_ICON.check : j === at ? '<span class="spin"></span>' : ''}</span>${label}${j === at && busy.checking ? ' · reconnecting…' : ''}</div>`).join('')}<small class="sg-el" data-t0="${busy.t0}"></small></div>`;
     if (ov._html !== html) { ov.innerHTML = html; ov._html = html; }
     sgTick();
   }
@@ -7811,16 +7835,16 @@ function sgSync(pid){
   // notes
   const ta = card.querySelector('[data-notes]');
   if (ta && document.activeElement !== ta && ta.value.trim() !== (p.notes || '')) ta.value = p.notes || '';
-  if (ta) ta.placeholder = o ? 'What should change? e.g. smaller dining table, lighter rug' : 'e.g. navy sofa facing the fireplace, no rug';
+  if (ta) ta.placeholder = o ? SGW('ph1') : SGW('ph0');
   sgSyncNotes(pid);
   // feedback
   sgFb(card, p, o, busy);
   // actions
   const bs = SG.ui.btn;
-  set('act', o ? `<button type="button" class="btn" data-redo="${pid}" ${busy || SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage</button>
+  set('act', o ? `<button type="button" class="btn" data-redo="${pid}" ${busy || SG.run ? 'disabled' : ''}>${SG_ICON.refresh} ${SGW('redo')}</button>
       <button type="button" class="btn" data-dl="${o.id}" ${bs['dl' + o.id] === 'busy' ? 'disabled' : ''}>${bs['dl' + o.id] === 'busy' ? '<span class="spin"></span> Preparing' : bs['dl' + o.id] === 'done' ? `${SG_ICON.check} Downloaded` : `${SG_ICON.dl} Download`}</button>
       <button type="button" class="btn ${o.approved ? 'primary' : ''}" data-ok="${o.id}" ${bs['ok' + o.id] === 'busy' ? 'disabled' : ''}>${bs['ok' + o.id] === 'busy' ? '<span class="spin"></span> Saving' : o.approved ? `${SG_ICON.check} Approved` : 'Approve'}</button>`
-    : busy ? '' : `<button type="button" class="btn primary wide" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>Stage this photo</button>`);
+    : busy ? '' : `<button type="button" class="btn primary wide" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>${SGW('make')}</button>`);
   sgHist(card, p, outs, k);
 }
 // History: every version of this photo, newest first. Closed by default; built only when opened.
@@ -7858,7 +7882,7 @@ function sgSyncNotes(pid){
   set('nstat', ns === 'saving' ? 'Saving…' : ns === 'saved' ? `<span class="ok">${SG_ICON.check} Saved</span>` : ns === 'error' ? `<span class="bad">Couldn’t save.</span> <button type="button" class="linkish" data-nretry="${pid}">Try again</button>` : ta && (ta.value.trim() || null) !== (p.notes || null) ? '<span class="muted">Typing…</span>' : (p.notes ? '<span class="muted">Saved</span>' : ''));
   const typed = ta ? ta.value.trim() : (p.notes || '');
   const last = (SG.outputs[pid] || []).at(-1);
-  set('nbtn', last && !busy && typed && typed !== (last.notes_used || '') ? `<button type="button" class="btn primary sg-rwn" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage with notes</button>` : '');
+  set('nbtn', last && !busy && typed && typed !== (last.notes_used || '') ? `<button type="button" class="btn primary sg-rwn" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>${SG_ICON.refresh} ${SGW('redo')} with notes</button>` : '');
 }
 // images: original underneath, current version on top; a new version fades in, nothing reloads
 function sgImages(card, p, o){
@@ -7890,7 +7914,7 @@ function sgFb(card, p, o, busy){
     el._key = key;
     el.innerHTML = `<div class="sg-thumbs"><button type="button" class="sg-th ${o.rating === 1 ? 'on' : ''}" data-rate="${o.id}" data-v="1" aria-pressed="${o.rating === 1}">${SG_ICON.up}<span>Good</span></button>
         <button type="button" class="sg-th bad ${o.rating === -1 ? 'on' : ''}" data-rate="${o.id}" data-v="-1" aria-pressed="${o.rating === -1}">${SG_ICON.down}<span>Needs work</span></button></div>
-      ${open ? `<div class="sg-fb-edit">${o.rating === -1 ? `<p class="sg-fb-q2">What’s wrong? Tap any that apply</p><div class="sg-chips">${SG_TAGS.map(t => `<button type="button" class="sg-chip ${tags.includes(t) ? 'on' : ''}" data-tag="${esc(t)}" data-o="${o.id}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      ${open ? `<div class="sg-fb-edit">${o.rating === -1 ? `<p class="sg-fb-q2">What’s wrong? Tap any that apply</p><div class="sg-chips">${SGW('tags').map(t => `<button type="button" class="sg-chip ${tags.includes(t) ? 'on' : ''}" data-tag="${esc(t)}" data-o="${o.id}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
         <div class="sg-why"><input data-why="${o.id}" value="${esc(o.rating_note || '')}" placeholder="${o.rating === -1 ? 'Anything else? (optional)' : 'What do you like? (optional)'}" enterkeyhint="done" />
         <button type="button" class="btn primary" data-whysave="${o.id}">Done</button></div></div>`
       : o.rating ? `<div class="sg-fb-sum"><span class="sg-fb-sumt">${esc(summary)}</span><button type="button" class="linkish" data-fbedit="${o.id}">Edit</button></div>` : ''}
@@ -8087,7 +8111,7 @@ async function sgDownload(o){
   try {
     const path = await sgFinalJpeg(o), p = SG.photos.find(x => x.id === o.photo_id);
     const base = (p?.file_name || 'photo').replace(/\.\w+$/, '').replace(/[^\w-]+/g, '-');
-    const { data, error } = await sb.storage.from('staging').createSignedUrl(path, 300, { download: `${base}-${(p?.room_label || 'Room').replace(/[^\w-]+/g, '-')}-Virtually-Staged.jpg` });
+    const { data, error } = await sb.storage.from('staging').createSignedUrl(path, 300, { download: `${base}-${(p?.room_label || 'Room').replace(/[^\w-]+/g, '-')}-${SGW('file')}.jpg` });
     if (error) throw error;
     const a = document.createElement('a'); a.href = data.signedUrl; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
     SG.ui.btn[k] = 'done'; sgSync(o.photo_id); setTimeout(() => { if (SG.ui.btn[k] === 'done') { delete SG.ui.btn[k]; sgSync(o.photo_id); } }, 2500);
