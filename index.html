@@ -1721,7 +1721,7 @@ body.cc-noscroll{overflow:hidden}
 .sg-bar{height:8px;border-radius:6px;background:var(--panel-2);overflow:hidden;margin-top:8px}.sg-bar i{display:block;height:100%;background:var(--sec);border-radius:6px;transition:width .5s ease}
 .sg-bar.indet i{width:35%;animation:sgind 1.3s ease-in-out infinite}@keyframes sgind{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
 .sg-sum{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}.sg-sum b{color:var(--text);font-size:15px}.sg-sum .ok b{color:var(--ok)}.sg-sum .warn b{color:var(--warn)}
-.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
 @media(min-width:1200px){.sg-wrap{max-width:1500px}.sg-grid{grid-template-columns:repeat(3,1fr)}}
 .sg-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
 .sg-card.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
@@ -1742,33 +1742,53 @@ body.cc-noscroll{overflow:hidden}
 .sg-st.done .sg-dot{background:#3fae6b;border-color:#3fae6b}.sg-st.done .sg-dot svg{width:12px;height:12px;color:#fff}
 .sg-st.now .sg-dot{border:none}.sg-st.now .spin{width:18px;height:18px;border-color:rgba(255,255,255,.35);border-top-color:#fff}
 .sg-el{font-size:12px;opacity:.8;margin-top:2px}.sg-retry{margin:0 0 4px;font-size:12.5px;color:#ffd58a}
-.sg-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 14px 0;min-height:52px}.sg-meta b{font-size:15px}.sg-meta small{font-size:12px}
+.sg-meta{display:flex;align-items:center;gap:6px;padding:6px 8px 0 12px;min-height:44px}.sg-meta b{font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg-meta .sg-pill,.sg-meta small{flex:none}.sg-meta small{font-size:12px}
 .sg-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--panel-2);color:var(--muted)}
 .sg-pill svg{width:13px;height:13px}.sg-pill.ok{background:rgba(46,160,90,.14);color:var(--ok)}.sg-pill.bad{background:rgba(200,120,20,.14);color:var(--warn)}
 .sg-ver{margin-left:auto;display:flex;align-items:center;gap:2px;font-size:13px;color:var(--muted)}
-.sg-ver button{border:1px solid var(--border);background:var(--panel);border-radius:10px;width:44px;height:40px;color:var(--text);font-size:20px;line-height:1}.sg-ver button:disabled{opacity:.3}.sg-ver span{min-width:48px;text-align:center}
-.sg-err{margin:10px 14px 0;padding:10px 12px;border-radius:10px;background:rgba(200,60,40,.08);border:1px solid rgba(200,60,40,.3);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sg-ver{flex:none}.sg-ver button{border:1px solid var(--border);background:var(--panel);border-radius:10px;width:38px;height:38px;color:var(--text);font-size:20px;line-height:1}.sg-ver button:disabled{opacity:.3}.sg-ver span{min-width:30px;text-align:center}
+.sg-err{margin:8px 12px 0;padding:10px 12px;border-radius:10px;background:rgba(200,60,40,.08);border:1px solid rgba(200,60,40,.3);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sg-err p{margin:0;font-size:13.5px;flex:1 1 200px}.sg-err.warn{background:rgba(200,120,20,.08);border-color:rgba(200,120,20,.3)}.sg-err .btn{min-height:40px;display:inline-flex;align-items:center;gap:6px}.sg-err svg{width:13px;height:13px}
 .sg-lbl{font-size:12.5px;font-weight:600;color:var(--muted);margin:0}
-.sg-notes{padding:12px 14px 0;display:flex;flex-direction:column;gap:6px}
-.sg-notes textarea{width:100%;min-height:52px;resize:vertical;font:inherit;font-size:16px;line-height:1.35;border-radius:10px}
+.sg-notes{padding:8px 12px 0;display:flex;flex-direction:column;gap:4px}
+.sg-nhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
+.sg-flag{margin:6px 12px 0;padding:7px 10px;border-radius:9px;background:rgba(200,120,20,.08);border:1px solid rgba(200,120,20,.28);display:flex;align-items:baseline;gap:8px;font-size:13px}
+.sg-flag-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg-flag.open{display:block}.sg-flag.open .sg-flag-t{white-space:normal;display:inline}
+.sg-flag .linkish{flex:none;text-decoration:underline;font-size:13px;font-weight:600;padding:6px 0 6px 6px;margin:-6px 0}
+.sg-rwn{align-self:flex-end;margin-top:4px}
+.sg-notes textarea{width:100%;min-height:46px;resize:vertical;font:inherit;font-size:16px;line-height:1.35;border-radius:10px}
 .sg-nrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;flex-wrap:wrap}
 .sg-stat{font-size:12.5px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}.sg-stat svg{width:13px;height:13px}.sg-stat .ok{color:var(--ok);font-weight:600;display:inline-flex;gap:4px;align-items:center}.sg-stat .bad{color:var(--warn);font-weight:600}
 .sg-stat .linkish{text-decoration:underline;color:var(--text);font-size:12.5px;min-height:32px}
 .sg-nrow .btn{min-height:44px;display:inline-flex;align-items:center;gap:6px;margin-left:auto}.sg-nrow .btn svg{width:14px;height:14px}
-.sg-fb{padding:12px 14px 0}.sg-fb:empty{display:none}
+.sg-fb{padding:8px 12px 0}.sg-fb:empty{display:none}
 .sg-fb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.sg-fb-q{font-size:13.5px;font-weight:600}
-.sg-thumbs{display:flex;gap:8px}
-.sg-th{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:500;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.sg-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg-th{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 10px;border-radius:22px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:500;transition:background .15s,border-color .15s,color .15s,transform .1s}
 .sg-th svg{width:18px;height:18px}.sg-th:active{transform:scale(.96)}
 .sg-th.on{background:var(--ok);border-color:var(--ok);color:#fff}.sg-th.bad.on{background:var(--warn);border-color:var(--warn)}
-.sg-fb .sg-stat{margin-top:6px}
-.sg-fb-q2{margin:10px 0 6px;font-size:13px;font-weight:600}
+.sg-fb .sg-stat{margin-top:4px}
+.sg-fb-edit{margin-top:6px}
+.sg-fb-sum{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--muted);min-height:32px}
+.sg-fb-sumt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg-fb-sum .linkish{text-decoration:underline;font-weight:600;color:var(--text);padding:8px 0 8px 8px}
+.sg-fb-q2{margin:4px 0 6px;font-size:13px;font-weight:600}
 .sg-chips{display:flex;flex-wrap:wrap;gap:6px}
 .sg-chip{min-height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:13.5px}
 .sg-chip.on{background:var(--warn);border-color:var(--warn);color:#fff}
-.sg-why{display:flex;gap:8px;margin-top:10px}.sg-why input{flex:1;min-width:0;font-size:16px;min-height:44px;border-radius:10px}.sg-why .btn{min-height:44px;min-width:76px}
-.sg-act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 14px 14px;margin-top:auto}
+.sg-why{display:flex;gap:8px;margin-top:8px}.sg-why input{flex:1;min-width:0;font-size:16px;min-height:44px;border-radius:10px}.sg-why .btn{min-height:44px;min-width:76px}
+.sg-act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px 10px}
+.sg-hist{border-top:1px solid var(--border)}.sg-hist:empty{display:none}
+.sg-hist-btn{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border:none;background:none;color:var(--text);font:inherit;font-size:13.5px;font-weight:600}
+.sg-hist-btn .muted{font-weight:400}.sg-chev{font-size:20px;line-height:1;transform:rotate(90deg);transition:transform .2s;color:var(--muted)}.sg-chev.up{transform:rotate(-90deg)}
+.sg-h-list{list-style:none;margin:0;padding:0 12px 10px;display:flex;flex-direction:column;gap:10px}
+.sg-h{display:grid;grid-template-columns:84px 1fr;gap:8px 10px;align-items:start;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.sg-h.cur{border-color:var(--sec)}
+.sg-h-th{flex:none;width:84px;height:56px;padding:0;border:none;border-radius:7px;overflow:hidden;background:var(--panel-2)}.sg-h-th img{width:100%;height:100%;object-fit:cover;display:block}
+.sg-h-b{grid-column:1/-1;min-width:0;font-size:12.5px}
+.sg-h-t{display:flex;flex-direction:column;gap:2px;min-width:0}.sg-h-t b{font-size:14px}.sg-h-t .muted{font-size:12px}.sg-h-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.sg-tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--panel-2);color:var(--muted);display:inline-flex;align-items:center;gap:3px}.sg-tag.ok{background:rgba(46,160,90,.14);color:var(--ok)}.sg-tag svg{width:11px;height:11px}
+.sg-h dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}.sg-h dt{color:var(--muted)}.sg-h dd{margin:0;overflow-wrap:anywhere}
+.sg-h dd .ok{color:var(--ok);font-weight:600}.sg-h dd .bad{color:var(--warn);font-weight:600}.sg-h dd svg{width:12px;height:12px;vertical-align:-1px}
+.sg-h-p{margin-top:6px}.sg-h-p summary{cursor:pointer;font-weight:600;color:var(--text);min-height:32px;display:flex;align-items:center}.sg-h-p p{margin:4px 0 0;white-space:pre-wrap;color:var(--muted);line-height:1.45;max-height:220px;overflow:auto}
 .sg-act .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;min-width:0;overflow:hidden;text-overflow:ellipsis}.sg-act .btn.wide{grid-column:1/-1}
 .sg-act .btn svg{width:15px;height:15px;flex:none}.sg-act .btn .spin{margin:0}.sg-act .btn:disabled{opacity:.45}
 .sg-view{position:fixed;inset:0;z-index:1000;background:rgba(10,16,28,.96);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -1782,7 +1802,7 @@ body.cc-noscroll{overflow:hidden}
 .sg-view-bot{display:flex;gap:10px;justify-content:center;padding:12px 14px 16px}.sg-view-bot:empty{display:none}
 .sg-view-bot .btn{min-height:48px;min-width:140px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.sg-view-bot .btn svg{width:16px;height:16px}
 .sg-view-bot .btn:not(.primary){background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
-@media(max-width:420px){.sg-act .btn{font-size:13.5px;gap:4px;padding:0 4px}.sg-act .btn svg{width:14px;height:14px}.sg-img.has-after::before{content:'Hold: before'}}
+@media(max-width:420px){.sg-unr{display:none}.sg-act .btn{font-size:13.5px;gap:4px;padding:0 4px}.sg-act .btn svg{width:14px;height:14px}.sg-img.has-after::before{content:'Hold: before'}}
 @media(max-width:640px){.sg-grid{grid-template-columns:1fr;gap:14px}.sg-hd .sg-set-act{width:100%}.sg-hd .sg-set-act .btn{flex:1;justify-content:center}.sg-view-bot .btn{flex:1;min-width:0}.sg-varr{display:none}
   .modal.sg-label{top:auto;bottom:0;left:0;right:0;transform:none;width:100%;max-width:none;max-height:92vh;border-radius:16px 16px 0 0;padding:18px 16px 0}.sg-label .sg-lgrid{gap:8px}
   .sg-label .actions{position:sticky;bottom:0;background:var(--panel);margin:14px -22px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
@@ -7651,7 +7671,7 @@ async function sgRedo(pid){
 // ---- 3. results ----
 const sgOut = id => Object.values(SG.outputs).flat().find(o => o.id === id);
 const sgCur = p => { const outs = SG.outputs[p.id] || []; return outs[Math.min(SG.view[p.id] ?? outs.length - 1, outs.length - 1)] || null; };
-SG.ui = SG.ui || { note: {}, fb: {}, btn: {} }; // transient states: note saving, feedback saving, button progress
+SG.ui = SG.ui || { note: {}, fb: {}, btn: {}, more: {}, hist: {}, fbOpen: {} }; // transient states: note saving, feedback saving, button progress
 
 function sgRenderBatch(){
   const box = $('#sgBatch'); if (!box) return;
@@ -7661,11 +7681,12 @@ function sgRenderBatch(){
       <div class="sg-img" data-hold="${p.id}"><img class="sg-before" alt="Original" /><div class="sg-busy hidden"></div></div>
       <div class="sg-meta" data-slot="meta"></div>
       <div data-slot="msg"></div>
-      <div class="sg-notes"><label class="sg-lbl" for="sgn-${p.id}">Notes for this photo</label>
+      <div class="sg-notes"><div class="sg-nhead"><label class="sg-lbl" for="sgn-${p.id}">Notes</label><span class="sg-stat" data-slot="nstat"></span></div>
         <textarea id="sgn-${p.id}" data-notes="${p.id}" rows="2" enterkeyhint="done">${esc(p.notes || '')}</textarea>
-        <div class="sg-nrow"><span class="sg-stat" data-slot="nstat"></span><span data-slot="nbtn"></span></div></div>
+        <div data-slot="nbtn"></div></div>
       <div class="sg-fb" data-slot="fb"></div>
       <div class="sg-act" data-slot="act"></div>
+      <div class="sg-hist" data-slot="hist"></div>
     </article>`).join('')}</div></section>`;
   sgHead();
   SG.photos.forEach(p => sgSync(p.id));
@@ -7709,11 +7730,12 @@ function sgSync(pid){
   }
   // title row: room, rated state, versions
   set('meta', `<b>${i + 1}. ${esc(p.room_label || p.room_guess || 'Room')}</b>${p.same_as ? `<small class="muted">same room as ${SG.photos.findIndex(x => x.id === p.same_as) + 1}</small>` : ''}
-    ${o ? (o.rating === 1 ? `<span class="sg-pill ok">${SG_ICON.up} Liked</span>` : o.rating === -1 ? `<span class="sg-pill bad">${SG_ICON.down} Needs work</span>` : '<span class="sg-pill">Not rated</span>') : ''}
-    ${outs.length > 1 ? `<span class="sg-ver"><button type="button" data-ver="${pid}" data-d="-1" aria-label="Previous version" ${k <= 0 ? 'disabled' : ''}>‹</button><span>${k + 1} of ${outs.length}</span><button type="button" data-ver="${pid}" data-d="1" aria-label="Next version" ${k >= outs.length - 1 ? 'disabled' : ''}>›</button></span>` : ''}`);
+    ${o ? (o.rating === 1 ? `<span class="sg-pill ok">${SG_ICON.up} Liked</span>` : o.rating === -1 ? `<span class="sg-pill bad">${SG_ICON.down} Needs work</span>` : '<span class="sg-pill sg-unr">Not rated</span>') : ''}
+    ${outs.length > 1 ? `<span class="sg-ver"><button type="button" data-ver="${pid}" data-d="-1" aria-label="Previous version" ${k <= 0 ? 'disabled' : ''}>‹</button><span>${k + 1}/${outs.length}</span><button type="button" data-ver="${pid}" data-d="1" aria-label="Next version" ${k >= outs.length - 1 ? 'disabled' : ''}>›</button></span>` : ''}`);
   // problems, on the card, with a way forward
   set('msg', !busy && p._error ? `<div class="sg-err" role="alert"><p>${esc(p._error)}</p><button type="button" class="btn small" data-eretry="${pid}" ${SG.run && !p._errRetry ? 'disabled' : ''}>${SG_ICON.refresh} Try again</button></div>`
-    : !busy && o?.qc && !o.qc.pass && k === outs.length - 1 ? `<div class="sg-err warn"><p><b>Review flagged:</b> ${esc((o.qc.issues || []).join('; ') || 'possible problems')}</p></div>` : '');
+    : !busy && o?.qc && !o.qc.pass ? (() => { const t = (o.qc.issues || []).join('; ') || 'possible problems', open = SG.ui.more[o.id], long = t.length > 38;
+        return `<div class="sg-flag ${open ? 'open' : ''}"><span class="sg-flag-t"><b>Review flagged:</b> ${esc(t)}</span>${long ? `<button type="button" class="linkish" data-more="${o.id}" data-pid="${pid}">${open ? 'See less' : 'See more'}</button>` : ''}</div>`; })() : '');
   // notes
   const ta = card.querySelector('[data-notes]');
   if (ta && document.activeElement !== ta && ta.value.trim() !== (p.notes || '')) ta.value = p.notes || '';
@@ -7727,6 +7749,32 @@ function sgSync(pid){
       <button type="button" class="btn" data-dl="${o.id}" ${bs['dl' + o.id] === 'busy' ? 'disabled' : ''}>${bs['dl' + o.id] === 'busy' ? '<span class="spin"></span> Preparing' : bs['dl' + o.id] === 'done' ? `${SG_ICON.check} Downloaded` : `${SG_ICON.dl} Download`}</button>
       <button type="button" class="btn ${o.approved ? 'primary' : ''}" data-ok="${o.id}" ${bs['ok' + o.id] === 'busy' ? 'disabled' : ''}>${bs['ok' + o.id] === 'busy' ? '<span class="spin"></span> Saving' : o.approved ? `${SG_ICON.check} Approved` : 'Approve'}</button>`
     : busy ? '' : `<button type="button" class="btn primary wide" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>Stage this photo</button>`);
+  sgHist(card, p, outs, k);
+}
+// History: every version of this photo, newest first. Closed by default; built only when opened.
+function sgHist(card, p, outs, k){
+  const el = card.querySelector('[data-slot="hist"]'); if (!el) return;
+  if (!outs.length) { if (el._key !== '') { el.innerHTML = ''; el._key = ''; } return; }
+  const open = !!SG.ui.hist[p.id];
+  const key = open ? JSON.stringify([k, outs.map(o => [o.id, o.rating, o.rating_tags, o.rating_note, o.approved, o.qc, o.qc_path])]) : `c${outs.length}`;
+  if (el._key === key) return; el._key = key;
+  const when = d => new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const head = `<button type="button" class="sg-hist-btn" data-hist="${p.id}" aria-expanded="${open}"><span>History <span class="muted">(${outs.length} version${outs.length === 1 ? '' : 's'})</span></span><span class="sg-chev ${open ? 'up' : ''}">›</span></button>`;
+  if (!open) { el.innerHTML = head; return; }
+  const rows = outs.map((o, i) => ({ o, i })).reverse().map(({ o, i }) => {
+    const rate = o.rating === 1 ? `<span class="ok">${SG_ICON.up} Good</span>` : o.rating === -1 ? `<span class="bad">${SG_ICON.down} Needs work</span>` : '<span class="muted">Not rated</span>';
+    const fb = [o.rating_tags?.length ? esc(o.rating_tags.join(', ')) : '', o.rating_note ? `“${esc(o.rating_note)}”` : ''].filter(Boolean).join(' · ');
+    const rv = !o.qc ? '<span class="muted">Not reviewed</span>' : o.qc.pass ? '<span class="ok">Passed</span>' : `<span class="bad">Flagged</span>: ${esc((o.qc.issues || []).join('; ') || 'possible problems')}`;
+    return `<li class="sg-h ${i === k ? 'cur' : ''}"><button type="button" class="sg-h-th" data-hthumb="${p.id}" data-i="${i}" aria-label="View version ${i + 1}"><img data-hpath="${esc(o.qc_path || o.path)}" alt="" /></button>
+      <div class="sg-h-t"><b>Version ${i + 1}</b><span class="muted">${when(o.created_at)}</span><span class="sg-h-tags">${i === k ? '<span class="sg-tag">Showing</span>' : ''}${o.approved ? `<span class="sg-tag ok">${SG_ICON.check} Approved</span>` : ''}</span></div>
+      <div class="sg-h-b"><dl><dt>Notes</dt><dd>${o.notes_used ? esc(o.notes_used) : '<span class="muted">None</span>'}</dd>
+        <dt>Rating</dt><dd>${rate}${fb ? ` · ${fb}` : ''}</dd>
+        <dt>Review</dt><dd>${rv}</dd>
+        <dt>Cost</dt><dd>${o.cost_usd != null ? sgMoney(o.cost_usd) : '<span class="muted">—</span>'}</dd></dl>
+        ${o.prompt ? `<details class="sg-h-p"><summary>Show prompt</summary><p>${esc(o.prompt)}</p></details>` : ''}</div></li>`; }).join('');
+  el.innerHTML = head + `<ol class="sg-h-list">${rows}</ol>`;
+  const imgs = [...el.querySelectorAll('img[data-hpath]')];
+  sgUrls(imgs.map(i => i.dataset.hpath)).then(U => imgs.forEach(i => { i.src = U(i.dataset.hpath); })).catch(() => {});
 }
 function sgSyncNotes(pid){
   const card = document.querySelector(`.sg-card[data-p="${pid}"]`), p = SG.photos.find(x => x.id === pid); if (!card || !p) return;
@@ -7735,7 +7783,7 @@ function sgSyncNotes(pid){
   const ns = SG.ui.note[pid];
   set('nstat', ns === 'saving' ? 'Saving…' : ns === 'saved' ? `<span class="ok">${SG_ICON.check} Saved</span>` : ns === 'error' ? `<span class="bad">Couldn’t save.</span> <button type="button" class="linkish" data-nretry="${pid}">Try again</button>` : ta && (ta.value.trim() || null) !== (p.notes || null) ? '<span class="muted">Typing…</span>' : (p.notes ? '<span class="muted">Saved</span>' : ''));
   const typed = ta ? ta.value.trim() : (p.notes || '');
-  set('nbtn', o && !busy && typed && typed !== (o.notes_used || '') ? `<button type="button" class="btn primary" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage with notes</button>` : '');
+  set('nbtn', o && !busy && typed && typed !== (o.notes_used || '') ? `<button type="button" class="btn primary sg-rwn" data-redo="${pid}" ${SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage with notes</button>` : '');
 }
 // images: original underneath, current version on top; a new version fades in, nothing reloads
 function sgImages(card, p, o){
@@ -7759,21 +7807,22 @@ function sgImages(card, p, o){
 function sgFb(card, p, o, busy){
   const el = card.querySelector('[data-slot="fb"]');
   if (!o) { if (el._key) { el.innerHTML = ''; el._key = ''; } return; }
-  const st = SG.ui.fb[o.id];
-  const status = st === 'saving' ? 'Saving…' : st === 'saved' ? `<span class="ok">${SG_ICON.check} Feedback saved</span>` : st === 'error' ? `<span class="bad">Couldn’t save feedback.</span> <button type="button" class="linkish" data-fbretry="${o.id}">Try again</button>` : o.rating ? '<span class="muted">Feedback saved</span>' : '<span class="muted">Rate it so staging learns your style</span>';
-  const key = `${o.id}|${o.rating || 0}`;
+  const st = SG.ui.fb[o.id], open = !!(o.rating && SG.ui.fbOpen[o.id]);
+  const tags = o.rating_tags || [];
+  const summary = o.rating ? [o.rating === 1 ? 'Good' : 'Needs work', tags.length ? tags.join(', ') : '', o.rating_note ? `“${o.rating_note}”` : ''].filter(Boolean).join(' · ') : '';
+  const key = `${o.id}|${o.rating || 0}|${open}|${open ? '' : summary}`;
   if (el._key !== key) {
     el._key = key;
-    const tags = o.rating_tags || [];
-    el.innerHTML = `<div class="sg-fb-top"><span class="sg-fb-q">${o.rating ? 'Your rating' : 'How did this one turn out?'}</span>
-        <div class="sg-thumbs"><button type="button" class="sg-th ${o.rating === 1 ? 'on' : ''}" data-rate="${o.id}" data-v="1" aria-pressed="${o.rating === 1}">${SG_ICON.up}<span>Good</span></button>
-        <button type="button" class="sg-th bad ${o.rating === -1 ? 'on' : ''}" data-rate="${o.id}" data-v="-1" aria-pressed="${o.rating === -1}">${SG_ICON.down}<span>Needs work</span></button></div></div>
-      <div class="sg-stat" data-fbstat></div>
-      ${o.rating === -1 ? `<p class="sg-fb-q2">What’s wrong? Tap any that apply</p><div class="sg-chips">${SG_TAGS.map(t => `<button type="button" class="sg-chip ${tags.includes(t) ? 'on' : ''}" data-tag="${esc(t)}" data-o="${o.id}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
-      ${o.rating ? `<div class="sg-why"><input data-why="${o.id}" value="${esc(o.rating_note || '')}" placeholder="${o.rating === -1 ? 'Anything else? (optional)' : 'What do you like about it? (optional)'}" enterkeyhint="done" />
-        <button type="button" class="btn" data-whysave="${o.id}" disabled>Save</button></div>` : ''}`;
+    el.innerHTML = `<div class="sg-thumbs"><button type="button" class="sg-th ${o.rating === 1 ? 'on' : ''}" data-rate="${o.id}" data-v="1" aria-pressed="${o.rating === 1}">${SG_ICON.up}<span>Good</span></button>
+        <button type="button" class="sg-th bad ${o.rating === -1 ? 'on' : ''}" data-rate="${o.id}" data-v="-1" aria-pressed="${o.rating === -1}">${SG_ICON.down}<span>Needs work</span></button></div>
+      ${open ? `<div class="sg-fb-edit">${o.rating === -1 ? `<p class="sg-fb-q2">What’s wrong? Tap any that apply</p><div class="sg-chips">${SG_TAGS.map(t => `<button type="button" class="sg-chip ${tags.includes(t) ? 'on' : ''}" data-tag="${esc(t)}" data-o="${o.id}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+        <div class="sg-why"><input data-why="${o.id}" value="${esc(o.rating_note || '')}" placeholder="${o.rating === -1 ? 'Anything else? (optional)' : 'What do you like? (optional)'}" enterkeyhint="done" />
+        <button type="button" class="btn primary" data-whysave="${o.id}">Done</button></div></div>`
+      : o.rating ? `<div class="sg-fb-sum"><span class="sg-fb-sumt">${esc(summary)}</span><button type="button" class="linkish" data-fbedit="${o.id}">Edit</button></div>` : ''}
+      <div class="sg-stat" data-fbstat></div>`;
   }
-  const s = el.querySelector('[data-fbstat]'); if (s && s._html !== status) { s.innerHTML = status; s._html = status; }
+  const status = st === 'saving' ? 'Saving…' : st === 'saved' ? `<span class="ok">${SG_ICON.check} Feedback saved</span>` : st === 'error' ? `<span class="bad">Couldn’t save feedback.</span> <button type="button" class="linkish" data-fbretry="${o.id}">Try again</button>` : '';
+  const s = el.querySelector('[data-fbstat]'); if (s && s._html !== status) { s.innerHTML = status; s._html = status; s.classList.toggle('hidden', !status); }
   el.querySelectorAll('.sg-th').forEach(b => b.disabled = st === 'saving');
 }
 // elapsed time on every working card, one timer for the page
@@ -7815,11 +7864,16 @@ function sgWire(box){
     else if (d.ok) sgApprove(sgOut(d.ok));
     else if (d.dl) sgDownload(sgOut(d.dl));
     else if (d.rate) { const o = sgOut(d.rate), v = +d.v, nv = o.rating === v ? null : v;
-      sgSaveFb(o, { rating: nv, rated_at: nv ? new Date().toISOString() : null, ...(nv !== -1 ? { rating_tags: null } : {}) }); }
+      SG.ui.fbOpen[o.id] = !!nv; sgSaveFb(o, { rating: nv, rated_at: nv ? new Date().toISOString() : null, ...(nv !== -1 ? { rating_tags: null } : {}) }); }
+    else if (d.fbedit) { SG.ui.fbOpen[d.fbedit] = true; const o = sgOut(d.fbedit); sgSync(o.photo_id); }
+    else if (d.more) { SG.ui.more[d.more] = !SG.ui.more[d.more]; sgSync(d.pid); }
+    else if (d.hist) { SG.ui.hist[d.hist] = !SG.ui.hist[d.hist]; sgSync(d.hist); }
+    else if (d.hthumb) { SG.view[d.hthumb] = +d.i; sgSync(d.hthumb); sgHead(); sgViewer(d.hthumb); }
     else if (d.tag) { const o = sgOut(d.o), tags = new Set(o.rating_tags || []); tags.has(d.tag) ? tags.delete(d.tag) : tags.add(d.tag);
       t.classList.toggle('on'); t.setAttribute('aria-pressed', tags.has(d.tag)); sgSaveFb(o, { rating_tags: tags.size ? [...tags] : null }); }
-    else if (d.whysave) { const o = sgOut(d.whysave), inp = box.querySelector(`[data-why="${o.id}"]`);
-      t.disabled = true; sgSaveFb(o, { rating_note: inp.value.trim() || null }).then(ok => { if (ok) { t.textContent = 'Saved ✓'; setTimeout(() => { t.textContent = 'Save'; }, 2000); } }); }
+    else if (d.whysave) { const o = sgOut(d.whysave), inp = box.querySelector(`[data-why="${o.id}"]`), v = inp.value.trim() || null;
+      if (v === (o.rating_note || null)) { SG.ui.fbOpen[o.id] = false; sgSync(o.photo_id); }
+      else { t.disabled = true; t.innerHTML = '<span class="spin"></span>Saving'; sgSaveFb(o, { rating_note: v }).then(ok => { if (ok) { SG.ui.fbOpen[o.id] = false; sgSync(o.photo_id); } else { t.disabled = false; t.textContent = 'Save'; } }); } }
     else if (d.fbretry) { const o = sgOut(d.fbretry); o._retry && sgSaveFb(o, o._retry); }
     else if (d.nretry) { const p = SG.photos.find(x => x.id === d.nretry); delete SG.ui.note[p.id]; sgSaveNotes(p); }
     else if ('resume' in d) sgRun();
@@ -7828,7 +7882,7 @@ function sgWire(box){
   box.oninput = e => {
     const t = e.target;
     if (t.dataset.notes) { const p = SG.photos.find(x => x.id === t.dataset.notes); clearTimeout(t._tm); t._tm = setTimeout(() => sgSaveNotes(p), 800); sgSyncNotes(p.id); }
-    else if (t.dataset.why) { const o = sgOut(t.dataset.why), b = box.querySelector(`[data-whysave="${o.id}"]`); if (b) { b.disabled = (t.value.trim() || null) === (o.rating_note || null); b.textContent = 'Save'; } }
+    else if (t.dataset.why) { const o = sgOut(t.dataset.why), b = box.querySelector(`[data-whysave="${o.id}"]`); if (b) b.textContent = (t.value.trim() || null) === (o.rating_note || null) ? 'Done' : 'Save'; }
   };
   box.addEventListener('focusout', e => { const t = e.target; if (t.dataset?.notes) sgSaveNotes(SG.photos.find(x => x.id === t.dataset.notes)); }, true);
   box.addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.dataset?.why) { e.preventDefault(); box.querySelector(`[data-whysave="${t.dataset.why}"]`)?.click(); t.blur(); } });
