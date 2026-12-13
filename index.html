@@ -1732,6 +1732,9 @@ body.cc-noscroll{overflow:hidden}
 .sg-meta{display:flex;align-items:center;gap:8px;padding:10px 12px 0}.sg-meta small{font-size:12px}
 .sg-ver{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}.sg-ver button{border:1px solid var(--border);background:none;border-radius:6px;width:24px;height:24px;color:var(--text)}.sg-ver button:disabled{opacity:.35}
 .sg-qc{margin:6px 12px 0;font-size:12.5px;color:var(--warn)}
+.sg-notes{padding:8px 12px 0;display:flex;flex-direction:column;gap:6px}.sg-notes textarea{width:100%;min-height:44px;resize:vertical;font:inherit;font-size:16px;line-height:1.35}.sg-notes .btn{align-self:flex-end}.sg-notes .btn svg{width:13px;height:13px;vertical-align:-2px}
+.sg-why{padding:6px 12px 0}.sg-why input{width:100%;font-size:16px}
+.sg-lcard textarea{width:100%;font:inherit;font-size:16px;resize:vertical}
 .sg-act{display:flex;align-items:center;gap:2px;padding:6px 8px 10px}.sg-act .btn{margin-left:auto}.sg-act .btn svg{width:13px;height:13px;vertical-align:-2px}
 .sg-act .icon-btn svg{width:19px;height:19px}.sg-act .icon-btn.on{color:var(--ok)}.sg-act .icon-btn.on.bad{color:var(--warn)}.sg-act .icon-btn:disabled{opacity:.35}
 .sg-recent{margin-top:26px}.sg-recent h2{font-size:15px;margin:0 0 8px}.sg-list{display:flex;flex-direction:column;gap:6px}
@@ -7340,7 +7343,7 @@ async function sgCall(body){
 }
 const sgEngineName = s => (s?.engine === 'openai' ? 'OpenAI GPT Image' : 'Google Nano Banana 2');
 const sgEngineReady = s => !!(s && (s.engine === 'openai' ? s.openai : s.google));
-const sgPerPhoto = s => !s ? 0.15 : (s.engine === 'openai' ? ({ low: 0.013, medium: 0.05, high: 0.2 })[s.openai_quality] ?? 0.2 : ({ '1K': 0.08, '2K': 0.12, '4K': 0.16 })[s.google_size] ?? 0.12) + 0.03;
+const sgPerPhoto = s => !s ? 0.15 : (s.engine === 'openai' ? ({ low: 0.03, medium: 0.035, high: 0.06 })[s.openai_quality] ?? 0.06 : ({ '1K': 0.08, '2K': 0.12, '4K': 0.16 })[s.google_size] ?? 0.12) + 0.045;
 const sgMoney = n => '$' + (Number(n) || 0).toFixed(2);
 
 const SG_URL = new Map(); // path -> { url, exp }
@@ -7460,6 +7463,7 @@ function sgLabelModal(){
       <label>Room</label><select data-room="${p.id}"><option value="">Choose…</option>${SG_ROOMS.map(r => `<option>${r}</option>`).join('')}<option value="__other">Other…</option></select>
       <input class="hidden" data-other="${p.id}" placeholder="Type the room" />
       <label>Same room as</label><select data-same="${p.id}"><option value="">None</option>${ps.map((q, j) => q.id === p.id ? '' : `<option value="${q.id}">Photo ${j + 1}</option>`).join('')}</select>
+      <label>Notes for this photo <span class="muted">(optional)</span></label><textarea data-pnote="${p.id}" rows="2" placeholder="e.g. navy sofa facing the fireplace, no rug">${esc(p.notes || '')}</textarea>
       <small class="sg-state muted" data-state="${p.id}">${esc(p._state || '')}</small></div>`).join('')}</div>
     <div class="actions"><span class="muted sg-est" id="sgEst"></span><button class="btn" type="button" id="sgCancel">Cancel</button><button class="btn primary" type="button" id="sgGo" disabled>Confirm &amp; Stage</button></div>
   </div>`;
@@ -7469,6 +7473,7 @@ function sgLabelModal(){
     const sel = document.querySelector(`[data-room="${p.id}"]`), oth = document.querySelector(`[data-other="${p.id}"]`), same = document.querySelector(`[data-same="${p.id}"]`);
     sel.onchange = () => { p._touched = true; oth.classList.toggle('hidden', sel.value !== '__other'); p.room_label = sel.value === '__other' ? (oth.value.trim() || null) : (sel.value || null); if (sel.value === '__other') oth.focus(); sgLabelReady(); };
     oth.oninput = () => { p._touched = true; p.room_label = oth.value.trim() || null; sgLabelReady(); };
+    document.querySelector(`[data-pnote="${p.id}"]`).oninput = e => { p.notes = e.target.value.trim() || null; };
     same.onchange = () => { p.same_as = same.value || null; if (p.same_as) { const h = SG.photos.find(x => x.id === p.same_as); if (h?.room_label && !p._touched) { p.room_label = h.room_label; sgLabelUpdate(p); } } };
   });
   $('#sgCancel').onclick = async () => { closeLayer(); const id = SG.batch?.id; SG.batch = null; SG.photos = []; if (id) await sb.from('staging_batches').delete().eq('id', id); SG.loaded = false; renderStaging(); };
@@ -7495,7 +7500,7 @@ async function sgConfirm(){
   Object.assign(SG.batch, { preset_id, notes });
   try {
     await sb.from('staging_batches').update({ preset_id, notes }).eq('id', SG.batch.id);
-    await Promise.all(live.map(p => sb.from('staging_photos').update({ room_label: p.room_label, same_as: p.same_as && live.some(x => x.id === p.same_as) ? p.same_as : null }).eq('id', p.id)));
+    await Promise.all(live.map(p => sb.from('staging_photos').update({ room_label: p.room_label, notes: p.notes || null, same_as: p.same_as && live.some(x => x.id === p.same_as) ? p.same_as : null }).eq('id', p.id)));
   } catch (e) { return fail(e); }
   SG.photos = live; SG.loaded = false; await renderStaging();
   sgRun();
@@ -7547,6 +7552,7 @@ function sgRenderBatch(){
   const paths = ps.flatMap(p => [p.original_path, ...(SG.outputs[p.id] || []).map(o => o.qc_path || o.path)]);
   sgUrls(paths).then(U => {
     const preset = SG.presets.find(x => x.id === SG.batch.preset_id);
+    const ae = document.activeElement, keep = ae && box.contains(ae) && (ae.dataset.notes || ae.dataset.why) ? { sel: ae.dataset.notes ? `[data-notes="${ae.dataset.notes}"]` : `[data-why="${ae.dataset.why}"]`, val: ae.value, a: ae.selectionStart, b: ae.selectionEnd } : null;
     box.innerHTML = `<section class="sg-set"><div class="sg-set-head"><div><h2>${esc(SG.batch.title || 'Staging set')}</h2><small class="muted">${preset ? esc(preset.name) : 'No preset'}${SG.batch.notes ? ' · ' + esc(SG.batch.notes) : ''}${SG.run?.bid === SG.batch.id ? ' · staging…' : ''}</small></div>
       <div class="sg-set-act">${!SG.run && ps.some(p => !(SG.outputs[p.id] || []).length) ? '<button class="btn small" type="button" id="sgResume">Stage the rest</button>' : ''}${approved.length ? `<button class="btn small primary" type="button" id="sgDlAll">${SG_ICON.dl} Download approved (${approved.length})</button>` : ''}</div></div>
       <div class="sg-grid">${ps.map((p, i) => {
@@ -7559,6 +7565,9 @@ function sgRenderBatch(){
             ${outs.length > 1 ? `<span class="sg-ver"><button type="button" data-ver="${p.id}" data-d="-1" ${k <= 0 ? 'disabled' : ''}>‹</button>${k + 1}/${outs.length}<button type="button" data-ver="${p.id}" data-d="1" ${k >= outs.length - 1 ? 'disabled' : ''}>›</button></span>` : ''}</div>
           ${o?.qc && !o.qc.pass ? `<p class="sg-qc">Review flagged: ${esc((o.qc.issues || []).join('; ') || 'issues')}</p>` : ''}
           ${p._error && !o ? `<p class="sg-qc">${esc(p._error)}</p>` : ''}
+          <div class="sg-notes"><textarea data-notes="${p.id}" rows="2" placeholder="${o ? 'Notes to fix it, e.g. smaller dining table, lighter rug' : 'Notes for this photo, e.g. navy sofa facing the fireplace'}" ${busy ? 'disabled' : ''}>${esc(p.notes || '')}</textarea>
+            ${o && p.notes && p.notes !== (o.notes_used || null) && !busy ? `<button type="button" class="btn small primary" data-redo="${p.id}" ${SG.run ? 'disabled' : ''}>${SG_ICON.refresh} Restage with notes</button>` : ''}</div>
+          ${o && o.rating ? `<div class="sg-why"><input data-why="${o.id}" value="${esc(o.rating_note || '')}" placeholder="${o.rating === -1 ? 'What’s off? This teaches future staging' : 'What do you like about it? (optional)'}" /></div>` : ''}
           ${o ? `<div class="sg-act">
             <button type="button" class="icon-btn ${o.rating === 1 ? 'on' : ''}" title="Good result" data-rate="${o.id}" data-v="1">${SG_ICON.up}</button>
             <button type="button" class="icon-btn ${o.rating === -1 ? 'on bad' : ''}" title="Bad result" data-rate="${o.id}" data-v="-1">${SG_ICON.down}</button>
@@ -7568,6 +7577,7 @@ function sgRenderBatch(){
           : (!busy ? `<div class="sg-act"><button type="button" class="btn small" data-redo="${p.id}" ${SG.run ? 'disabled' : ''}>Stage</button></div>` : '')}
         </article>`; }).join('')}</div></section>`;
     sgWire(box);
+    if (keep) { const el = box.querySelector(keep.sel); if (el && !el.disabled) { el.value = keep.val; el.focus(); try { el.setSelectionRange(keep.a, keep.b); } catch {} } }
   }).catch(fail);
 }
 const sgOut = id => Object.values(SG.outputs).flat().find(o => o.id === id);
@@ -7575,7 +7585,17 @@ function sgWire(box){
   box.querySelectorAll('[data-hold]').forEach(el => sgHold(el, () => sgViewer(el.dataset.hold)));
   box.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { const id = b.dataset.ver; SG.view[id] = Math.max(0, Math.min((SG.outputs[id] || []).length - 1, (SG.view[id] ?? 0) + +b.dataset.d)); sgRenderBatch(); });
   box.querySelectorAll('[data-rate]').forEach(b => b.onclick = async () => { const o = sgOut(b.dataset.rate), v = +b.dataset.v, nv = o.rating === v ? null : v;
-    const { error } = await sb.from('staging_outputs').update({ rating: nv }).eq('id', o.id); if (error) return fail(error); o.rating = nv; sgRenderBatch(); });
+    const { error } = await sb.from('staging_outputs').update({ rating: nv, rated_at: nv ? new Date().toISOString() : null }).eq('id', o.id); if (error) return fail(error); o.rating = nv; sgRenderBatch();
+    if (nv === -1) setTimeout(() => box.querySelector(`[data-why="${o.id}"]`)?.focus(), 60); });
+  box.querySelectorAll('[data-notes]').forEach(t => { const p = SG.photos.find(x => x.id === t.dataset.notes); let tm;
+    const save = async () => { clearTimeout(tm); const v = t.value.trim() || null; if (v === (p.notes || null)) return; p.notes = v;
+      const { error } = await sb.from('staging_photos').update({ notes: v }).eq('id', p.id); if (error) return fail(error);
+      const o = (SG.outputs[p.id] || []).at(-1); if (o && !t.matches(':focus')) sgRenderBatch(); };
+    t.oninput = () => { clearTimeout(tm); tm = setTimeout(save, 700); }; t.onblur = save; });
+  box.querySelectorAll('[data-why]').forEach(i => { const o = sgOut(i.dataset.why); let tm;
+    const save = async () => { clearTimeout(tm); const v = i.value.trim() || null; if (v === (o.rating_note || null)) return; o.rating_note = v;
+      const { error } = await sb.from('staging_outputs').update({ rating_note: v }).eq('id', o.id); if (error) fail(error); };
+    i.oninput = () => { clearTimeout(tm); tm = setTimeout(save, 700); }; i.onblur = save; i.onkeydown = e => { if (e.key === 'Enter') i.blur(); }; });
   box.querySelectorAll('[data-redo]').forEach(b => b.onclick = () => sgRedo(b.dataset.redo));
   box.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => sgApprove(sgOut(b.dataset.ok), b));
   box.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => sgDownload(sgOut(b.dataset.dl), b));
@@ -7618,6 +7638,8 @@ async function sgViewer(pid){
 async function sgRedo(pid){
   if (SG.run) return;
   const p = SG.photos.find(x => x.id === pid); if (!p) return;
+  const t = document.querySelector(`[data-notes="${pid}"]`), v = t ? (t.value.trim() || null) : p.notes || null;
+  if (v !== (p.notes || null) || t) { p.notes = v; const { error } = await sb.from('staging_photos').update({ notes: v }).eq('id', p.id); if (error) return fail(error); }
   const ps = SG.photos, heroes = ps.filter(x => !x.same_as);
   const refOf = x => { const o = (SG.outputs[x.id] || []).filter(y => y.qc_path); return ((o.filter(y => y.approved).at(-1)) || o.filter(y => y.qc?.pass !== false).at(-1) || o.at(-1))?.qc_path || null; };
   const same = p.same_as && ps.find(x => x.id === p.same_as), sr = same && refOf(same);
@@ -7678,7 +7700,7 @@ async function sgSettings(body, card){
       <div><label>Monthly cap ($)</label><input name="cap_usd" type="number" min="0" step="1" value="${esc(st.cap_usd)}" /></div>
       <div><label>Spent this month</label><input value="${sgMoney(st.spent)}" disabled /></div>
       <div class="full actions"><button class="btn primary" type="submit">Save</button></div></form>`,
-      `About ${sgMoney(sgPerPhoto(st))} per photo with these settings (render plus Claude's analysis, prompt and review). Google: $0.08 / $0.12 / $0.16 per image at 1K / 2K / 4K. OpenAI: about $0.20 per image at high quality, up to 1536px. Over the cap, HQ asks before staging more.`)
+      `About ${sgMoney(sgPerPhoto(st))} per photo with these settings (render plus Claude's analysis, prompt and review). Google: $0.08 / $0.12 / $0.16 per image at 1K / 2K / 4K. OpenAI (GPT Image 2.6 Sunburst): about $0.06 per image at high quality, up to 1536px. Over the cap, HQ asks before staging more.`)
     + card('Connections', `<div class="set-itg">${key(st.anthropic, 'Claude (Anthropic)', 'Reads each photo, writes the prompt, reviews the result · ANTHROPIC_API_KEY')}${key(st.google, 'Google Gemini', 'Renders with Nano Banana 2 · GEMINI_API_KEY')}${key(st.openai, 'OpenAI', 'Renders with GPT Image · OPENAI_API_KEY')}</div>`,
       'Keys live in Supabase (Edge Functions → Secrets), never in HQ. Add GEMINI_API_KEY or OPENAI_API_KEY there; staging starts working right away.')
     + card(`Standing Instructions <span class="muted">v${live?.version || 0}</span>`, `<form id="sgPr"><textarea name="body" rows="16" class="sg-ta">${esc(live?.body || '')}</textarea>
