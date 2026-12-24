@@ -5123,7 +5123,7 @@ const SET_SECTIONS = [
   ['invoicing', 'Invoicing', 'Payment options & invoices'],
   ['delivery', 'Delivery & Dropbox', 'Order folders & photos'],
   ['integrations', 'Integrations', 'Connected services'],
-  ['spiro', 'Spiro Import', 'Bring delivered Spiro orders into HQ'],
+  ['spiro', 'Spiro Import', 'Turned off (now runs on the server)'],
   ['staging', 'Virtual Staging', 'Image engine, instructions & presets'],
   ['email', 'Email Templates', 'Every email HQ sends'],
   ['sms', 'SMS Templates', 'Every text HQ sends'],
@@ -5382,7 +5382,7 @@ async function renderSettings(){
   }
 
   if (sec === 'staging') sgSettings(body, card);
-  if (sec === 'spiro') { body.innerHTML = card('Spiro Import', '<div id="spiBox"><p class="muted">Loading delivered Spiro orders…</p></div>', 'Only delivered Spiro orders come over: services and price, invoices and paid status, photos (from the Dropbox folder, or copied from Spiro when Dropbox is missing them), videos, 3D tour and floor plans. Resync replaces an order\'s services, price, status and invoices with Spiro\'s; photos hidden in HQ stay hidden, and HQ-only details (website edits, list price, notes) are kept.'); spiRender(true); }
+  if (sec === 'spiro') { body.innerHTML = card('Spiro Import', '<p>This older import is turned off because it wrote to Dropbox. Past Spiro orders now come in on the server, straight into HQ\'s own storage.</p>', ''); }
   if (sec === 'integrations') {
     const ITG = [
       ['google', 'Google Calendar & Gmail', 'Shoots on your calendar, openings, Mail and task suggestions from your inbox', '#/calendar'],
@@ -10070,7 +10070,7 @@ function spiroInvHTML(b){
   return `<div class="sp-inv"><p class="muted bk-hint" style="margin:0 0 6px">Imported from Spiro · order ${esc(b.order_no || '')}${b.imported_at ? ' · ' + esc(fmtDate(b.imported_at)) : ''}</p>
     <p style="margin:0 0 6px;font-size:13px">${who}.</p>
     ${rows || `<p class="muted bk-hint" style="margin:0">Not on a Spiro invoice yet${b.bill_to === 'company' ? ' (company invoices go out on the 1st of the month)' : ''}.</p>`}
-    ${b.spiro_order_id && isSuperAdmin() ? `<div class="bk-actions" style="margin-top:8px"><button type="button" class="btn small" data-spresync="${b.id}">Resync from Spiro</button></div>` : ''}</div>`;
+    </div>`;
 }
 /* ----- Property websites (listing.knoxview.com/<slug>, /mls = unbranded). Made automatically when an order is completed;
    the client edits the same fields from their account. The `listing` edge function serves editor/save. ----- */
@@ -10334,7 +10334,6 @@ async function ordDelete(b){
 function renderBookingDetail(id){
   const b = BK.list.find(x => x.id === id);
   if (b && !isBrand(b)) queueMicrotask(() => renderZillowPanel(b).catch(e => console.warn('zillow panel', e)));
-  if (isR2(b) && !b._r2 && !b._r2try) { b._r2try = true; r2Load(b).then(() => { if (location.hash.replace(/\/$/, '').endsWith('/' + b.id)) renderBookingDetail(b.id); }).catch(e => console.warn('media library', e)); }
   if (b && !isBrand(b)) queueMicrotask(() => lpHistory(b).catch(e => console.warn('listing history', e)));
   if (!b) { $('#bookingsView').innerHTML = `<a href="${S.view === 'branding' ? '#/branding' : '#/bookings'}" class="bk-back">← ${S.view === 'branding' ? 'Branding' : 'Orders'}</a><p class="muted">That ${S.view === 'branding' ? 'session' : 'order'} wasn't found.</p>`; return; }
   const isBr = isBrand(b), base = ordBase(b);
@@ -10808,7 +10807,7 @@ const OM_IC = {
 ORD_ICON.media = OM_IC.photos;
 // What's delivered on an order (counts used in the Media Library, the order page and the order list)
 function omStats(b){
-  if (b._r2) { const n = k => b._r2.items.filter(i => i.kind === k && !i.hidden).length; // new storage: counts come from the library function
+  if (b.media_store === 'r2') { const n = k => b._r2 ? b._r2.items.filter(i => i.kind === k && !i.hidden).length : b.media_counts?.[k] || 0; // HQ's own storage
     return { photos: n('photo'), up: 0, synced: n('photo'), linkPhotos: false, videos: (b.videos || []).filter(v => v && v.url).length, tour: !!b.tour_url, plans: n('floorplan') + n('file'), sites: [b.website_url, b.website_unbranded_url].filter(Boolean).length, marketing: !!b.marketing_url }; }
   const up = (b.media_files || []).filter(f => (f.kind || 'photo') === 'photo').length, synced = (b.photo_files || []).filter(f => f && f.name).length;
   const videos = (b.videos || []).filter(v => v && v.url).length;
@@ -10822,8 +10821,7 @@ function omSummary(b){
 }
 /* ----- Media Library on R2 (`library` edge function): orders with media_store = 'r2'. Everything is stored in HQ's own
    storage; thumbnails and full views are links that expire after a few hours, so the list is read fresh each visit. ----- */
-const R2_PREVIEW = /--knoxview-hq\.netlify\.app$/.test(location.hostname); // test copy of HQ
-const R2_DL = () => R2_PREVIEW ? 'https://deploy-preview-2--knoxview-booking.netlify.app' : PORTAL_URL; // read when used: PORTAL_URL is set further down
+const R2_DL = () => PORTAL_URL; // read when used: it's set further down
 const isR2 = b => b?.media_store === 'r2';
 const r2Held = b => isR2(b) && b.source === 'spiro' && b.status === 'requested';
 async function libCall(action, body = {}){
@@ -10850,13 +10848,39 @@ function r2Paint(b){
     ${list.length ? `<div class="dbx-grid om-grid ${n ? 'selecting' : ''}">${list.map((it, i) => r2Tile(it, i)).join('')}</div>` : '<p class="muted">No photos yet.</p>'}
     ${hid.length ? `<details class="dv-alt r2-hid"><summary class="muted">Hidden from the client (${hid.length})</summary><p class="muted bk-hint" style="margin:6px 0">Tap a photo to show it again.</p><div class="dbx-grid om-grid">${hid.map((it, i) => r2Tile(it, i, true)).join('')}</div></details>` : ''}
     <div class="r2-links">${ok(L.dropboxUrl) ? `<a class="btn small" href="${esc(L.dropboxUrl)}" target="_blank" rel="noopener">Open original Dropbox folder ↗</a>` : ''}${ok(L.spiroPage) ? `<a class="btn small" href="${esc(L.spiroPage)}" target="_blank" rel="noopener">Open in Spiro ↗</a>` : ''}</div>`;
-  pl.innerHTML = (plans.length ? `<div class="dbx-grid om-grid">${plans.map((it, i) => r2Tile(it, i)).join('')}</div>` : '') + files.map(f => `<div class="r2-file"><span>${esc(f.name)}</span>${ok(f.full) ? `<a class="btn small" href="${esc(f.full)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`).join('') || '<p class="muted">No floor plans.</p>';
+  const upBtn = (id, label, acc) => `<input type="file" id="${id}" accept="${acc}" multiple hidden /><button type="button" class="btn primary r2-up" data-for="${id}">${hqi('upload')} ${label}</button>`;
+  ph.insertAdjacentHTML('afterbegin', upBtn('r2PhIn', 'Upload photos', 'image/jpeg,image/png,image/webp'));
+  pl.innerHTML = upBtn('r2PlIn', 'Upload floor plans', 'image/jpeg,image/png,image/webp,application/pdf') + (plans.length ? `<div class="dbx-grid om-grid">${plans.map((it, i) => r2Tile(it, i)).join('')}</div>` : '') + files.map(f => `<div class="r2-file"><span>${esc(f.name)}</span>${ok(f.full) ? `<a class="btn small" href="${esc(f.full)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`).join('') + (plans.length || files.length ? '' : '<p class="muted">No floor plans yet.</p>');
+  document.querySelectorAll('.r2-up').forEach(x => { const inp = $('#' + x.dataset.for); x.onclick = () => inp.click(); inp.onchange = () => { const fs = [...inp.files]; inp.value = ''; if (fs.length) r2Upload(b, fs, x.dataset.for === 'r2PlIn' ? 'floorplan' : 'photo', x); }; });
   ph.querySelectorAll('[data-r2chk]').forEach(x => x.onclick = e => { e.stopPropagation(); const k = x.dataset.r2chk; R2S.sel.has(k) ? R2S.sel.delete(k) : R2S.sel.add(k); r2Paint(b); });
   ph.querySelectorAll('[data-r2a]').forEach(x => x.onclick = () => r2Act(b, x.dataset.r2a));
   ph.querySelectorAll('.r2-hid [data-r2]').forEach(t => t.onclick = () => r2Act(b, 'restore', [t.dataset.r2]));
   const open = (el, set) => el.querySelectorAll('.om-grid [data-r2]').forEach(t => { if (!t.closest('.r2-hid')) t.onclick = () => r2View(set, set.findIndex(i => i.id === t.dataset.r2)); });
   open(ph, list); open(pl, plans);
   omPaintCounts(b);
+}
+// Photos are saved web size (like the rest of an imported order); floor plans and PDFs as they are. Same name = replaces it in place.
+async function r2Upload(b, files, kind, btn){
+  const okT = kind === 'photo' ? /^image\/(jpeg|png|webp)$/ : /^(image\/(jpeg|png|webp)|application\/pdf)$/, list = files.filter(f => okT.test(f.type));
+  if (!list.length) return toast(kind === 'photo' ? 'Photos need to be JPG, PNG or WEBP' : 'Floor plans need to be JPG, PNG, WEBP or PDF');
+  const { data: { session } } = await sb.auth.getSession(); let n = 0;
+  document.querySelectorAll('.r2-up').forEach(x => x.disabled = true);
+  try {
+    for (const f of list) {
+      btn.textContent = `Uploading ${n + 1} of ${list.length}…`;
+      if (kind !== 'photo' && f.size > 25 * 1048576) throw new Error(`${f.name} is over 25 MB`);
+      const fd = new FormData();
+      if (kind === 'photo') {
+        const web = await omResize(f, 2500); if (!web) throw new Error(`${f.name} couldn't be read. Try saving it as a JPG.`);
+        fd.append('web', web, 'web.jpg'); const th = await omResize(f, 640); if (th) fd.append('thumb', th, 'thumb.jpg');
+      } else { fd.append('full', f, f.name); if (/^image/.test(f.type)) { const th = await omResize(f, 640); if (th) fd.append('thumb', th, 'thumb.jpg'); } }
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/library?${new URLSearchParams({ upload: b.id, kind, name: f.name })}`, { method: 'POST', headers: { Authorization: `Bearer ${session?.access_token}`, apikey: SUPABASE_KEY }, body: fd });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `Upload failed (${r.status})`);
+      n++;
+    }
+  } catch (e) { fail(e); }
+  try { await r2Load(b); } catch (_) {}
+  r2Paint(b); if (n) toast(`${n} ${kind === 'photo' ? 'photo' : 'file'}${n === 1 ? '' : 's'} added`);
 }
 async function r2Act(b, a, ids){
   if (a === 'clear') { R2S.sel.clear(); return r2Paint(b); }
@@ -10947,14 +10971,14 @@ function ordEmailInvoice(b, a){
 // Link fields in the Media Library -> one save (photos, plans and uploads save on their own)
 function omCollect(b){
   const val = id => { const el = $('#' + id); if (!el) return undefined; const v = el.value.trim(); return v || null; };
-  const ids = ['dvPhotos', 'dvTour', 'dvPlan', 'dvMkt'];
+  const ids = ['dvPhotos', 'dvTour', 'dvTour2', 'dvPlan', 'dvMkt'];
   const bad = ids.find(id => val(id) && !/^https:\/\//i.test(val(id)));
   if (bad) { toast('Links need to start with https://'); $('#' + bad)?.focus(); return null; }
   const videos = [[val('dvVidB'), 'Branded'], [val('dvVidU'), 'Unbranded'],
     ...[...document.querySelectorAll('#dvVidMore .dv-vrow')].map(r => [r.querySelector('.dv-vurl').value.trim(), r.querySelector('.dv-vlbl').value.trim()])]
     .filter(([url]) => url).map(([url, label]) => ({ url, label, ...((b.videos || []).find(p => p.url === url)?.portrait ? { portrait: true } : {}) }));
   if (videos.some(v => !/^https:\/\//i.test(v.url))) { toast('Video links need to start with https://'); return null; }
-  return { photos_url: val('dvPhotos'), videos, tour_url: val('dvTour'), floorplan_url: val('dvPlan'),
+  return { photos_url: val('dvPhotos'), videos, tour_url: val('dvTour') || (val('dvTour2') ?? null), extra_tours: (x => x.length ? x : null)([val('dvTour') ? val('dvTour2') : null, ...(b.extra_tours || []).slice(1)].filter(Boolean)), floorplan_url: val('dvPlan'),
     marketing_url: val('dvMkt'), websites_enabled: $('#dvSites') ? $('#dvSites').checked : b.websites_enabled };
 }
 /* ----- Media Library photo gallery -----
@@ -12058,7 +12082,9 @@ function renderOrderMedia(id){
       <div${brHide}>${sec('tour', '3D tour', `
         <label>3D tour link</label>
         <div class="om-row"><input id="dvTour" placeholder="Zillow 3D / Matterport link" value="${esc(b.tour_url || '')}" />${b.tour_url ? `<a class="btn small" href="${esc(b.tour_url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>
-        <div id="dvTourPrev"></div>`)}
+        <div id="dvTourPrev"></div>
+        <label style="margin-top:12px">Second 3D tour link <span class="muted">(optional)</span></label>
+        <div class="om-row"><input id="dvTour2" placeholder="Another tour of the same home" value="${esc(b.extra_tours?.[0] || '')}" />${b.extra_tours?.[0] ? `<a class="btn small" href="${esc(b.extra_tours[0])}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`)}
       ${sec('plans', 'Floor plans', `${isR2(b) ? '<div id="r2Plans"></div>' : ''}<div ${isR2(b) ? 'style="display:none"' : ''}>
         ${ccLine(b)}
         <div class="dv-drop" id="dvDrop" tabindex="0" role="button" aria-label="Upload floor plans">

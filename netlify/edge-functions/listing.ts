@@ -184,6 +184,8 @@ ${d.videos?.length ? `<section class="sec dark film" id="film"><div class="wrap"
 ${d.tour ? `<section class="sec tour" id="tour"><div class="wrap">
   <div class="sec-h"><span class="kicker">Walk through</span><h2>3D Tour</h2><a class="link" href="${esc(d.tour)}" target="_blank" rel="noopener">Open full screen ${ic('expand', 16)}</a></div>
   <div class="tourbox" data-src="${esc(d.tour)}">${hero ? `<img loading="lazy" src="${esc(img(photos[Math.min(2, photos.length - 1)]?.u || hero, 1600))}" alt="">` : ''}<button class="launch">${ic('cube', 22)}<span>Launch 3D tour</span></button></div>
+  ${(d.tours || []).slice(1).map((t: string) => `<div class="sec-h" style="margin-top:36px"><h3 style="flex:1;margin:0;font-size:24px">${/zillow/i.test(t) ? 'Zillow 3D Tour' : 'More to Explore'}</h3><a class="link" href="${esc(t)}" target="_blank" rel="noopener">Open full screen ${ic('expand', 16)}</a></div>
+  <div class="tourbox" data-src="${esc(t)}">${hero ? `<img loading="lazy" src="${esc(img(photos[Math.min(2, photos.length - 1)]?.u || hero, 1600))}" alt="">` : ''}<button class="launch">${ic('cube', 22)}<span>Launch 3D tour</span></button></div>`).join('')}
 </div></section>` : ''}
 
 ${d.floorplans?.length ? `<section class="sec plans" id="plans"><div class="wrap">
