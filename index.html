@@ -3407,8 +3407,7 @@ const metMoney = (n, d = 0) => '$' + (Number(n) || 0).toLocaleString(undefined, 
 const metDay = b => new Date(b.shoot_start || b.created_at);
 async function metLoad(){
   MET.loading = true;
-  const { data, error } = await sb.from('bookings').select('id, number, order_no, kind, status, agent_id, client_name, total, paid, paid_at, shoot_start, created_at, city, items, cancelled_at')
-    .order('created_at').limit(10000);
+  const { data, error } = await bkAll('id, number, order_no, kind, status, agent_id, client_name, total, paid, paid_at, shoot_start, created_at, city, items, cancelled_at', 'created_at', { ascending: true });
   MET.loading = false;
   if (error) throw error;
   MET.rows = (data || []).filter(b => b.status !== 'cancelled' && !b.cancelled_at).map(b => ({ ...b, d: metDay(b), pd: b.paid_at ? new Date(b.paid_at) : null, amt: Number(b.total) || 0 }));
@@ -7212,18 +7211,26 @@ const bkPkgName = b => (b.items || []).find(i => i.kind === 'package')?.name || 
 const BK_STATUS = { requested:['Requested','var(--warn)'], scheduled:['Scheduled','var(--accent-2)'], completed:['Completed','var(--ok)'], cancelled:['Cancelled','var(--muted)'] };
 const bkPill = s => `<span class="status-pill"><span class="dot" style="background:${BK_STATUS[s]?.[1]}"></span>${BK_STATUS[s]?.[0] || s}</span>`;
 
+// Every order: the database hands out at most 1,000 rows per request, so ask in pages (side by side) until all are in.
+async function bkAll(cols, col, opt){
+  const page = n => sb.from('bookings').select(cols, n ? undefined : { count: 'exact' }).order(col, opt).order('id').range(n * 1000, n * 1000 + 999);
+  const first = await page(0); if (first.error) return first;
+  const rest = await Promise.all(Array.from({ length: Math.max(0, Math.ceil((first.count || 0) / 1000) - 1) }, (_, i) => page(i + 1)));
+  const bad = rest.find(r => r.error); if (bad) return bad;
+  const seen = new Set(); return { data: [first, ...rest].flatMap(r => r.data || []).filter(b => !seen.has(b.id) && seen.add(b.id)), error: null };
+}
 async function loadBookingData(force){
   if (BK.loaded && !force) return;
   const [s, st, b, u] = await Promise.all([
     sb.from('booking_services').select('*').order('sort_order'),
     sb.from('booking_settings').select('*').eq('id', 1).maybeSingle(),
-    sb.from('bookings').select('*').order('shoot_start', { ascending: true, nullsFirst: false }),
+    bkAll('*', 'shoot_start', { ascending: true, nullsFirst: false }),
     sb.from('booking_upsells').select('*').order('sort_order'),
   ]);
   if (s.error || st.error || b.error || u.error) return fail(s.error || st.error || b.error || u.error);
   BK.services = s.data || []; BK.settings = st.data; BK.list = b.data || []; BK.upsells = u.data || []; BK.loaded = true;
 }
-async function reloadBookings(){ const { data, error } = await sb.from('bookings').select('*').order('shoot_start', { ascending: true, nullsFirst: false }); if (error) return fail(error); BK.list = data || []; }
+async function reloadBookings(){ const { data, error } = await bkAll('*', 'shoot_start', { ascending: true, nullsFirst: false }); if (error) return fail(error); BK.list = data || []; }
 
 /* ===================== SCRIPTS (#/scripts) =====================
    Every Script Builder submission from knoxview.com/script (Supabase: script_requests + script_versions),
