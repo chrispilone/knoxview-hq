@@ -224,6 +224,16 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0
 .dv-vprev-bad{margin-top:6px;font-size:12px;color:var(--muted)}
 .dv-vroll{margin-top:8px;width:100%;justify-content:center}
 .om-up-phone{display:none}
+/* Media Library on R2 (orders with media_store = 'r2') */
+.r2-note{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--accent,#5b8def);background:color-mix(in srgb,var(--accent,#5b8def) 8%,var(--panel));font-size:14px}
+.r2-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.r2-hid .om-tile img{opacity:.45}
+.r2-file{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line,#e5e3dc)}.r2-file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r2-lb{position:fixed;inset:0;z-index:9999;background:rgba(10,14,24,.94);display:flex;flex-direction:column;color:#fff}
+.r2-lb-top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px}.r2-lb-top span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r2-lb button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.r2-lb-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}.r2-lb-img img{max-width:100%;max-height:100%;object-fit:contain}
+.r2-lb-nav{display:flex;justify-content:center;gap:24px;padding:12px 0 calc(16px + env(safe-area-inset-bottom))}
 @media (max-width:640px){.dv-drop.om-drop-desk{display:none}.om-up-phone{display:flex;width:100%;justify-content:center;gap:8px;padding:14px;font-size:16px}}
 .dv-drop{border:2px dashed var(--border);border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;transition:background .15s,border-color .15s}
 .dv-drop:hover,.dv-drop.over{border-color:var(--accent,#5b8def);background:var(--panel-2)}.dv-drop.busy{opacity:.7;pointer-events:none}
@@ -10324,6 +10334,7 @@ async function ordDelete(b){
 function renderBookingDetail(id){
   const b = BK.list.find(x => x.id === id);
   if (b && !isBrand(b)) queueMicrotask(() => renderZillowPanel(b).catch(e => console.warn('zillow panel', e)));
+  if (isR2(b) && !b._r2 && !b._r2try) { b._r2try = true; r2Load(b).then(() => { if (location.hash.replace(/\/$/, '').endsWith('/' + b.id)) renderBookingDetail(b.id); }).catch(e => console.warn('media library', e)); }
   if (b && !isBrand(b)) queueMicrotask(() => lpHistory(b).catch(e => console.warn('listing history', e)));
   if (!b) { $('#bookingsView').innerHTML = `<a href="${S.view === 'branding' ? '#/branding' : '#/bookings'}" class="bk-back">← ${S.view === 'branding' ? 'Branding' : 'Orders'}</a><p class="muted">That ${S.view === 'branding' ? 'session' : 'order'} wasn't found.</p>`; return; }
   const isBr = isBrand(b), base = ordBase(b);
@@ -10797,6 +10808,8 @@ const OM_IC = {
 ORD_ICON.media = OM_IC.photos;
 // What's delivered on an order (counts used in the Media Library, the order page and the order list)
 function omStats(b){
+  if (b._r2) { const n = k => b._r2.items.filter(i => i.kind === k && !i.hidden).length; // new storage: counts come from the library function
+    return { photos: n('photo'), up: 0, synced: n('photo'), linkPhotos: false, videos: (b.videos || []).filter(v => v && v.url).length, tour: !!b.tour_url, plans: n('floorplan') + n('file'), sites: [b.website_url, b.website_unbranded_url].filter(Boolean).length, marketing: !!b.marketing_url }; }
   const up = (b.media_files || []).filter(f => (f.kind || 'photo') === 'photo').length, synced = (b.photo_files || []).filter(f => f && f.name).length;
   const videos = (b.videos || []).filter(v => v && v.url).length;
   const plans = (b.media_files || []).filter(f => f.kind === 'floorplan').length + (b.floorplan_files || []).length + (b.floorplan_url ? 1 : 0);
@@ -10806,6 +10819,71 @@ function omStats(b){
 function omSummary(b){
   const s = omStats(b), pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   return [s.photos ? pl(s.photos, 'photo') : s.linkPhotos && 'Photos (link)', s.videos && pl(s.videos, 'video'), s.tour && '3D tour', s.plans && pl(s.plans, 'floor plan'), s.sites && pl(s.sites, 'website')].filter(Boolean).join(' · ') || 'Nothing added yet';
+}
+/* ----- Media Library on R2 (`library` edge function): orders with media_store = 'r2'. Everything is stored in HQ's own
+   storage; thumbnails and full views are links that expire after a few hours, so the list is read fresh each visit. ----- */
+const R2_PREVIEW = /--knoxview-hq\.netlify\.app$/.test(location.hostname); // test copy of HQ
+const R2_DL = () => R2_PREVIEW ? 'https://deploy-preview-2--knoxview-booking.netlify.app' : PORTAL_URL; // read when used: PORTAL_URL is set further down
+const isR2 = b => b?.media_store === 'r2';
+const r2Held = b => isR2(b) && b.source === 'spiro' && b.status === 'requested';
+async function libCall(action, body = {}){
+  const { data, error } = await sb.functions.invoke('library', { body: { action, ...body } });
+  if (error) { let m = 'Could not reach the Media Library'; try { m = (await error.context.json()).error || m; } catch (e) {} throw new Error(m); }
+  return data;
+}
+async function r2Load(b){ b._r2 = await libCall('list', { bookingId: b.id }); b._r2at = Date.now(); return b._r2; }
+const r2Items = (b, kind, hidden = false) => (b._r2?.items || []).filter(i => i.kind === kind && !!i.hidden === hidden).sort((x, y) => x.position - y.position);
+const R2S = { sel: new Set(), id: null };
+function r2Tile(it, i, hidden){
+  const on = R2S.sel.has(it.id), src = it.thumb || it.web || (/\.pdf$/i.test(it.name) ? '' : it.full);
+  return `<div class="dbx-tile om-tile ${on ? 'sel' : ''}" data-r2="${it.id}">${hidden ? '' : `<span class="dbx-n">${i + 1}</span>`}
+    ${it.kind === 'photo' && !hidden ? `<button type="button" class="om-chk" data-r2chk="${it.id}" aria-label="Select ${esc(it.name)}" aria-pressed="${on}">${on ? '✓' : ''}</button>` : ''}
+    ${src ? `<img src="${esc(src)}" alt="${esc(it.name)}" draggable="false" loading="lazy" />` : '<div class="dbx-ph"></div>'}<small title="${esc(it.name)}">${esc(it.name)}</small></div>`;
+}
+function r2Paint(b){
+  const ph = $('#r2Photos'), pl = $('#r2Plans'); if (!ph) return;
+  if (b._r2err) { ph.innerHTML = `<p class="muted">${esc(b._r2err)}</p><button type="button" class="btn small" data-r2retry>Try again</button>`; pl.innerHTML = ''; ph.querySelector('[data-r2retry]').onclick = () => { b._r2err = null; r2Paint(b); r2Open(b); }; return; }
+  if (!b._r2) { ph.innerHTML = pl.innerHTML = '<p class="muted">Loading media…</p>'; return; }
+  const list = r2Items(b, 'photo'), hid = r2Items(b, 'photo', true), plans = r2Items(b, 'floorplan'), files = r2Items(b, 'file'), n = R2S.sel.size, L = b._r2.links || {};
+  const ok = u => /^https:\/\//.test(u || '');
+  ph.innerHTML = `${n ? `<div class="om-selbar"><b>${n} selected</b><button type="button" class="btn small" data-r2a="front">Move to front</button><button type="button" class="btn small" data-r2a="end">Move to end</button><button type="button" class="btn small" data-r2a="remove">Remove</button><button type="button" class="btn small" data-r2a="clear">Clear</button></div>` : ''}
+    ${list.length ? `<div class="dbx-grid om-grid ${n ? 'selecting' : ''}">${list.map((it, i) => r2Tile(it, i)).join('')}</div>` : '<p class="muted">No photos yet.</p>'}
+    ${hid.length ? `<details class="dv-alt r2-hid"><summary class="muted">Hidden from the client (${hid.length})</summary><p class="muted bk-hint" style="margin:6px 0">Tap a photo to show it again.</p><div class="dbx-grid om-grid">${hid.map((it, i) => r2Tile(it, i, true)).join('')}</div></details>` : ''}
+    <div class="r2-links">${ok(L.dropboxUrl) ? `<a class="btn small" href="${esc(L.dropboxUrl)}" target="_blank" rel="noopener">Open original Dropbox folder ↗</a>` : ''}${ok(L.spiroPage) ? `<a class="btn small" href="${esc(L.spiroPage)}" target="_blank" rel="noopener">Open in Spiro ↗</a>` : ''}</div>`;
+  pl.innerHTML = (plans.length ? `<div class="dbx-grid om-grid">${plans.map((it, i) => r2Tile(it, i)).join('')}</div>` : '') + files.map(f => `<div class="r2-file"><span>${esc(f.name)}</span>${ok(f.full) ? `<a class="btn small" href="${esc(f.full)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`).join('') || '<p class="muted">No floor plans.</p>';
+  ph.querySelectorAll('[data-r2chk]').forEach(x => x.onclick = e => { e.stopPropagation(); const k = x.dataset.r2chk; R2S.sel.has(k) ? R2S.sel.delete(k) : R2S.sel.add(k); r2Paint(b); });
+  ph.querySelectorAll('[data-r2a]').forEach(x => x.onclick = () => r2Act(b, x.dataset.r2a));
+  ph.querySelectorAll('.r2-hid [data-r2]').forEach(t => t.onclick = () => r2Act(b, 'restore', [t.dataset.r2]));
+  const open = (el, set) => el.querySelectorAll('.om-grid [data-r2]').forEach(t => { if (!t.closest('.r2-hid')) t.onclick = () => r2View(set, set.findIndex(i => i.id === t.dataset.r2)); });
+  open(ph, list); open(pl, plans);
+  omPaintCounts(b);
+}
+async function r2Act(b, a, ids){
+  if (a === 'clear') { R2S.sel.clear(); return r2Paint(b); }
+  const all = r2Items(b, 'photo').map(i => i.id), pick = ids || all.filter(i => R2S.sel.has(i)), rest = all.filter(i => !pick.includes(i));
+  if (a === 'remove' && !confirm(`Hide ${pick.length} photo${pick.length === 1 ? '' : 's'} from the client?\n\nYou can show ${pick.length === 1 ? 'it' : 'them'} again under "Hidden from the client".`)) return;
+  try {
+    if (a === 'remove' || a === 'restore') await libCall(a, { bookingId: b.id, ids: pick });
+    else await libCall('reorder', { bookingId: b.id, ids: a === 'front' ? [...pick, ...rest] : [...rest, ...pick] });
+    R2S.sel.clear(); await r2Load(b); r2Paint(b); toast(a === 'remove' ? 'Hidden from the client' : a === 'restore' ? 'Showing again' : 'Photo order saved');
+  } catch (e) { fail(e); }
+}
+function r2View(set, i){
+  if (i < 0) return;
+  const el = document.createElement('div'); el.className = 'r2-lb'; document.body.appendChild(el);
+  const close = () => { el.remove(); document.removeEventListener('keydown', key); };
+  const go = d => { i = (i + d + set.length) % set.length; paint(); };
+  const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+  const paint = () => { const it = set[i]; el.innerHTML = `<div class="r2-lb-top"><span>${i + 1} / ${set.length} · ${esc(it.name)}</span><button type="button" data-x aria-label="Close">✕</button></div>
+    <div class="r2-lb-img"><img src="${esc(it.web || it.full || it.thumb || '')}" alt="${esc(it.name)}"></div>${set.length > 1 ? '<div class="r2-lb-nav"><button type="button" data-p aria-label="Previous">‹</button><button type="button" data-n aria-label="Next">›</button></div>' : ''}`;
+    el.querySelector('[data-x]').onclick = close; const p = el.querySelector('[data-p]'), n = el.querySelector('[data-n]'); if (p) p.onclick = () => go(-1); if (n) n.onclick = () => go(1);
+    let x0 = null; const im = el.querySelector('.r2-lb-img'); im.ontouchstart = e => { x0 = e.touches[0].clientX; }; im.ontouchend = e => { const dx = e.changedTouches[0].clientX - (x0 ?? 0); if (x0 != null && Math.abs(dx) > 40 && set.length > 1) go(dx < 0 ? 1 : -1); x0 = null; }; };
+  document.addEventListener('keydown', key); paint();
+}
+async function r2Open(b){
+  if (R2S.id !== b.id) { R2S.sel.clear(); R2S.id = b.id; }
+  try { await r2Load(b); b._r2err = null; } catch (e) { b._r2err = e.message; }
+  r2Paint(b);
 }
 // Re-render whichever order page is showing
 const bkRefresh = id => inOrders() && S.bkPage === 'media' ? renderOrderMedia(id) : renderBookingDetail(id);
@@ -11950,12 +12028,13 @@ function renderOrderMedia(id){
       <div class="om-acts">
         <button type="button" class="btn small" id="omPreview" title="Open the download page as the client sees it">${hqi('eye')} Preview</button>
         ${b.public_token ? '<button type="button" class="btn small" id="omCopy" title="Anyone with the link can view it (no sign-in)">' + hqi('link') + ' Copy link</button>' : ''}
-        ${live ? `<button type="button" class="btn small primary" id="omSend">${ORD_ICON.send}<span>${b.delivered_at ? 'Resend delivery' : 'Deliver'}</span></button>` : ''}
+        ${live && !r2Held(b) ? `<button type="button" class="btn small primary" id="omSend">${ORD_ICON.send}<span>${b.delivered_at ? 'Resend delivery' : 'Deliver'}</span></button>` : ''}
       </div>
     </section>
+    ${r2Held(b) ? '<p class="r2-note"><b>Imported from Spiro, not visible to the client yet.</b> It joins their portal when you approve the import.</p>' : ''}
     <p class="muted bk-hint om-note">Everything in the Media Library shows on the client's download page${b.paid || b.require_payment === false ? '' : ` (watermarked previews until the ${isBr ? 'session' : 'order'} is paid)`}${isBr ? ' and in the Branding section of their portal' : ' and will feed the property website'}. Add or remove media here.</p>
     <div class="ap-secs om-secs">
-      ${sec('photos', 'Photos', `
+      ${sec('photos', 'Photos', `${isR2(b) ? '<div id="r2Photos"></div>' : ''}<div ${isR2(b) ? 'style="display:none"' : ''}>
         <div class="dv-drop om-drop-desk" id="omPhDrop" tabindex="0" role="button" aria-label="Upload photos">
           <input type="file" id="omPhFile" accept="image/jpeg,image/png,image/webp" multiple hidden />
           <b>Drag photos here</b> <span class="muted">or tap to choose · JPG, PNG or WEBP · a photo with the same name replaces it in place</span></div>
@@ -11967,7 +12046,7 @@ function renderOrderMedia(id){
           <div class="dbx-acts">${b.dropbox_path ? '' : '<button type="button" class="btn small" id="dbxMake">Create folders</button>'}<button type="button" class="btn small" id="dbxPathEdit">${b.dropbox_path ? 'Change' : 'Set path'}</button><button type="button" class="btn small primary" id="dbxSync">⟳ Sync with Dropbox</button></div>
         </div>
         <p class="muted bk-hint" id="dbxInfo" style="margin:6px 0 0${isBr ? ';display:none' : ''}">${b.photos_synced_at ? 'Last synced with Dropbox ' + esc(fmtDateTime(b.photos_synced_at)) + '. ' : ''}Sync pulls in new photos from the final photos folder. Photos you remove here stay in Dropbox.</p>
-        <details class="dv-alt" ${b.photos_url ? 'open' : ''}${brHide}><summary class="muted">Or use a Dropbox shared link</summary><input id="dvPhotos" placeholder="https://www.dropbox.com/scl/fo/…" value="${esc(b.photos_url || '')}" /><p class="muted bk-hint" style="margin:4px 0 0">Only used when nothing has been synced.</p></details>`)}
+        <details class="dv-alt" ${b.photos_url ? 'open' : ''}${brHide}><summary class="muted">Or use a Dropbox shared link</summary><input id="dvPhotos" placeholder="https://www.dropbox.com/scl/fo/…" value="${esc(b.photos_url || '')}" /><p class="muted bk-hint" style="margin:4px 0 0">Only used when nothing has been synced.</p></details></div>`)}
       ${sec('videos', 'Videos', `
         <div class="grid2"${brHide}>
           <div><label>Branded video</label><input id="dvVidB" placeholder="https://vimeo.com/…" value="${esc(dvVid(b).brand?.url || '')}" /></div>
@@ -11980,13 +12059,13 @@ function renderOrderMedia(id){
         <label>3D tour link</label>
         <div class="om-row"><input id="dvTour" placeholder="Zillow 3D / Matterport link" value="${esc(b.tour_url || '')}" />${b.tour_url ? `<a class="btn small" href="${esc(b.tour_url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>
         <div id="dvTourPrev"></div>`)}
-      ${sec('plans', 'Floor plans', `
+      ${sec('plans', 'Floor plans', `${isR2(b) ? '<div id="r2Plans"></div>' : ''}<div ${isR2(b) ? 'style="display:none"' : ''}>
         ${ccLine(b)}
         <div class="dv-drop" id="dvDrop" tabindex="0" role="button" aria-label="Upload floor plans">
           <input type="file" id="dvPlanFile" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden />
           <b>Drag floor plans here</b> <span class="muted">or tap to choose · JPG, PNG or PDF</span></div>
         <div id="dvPlans"></div>
-        <details class="dv-alt" ${b.floorplan_url ? 'open' : ''}><summary class="muted">Or use a Dropbox link</summary><input id="dvPlan" placeholder="Dropbox link to the floor plan file or folder" value="${esc(b.floorplan_url || '')}" /></details>`)}
+        <details class="dv-alt" ${b.floorplan_url ? 'open' : ''}><summary class="muted">Or use a Dropbox link</summary><input id="dvPlan" placeholder="Dropbox link to the floor plan file or folder" value="${esc(b.floorplan_url || '')}" /></details></div>`)}
       ${sec('kit', 'Social Media Kit', `
         <p class="muted bk-hint" style="margin:0 0 12px">15 vertical Reels made from the first photos in the gallery and the property website details. The client picks Coming Soon, Just Listed or Just Sold and saves any Reel straight to their phone. Turn off a Reel to hide it from the client.</p>
         <div id="omKit"></div>`)}
@@ -12006,7 +12085,8 @@ function renderOrderMedia(id){
   view.querySelectorAll('details.om-sec').forEach(d => d.addEventListener('toggle', () => {
     const s = new Set(omOpen()); d.open ? s.add(d.dataset.k) : s.delete(d.dataset.k); try { localStorage.setItem(OM_OPEN_KEY, JSON.stringify([...s])); } catch (_) {}
   }));
-  on('omPreview', () => ordOpenAsClient(b, $('#omPreview'), `delivery/${b.id}`));
+  on('omPreview', () => isR2(b) && b.public_token ? window.open(`${R2_DL()}/d/${b.public_token}`, '_blank', 'noopener') : ordOpenAsClient(b, $('#omPreview'), `delivery/${b.id}`));
+  if (isR2(b)) { r2Paint(b); r2Open(b); }
   on('omCopy', () => { const u = `${PORTAL_URL}/d/${b.public_token}`; navigator.clipboard?.writeText(u).then(() => toast('Download link copied'), () => prompt('Download link', u)); });
   on('omSend', () => { BK.goSend = true; location.hash = `${base}/${b.id}`; });
   // unsaved link edits: say so in the save bar
