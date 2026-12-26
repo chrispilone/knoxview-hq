@@ -5331,14 +5331,14 @@ async function renderSettings(){
   if (sec === 'invoicing') {
     const po = set.payment_options || [];
     body.innerHTML = card('Payment options clients can pick', `<form id="setPay">
-        <label class="check"><input type="checkbox" name="po" value="save_card" ${po.includes('save_card') ? 'checked' : ''} /> Submit order, pay when media is delivered</label>
-        <label class="check"><input type="checkbox" name="po" value="pay_now" ${po.includes('pay_now') ? 'checked' : ''} /> Pay in full now</label>
+        <label class="check"><input type="checkbox" name="po" value="pay_later" ${po.includes('pay_later') ? 'checked' : ''} /> Book Now, Pay Later (pay when media is ready)</label>
+        <label class="check"><input type="checkbox" name="po" value="pay_now" ${po.includes('pay_now') ? 'checked' : ''} /> Pay Now (by card at booking)</label>
         <div class="set-actions"><button class="btn primary">Save</button></div></form>`, 'Shown at checkout on the booking portal. Card payments run through Stripe.')
       + card('Payment before delivery', `<p style="margin:0">New clients require payment before they can download (watermarked previews until paid). Turn it off for trusted clients on their agent file, or on any single order.</p>`)
       + card('Invoice template', `<p style="margin:0 0 10px">Each order is an invoice. Clients see, pay and email them from the portal; paid invoices are locked.</p>
           <div class="bk-links"><button type="button" class="btn small" data-inv="0">Preview unpaid invoice</button><button type="button" class="btn small" data-inv="1">Preview paid invoice</button></div>`);
     $('#setPay').onsubmit = e => { e.preventDefault(); const v = [...e.target.querySelectorAll('[name=po]:checked')].map(x => x.value);
-      if (!v.length) return toast('Keep at least one payment option on'); save({ payment_options: v }, 'Payment options saved'); };
+      if (!v.length) return toast('Keep at least one payment option on'); save({ payment_options: [...v, ...po.filter(x => !['pay_later', 'pay_now'].includes(x))] }, 'Payment options saved'); };
     body.querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => {
       const win = window.open('about:blank', '_blank'); b.disabled = true;
       try { const { data, error } = await sb.functions.invoke('invoices', { body: { action: 'sample', key: 'kv-layout-check', paid: b.dataset.inv === '1' } }); if (error) throw error;
@@ -9963,6 +9963,7 @@ async function dbxWire(b){
   omLoadLinks(b);
 }
 /* ----- Mark as paid (payments taken outside the portal) ----- */
+const PAY_CHOICES = { pay_later: 'Book Now, Pay Later', pay_now: 'Pay Now', pay_at_close: 'Pay at Close' }; // what the client picked on the booking form
 const PAY_METHODS = { check: 'Check', venmo: 'Venmo', zelle: 'Zelle', cash: 'Cash', card: 'Card (in person)', other: 'Other' };
 function openMarkPaid(b, done){
   const box = document.createElement('div');
@@ -10348,6 +10349,7 @@ function renderBookingDetail(id){
       <div class="panel od-card"><label>Invoice</label>
         <b>${money(b.total)}</b>
         <span>${b.paid ? `<span style="color:var(--ok);font-weight:600">Paid</span>${b.paid_at ? ' · ' + esc(ordDate(b.paid_at, true)) : ''}${b.paid_method && PAY_METHODS[b.paid_method] ? ' · ' + esc(PAY_METHODS[b.paid_method]) : ''}` : Number(b.credit_applied) ? `Unpaid · ${money(due)} due after credit` : 'Unpaid'}</span>
+        ${PAY_CHOICES[b.payment_option] ? `<span class="muted">Client chose: ${PAY_CHOICES[b.payment_option]}</span>` : ''}
         <div class="od-cbtns">
           <button type="button" class="btn small" data-inv="email">${hqi('mail')} Email Invoice</button>${isBr ? '<button type="button" class="btn small" data-goto="invoice">Edit Lines</button>' : ''}</div></div>
       <div class="panel od-card"><label>Status</label>
