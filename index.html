@@ -9256,6 +9256,8 @@ function openDeliveryModal(id){
 }
 
 /* ----- Pricing ----- */
+// Fixed home-size fees per package, smallest tier first (Base, Pro, Premium). Must match PKG_SIZE_FEES in the booking repo (app.js and booking/index.ts).
+const BK_SIZE_FEES = { '97876a6f-31bf-4b2e-b3c5-111d9dfc6ee5': [0, 25, 50], '2af4fccb-2e5e-40e0-9413-5a5f2a711e9d': [0, 25, 50], '271ce816-6215-4ead-b063-d4ae920276bc': [0, 50, 75] };
 function bkQuote(d){
   const set = BK.settings || {}, items = [];
   let pkg = null, adds = [];
@@ -9273,7 +9275,9 @@ function bkQuote(d){
   let sizeMin = 0;
   if (t && pkg && +t.fee > 0) {
     let fee = +t.fee; // a package's own large-property fee replaces the first step up
-    if (!land && pkg.large_fee != null) fee = Math.max(0, +pkg.large_fee + fee - +(home.find(o => +o.fee > 0)?.fee || fee));
+    const fixed = land ? null : BK_SIZE_FEES[pkg.id];
+    if (fixed) fee = fixed[home.indexOf(t)] ?? fixed[fixed.length - 1];
+    else if (!land && pkg.large_fee != null) fee = Math.max(0, +pkg.large_fee + fee - +(home.find(o => +o.fee > 0)?.fee || fee));
     if (fee > 0) { items.push({ name: `${land ? 'Land' : 'Home'} size: ${t.label}`, kind: 'fee', price: fee }); sizeMin = +(t.minutes || 0); }
   } else if (t && !pkg && +t.photo_fee > 0) {
     const ph = items.find(i => i.kind === 'addon' && /^photography$/i.test(i.name));
