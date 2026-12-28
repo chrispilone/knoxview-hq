@@ -12471,6 +12471,9 @@ function renderOrderPageEdit(pg){
       </div></section>
       <section class="panel"><h2 class="op-h">Services on this page <span class="muted" style="font-weight:400;font-size:13px">${d.items.size} picked</span></h2>
         <p class="muted bk-hint" style="margin-top:0">Check what this page offers. Leave the price blank for the normal price, or type a custom price. The large-home fee and booking rules are the same as the default page.</p>
+        <div class="op-add" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px"><button type="button" class="btn small" id="opCopyDef">Copy the default order page</button>
+          <span class="muted" style="margin-left:6px">Packages</span><input type="number" id="opPct" min="1" max="90" step="1" value="10" style="width:70px" /><span class="muted">% off</span><button type="button" class="btn small" id="opPctGo">Apply</button>
+          <span class="muted bk-hint" style="margin:0">Rounded to the nearest dollar. Add-ons keep their normal price.</span></div>
         ${group('Packages', pub.filter(s => s.kind === 'package'))}${group('Add-ons & à la carte', pub.filter(s => s.kind !== 'package'))}
         ${group('Custom-only services', only, '(not on the default order page)')}
         <button type="button" class="btn" id="opSvcNew" style="margin-top:12px">+ New custom-only service</button></section>
@@ -12494,6 +12497,10 @@ function renderOrderPageEdit(pg){
   $('#opCoAdd').onchange = e => { if (e.target.value) { d.cos.add(e.target.value); redraw(); } };
   f.querySelectorAll('[data-unco]').forEach(b => b.onclick = () => { d.cos.delete(b.dataset.unco); redraw(); });
   f.querySelectorAll('[data-svcedit]').forEach(b => b.onclick = () => { keep(); openServiceEdit(bkSvc(b.dataset.svcedit), { onSaved: row => { if (!row) d.items.delete(b.dataset.svcedit); redraw(); } }); });
+  $('#opCopyDef').onclick = () => { pub.filter(s => s.active).forEach(s => { if (!d.items.has(s.id)) d.items.set(s.id, ''); }); redraw(); toast('Default order page services added'); };
+  $('#opPctGo').onclick = () => { const p = Number($('#opPct').value); if (!(p > 0 && p < 100)) return toast('Enter a percent from 1 to 99');
+    let n = 0; sorted.filter(s => s.kind === 'package' && d.items.has(s.id)).forEach(s => { d.items.set(s.id, String(Math.round(Number(s.price) * (100 - p) / 100))); n++; });
+    if (!n) return toast('Pick some packages first'); redraw(); toast(`${n} package${n === 1 ? '' : 's'} set to ${p}% off · save to keep`); };
   $('#opSvcNew').onclick = () => { keep(); openServiceEdit(null, { public: false, onSaved: row => { if (row) d.items.set(row.id, ''); redraw(); } }); };
   $('#opPhoto').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;
