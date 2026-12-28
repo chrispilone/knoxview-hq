@@ -9258,6 +9258,11 @@ function openDeliveryModal(id){
 /* ----- Pricing ----- */
 // Fixed home-size fees per package, smallest tier first (Base, Pro, Premium). Must match PKG_SIZE_FEES in the booking repo (app.js and booking/index.ts).
 const BK_SIZE_FEES = { '97876a6f-31bf-4b2e-b3c5-111d9dfc6ee5': [0, 50, 50], '2af4fccb-2e5e-40e0-9413-5a5f2a711e9d': [0, 50, 50], '271ce816-6215-4ead-b063-d4ae920276bc': [0, 70, 70], '271ce816-0600-4ead-b063-d4ae920276bc': [0, 70, 70], '5d0329ed-225f-4ccf-aed9-8307780de1b4': [0, 50, 50], '5d0329ed-0600-4ccf-aed9-8307780de1b4': [0, 50, 50], '94746844-85a6-4d63-afbb-f53f4169a794': [0, 0, 100] };
+// Fixed home-size fees for one service, one per home tier. Must match SVC_SIZE_FEES in the booking portal (app.js, booking/index.ts).
+const BK_SVC_FEES = { '49a33ac7-237a-4183-8084-e1fcbac94adc': [0, 50, 100], 'ccbb8503-18b6-4f76-8193-5c7c056c97f0': [0, 0, 50] };
+function bkSvcFee(s, d){ const f = BK_SVC_FEES[s.id], v = Number(d.sqft), home = BK.settings?.sqft_options || [];
+  if (!f || d.custom || !(v > 0) || (d.mode === 'pkg' && bkSvc(d.pkg)?.category === 'land')) return 0;
+  const i = home.findIndex(o => o.max == null || v <= +o.max); return i < 0 ? 0 : f[i] ?? f[f.length - 1]; }
 function bkQuote(d){
   const set = BK.settings || {}, items = [];
   let pkg = null, adds = [];
@@ -9377,7 +9382,7 @@ function bkNewDraft(){ const pre = BK.preAgent || ''; BK.preAgent = null; const 
 // The selected agent's custom order page (their own, or their company's), if it's turned on
 function bkAgentPage(d){ const a = S.agents.find(x => x.id === d.agent_id), pid = a && agentPageId(a); return (pid && OP.pages.find(p => p.id === pid && p.active)) || null; }
 function bkPageItems(pg){ return pg ? OP.items.filter(i => i.page_id === pg.id).sort((x, y) => (x.sort_order || 0) - (y.sort_order || 0)).map(i => ({ svc: bkSvc(i.service_id), price: i.price })).filter(x => x.svc?.active) : []; }
-function bkPrice(s, d){ const it = bkPageItems(bkAgentPage(d)).find(x => x.svc.id === s.id); return it && it.price != null ? Number(it.price) : Number(s.price); }
+function bkPrice(s, d){ const it = bkPageItems(bkAgentPage(d)).find(x => x.svc.id === s.id); return (it && it.price != null ? Number(it.price) : Number(s.price)) + bkSvcFee(s, d); }
 // What can be picked for this client: the default catalog, plus anything on their custom page
 function bkCatalog(d){
   const page = bkPageItems(bkAgentPage(d)).map(x => x.svc), pageIds = new Set(page.map(s => s.id));
