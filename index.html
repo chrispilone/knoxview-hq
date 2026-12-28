@@ -9257,7 +9257,7 @@ function openDeliveryModal(id){
 
 /* ----- Pricing ----- */
 // Fixed home-size fees per package, smallest tier first (Base, Pro, Premium). Must match PKG_SIZE_FEES in the booking repo (app.js and booking/index.ts).
-const BK_SIZE_FEES = { '97876a6f-31bf-4b2e-b3c5-111d9dfc6ee5': [0, 50, 50], '2af4fccb-2e5e-40e0-9413-5a5f2a711e9d': [0, 50, 50], '271ce816-6215-4ead-b063-d4ae920276bc': [0, 70, 70], '271ce816-0600-4ead-b063-d4ae920276bc': [0, 70, 70], '5d0329ed-225f-4ccf-aed9-8307780de1b4': [0, 50, 50], '5d0329ed-0600-4ccf-aed9-8307780de1b4': [0, 50, 50], '94746844-85a6-4d63-afbb-f53f4169a794': [0, 0, 55] };
+const BK_SIZE_FEES = { '97876a6f-31bf-4b2e-b3c5-111d9dfc6ee5': [0, 50, 50], '2af4fccb-2e5e-40e0-9413-5a5f2a711e9d': [0, 50, 50], '271ce816-6215-4ead-b063-d4ae920276bc': [0, 70, 70], '271ce816-0600-4ead-b063-d4ae920276bc': [0, 70, 70], '5d0329ed-225f-4ccf-aed9-8307780de1b4': [0, 50, 50], '5d0329ed-0600-4ccf-aed9-8307780de1b4': [0, 50, 50], '94746844-85a6-4d63-afbb-f53f4169a794': [0, 0, 100] };
 function bkQuote(d){
   const set = BK.settings || {}, items = [];
   let pkg = null, adds = [];
